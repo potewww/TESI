@@ -158,15 +158,15 @@ Now, we want to give to $\Omega K$ the same operation but arising it from anothe
  Now we have that $\langle X, \Omega K \rangle$ is a group with:
  \begin{itemize}
     \item $e_{\langle X, \Omega K \rangle}=i$ where $i: X \to \Omega K$ and $i(x):=k$ for any $x \in X$;
-    \item and the inverse for an arbitrary $f$ is the map
+    \item and the inverse for an arbitrary $f: X  \to \Omega K $ is the map
      \[
      \begin{matrix}
-        g: & X & \to & K 
+        g: & X & \to & \Omega K 
         \\
-        & t & \mapsto & \overline {f}(t)       
+        & t & \mapsto & \overline {f(t)}       
      \end{matrix}
      \]
-     where $\overline{f}(t)$ is the loop $f$ percorso al contrario.
+     where with the symbol $\overline{f(t)}$ we mean the loop $f$ percorso al contrario.
      \textcolor{red}{Da mostrare che la mappa $g$ sia effettivamente una mappa continua tra sapzi topologici.}
  \end{itemize}.
 Since we want a cohomology, we want also that $\langle X, \Omega K \rangle$ is abelian. This can be achieved choosing $K=\Omega K'$ (one can prove that is abelian generalizing the proof of abelianity of $\pi_2(\cdot)$). Thus, in order to define a cohomology theory, one can assume that the sequence $K_n$ is a sequence of double loopspace 
@@ -179,6 +179,21 @@ An \textit{$\Omega$-spectrum} is a sequence
 of CW complexes $( K_i)_{i \in \mathbb N}$ together with weak homotopy equivalences $K_n \to \Omega K_{n+1}$
 for all $n$.
 \end{defi}
+Using all the facts before, we have that
+\[
+\langle X , K_n \rangle 
+=
+\langle X , \Omega K_{n+1} \rangle 
+=
+\langle SX, K_{n+1} \rangle 
+=
+\langle \Sigma X, K_{n+1} \rangle 
+\]
+Thus,
+holds 
+\[
+h^n(X)\approx h^{n+1}(\Sigma X)
+\]
 Using a theorem of Milnor mentioned above it would be possible to
 replace ‘weak homotopy equivalence’ by ‘homotopy equivalence’ in the previous definition.
 \begin{theo}
@@ -359,7 +374,7 @@ some $\Omega$ spectrum $\{ K_n\}$.
 \end{theo}
 We will also see that the spaces $K_n$ are unique up to homotopy equivalence.
 We will use the following definition for cohomology theory on the cateogory $\mathcal C$ of  pointed $CW$ complexes: 
-\begin{defi}
+\begin{defi}\textcolor{red}{Controlla se questa definizione è corretta}
     A \textit{reduced cohomology theory} on the category $\mathcal{C}$ whose objects are CW complexes with a chosen basepoint $0$-cell and whose morphisms are basepoint-preserving maps is a sequence of functors
 \[
 h^n,\quad n \in \mathbb{Z},
@@ -407,3 +422,14 @@ a homomorphism for all suspensions $\Sigma Y$ and all pairs $(K,u)$.
 \textcolor{red}{Il fatto che $h(\Sigma Y)$ sia un gruppo dovrebbe venire direttametne dalla definizione di teoria comologica? }
     \end{enumerate}
 \end{rema}
+The first thing to prove is the following:
+\begin{theo}
+If $h$ is a contravariant functor from the category
+ of connected basepointed CW complexes to the category 
+ of pointed sets, satisfying the homotopy axiom (i), 
+ the Mayer--Vietoris axiom, and the wedge axiom (iii),
+  then there exists a connected CW complex $K$ and an element 
+  $u \in h(K)$ such that the transformation 
+  $T_u \colon \langle X, K \rangle \to h(X)$, $T_u(f) = f^*(u)$,
+   is a bijection for all $X$.
+\end{theo}
