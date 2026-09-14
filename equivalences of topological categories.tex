@@ -1,0 +1,100 @@
+
+We have seen that for a topological space $X$, the simplicial set $\mathrm{Sing}(X)$ is a Kan complex, but
+it is not true that every
+Kan complex is isomorphic to the singular complex of a topological space; moreover it is not either true
+that every CW complex is homeomorphic to the geometric realization of a
+simplicial set
+\textcolor{red}{aggiugni sopra la relizzazione geometrica}
+. However, both of these statements become true if we replace
+the words “isomorphic to” by “homotopy equivalent to.” We would like to
+formulate a similar statement regarding our approaches to higher category
+theory.
+The first step is to find a concept which replaces homotopy equiva-
+lence.
+
+\begin{defi}[\textit{Strong equivalence}]
+    A functor $F : \mathcal{C} \to \mathcal{D}$ between topological categories is a \textit{strong equivalence} if it is an equivalence in the sense of enriched category theory. In other words, $F$ is a strong equivalence if it induces homeomorphisms $\mathrm{Map}_{\mathcal{C}}(X, Y) \to \mathrm{Map}_{\mathcal{D}}(F(X), F(Y))$ for every pair of objects $X, Y \in \mathcal{C}$, and every object of $\mathcal{D}$ is isomorphic (in $\mathcal{D}$) to $F(X)$ for some $X \in \mathcal{C}$.
+\end{defi}
+\begin{rema}
+    For an equivalence of categories, we have to ask to the functor to be fully faithful and essentially surjective. To be a strong equivalence we are asking both the above condition but also that the map
+    \[
+    \begin{matrix}
+        F: & \mathrm{Hom}_{\mathcal C}(X,Y) & \to & 
+        \mathrm{Hom}_{\mathcal \mathcal D}(F(X), F(Y))
+        \\
+        & f & \mapsto & F(f)
+    \end{matrix}
+    \]
+    is an homeomorphism.  The bijectiveness of the above map is equivalent to ask to $F$ to be fully faithful. Thus we have to ask that the above map is continuous.
+\end{rema}
+The notion of strong equivalence between topological categories has the
+virtue that, when restricted to ordinary categories, it reduces to the usual
+notion of equivalence.
+However, it is still not the right definition: for a pair
+of objects $X$ and $Y$ of a higher category $\mathcal C$, the morphism space $\mathrm{Hom}_\mathcal C(X,Y)$
+should itself be well-defined only up to homotopy equivalence.
+\begin{defi}[\textit{Homotopy category}]
+Let $\mathcal{C}$ be a topological category. The \textit{homotopy category} $\mathrm{h}\mathcal{C}$ is a category defined as follows:
+\begin{itemize}
+    \item The objects of $\mathrm{h}\mathcal{C}$ are the objects of $\mathcal{C}$.
+    \item If $X, Y \in \mathcal{C}$, then we define $\mathrm{Hom}_{\mathrm{h}\mathcal{C}}(X, Y) = \pi_0\, \mathrm{Map}_{\mathcal{C}}(X, Y)$.
+    \item Composition of morphisms in $\mathrm{h}\mathcal{C}$ is induced from the composition of morphisms in $\mathcal{C}$ by applying the functor $\pi_0$.
+\end{itemize}
+\end{defi}
+\begin{rema}
+    Thus, a morphism in $\mathrm{Hom}_{\mathrm{h}\mathcal{C}}(X, Y) $
+    is a path connected component (\textcolor{blue}{SI}) of the topological space 
+    $\mathrm{Hom}_{\mathcal{C}}(X, Y) $.
+    
+\end{rema}
+\begin{defi}[\textit{Homotopy cateogry of spaces}] Let $\mathcal{C}$ be the topological category whose objects are CW complexes, where $\mathrm{Map}_{\mathcal{C}}(X, Y)$ is the set of continuous maps from $X$ to $Y$, equipped with the (compactly generated version of the) compact-open topology. We will denote the homotopy category of $\mathcal{C}$ by $\mathcal{H}$ and refer to $\mathcal{H}$ as the \textit{homotopy category of spaces}.
+\end{defi}
+Thus, the objects in $\mathcal H$ are the CW-complexes and $\mathrm{Hom}_{\mathcal H}(X,Y)$ is the set of all path connected component of the space $\mathrm{Hom}_{\mathcal C}(X,Y)$ endowed with the (compactly generated version of the) compact-open topology(
+\textcolor{red}{Questa topologia, per quanto ho capito, permette di dire che ogni eleemento in $Hom_\mathcal H(X,Y)$ è una mappa continua da X in Y a meno di equivalenza omotpica}).
+There is a second construction of the homotopy category H which will play
+an important role in what follows. First, we must recall a bit of terminology
+from classical homotopy theory.
+
+\textcolor{red}{scrivi secondo approccio, sta a pagina 16-17}
+\begin{rema}
+    Let $F: \mathcal C \to \mathcal D$ be a functor between topological categories. $F$ induces a functor between categories as follows
+    \[
+    \begin{matrix}
+        \mathrm{h}F : & \mathrm h\mathcal C & \to & \mathrm h\mathcal D
+        \\
+        & X  & \mapsto & X
+        \\
+        & (U \subset \mathrm{Map}_{\mathcal{C}}(X, Y)) & \mapsto & (
+        F_{X,Y}(U) \subset \mathrm{Map}_{\mathcal{D}}(F(X), F(Y))
+    \end{matrix}
+    \]
+    Indeed, the map $F_{X,Y}$ is a continuous map between topological space, hence sends path connected components into
+    path connected components.
+\end{rema}
+
+The following definition is the correct notion of equivalence between topological categories (at least, when one is using them to describe higher category theory). 
+and
+the right concept which replaces homotopy equivalence.
+\begin{defi}
+[\textit{Weak equivalence between topological cateogries}]
+Let $F : \mathcal{C} \to \mathcal{D}$ be a functor between topological categories. We will say that $F$ is a \textit{weak equivalence}, or simply an \textit{equivalence}, if the induced functor $\mathrm h F:\mathrm{h}\mathcal{C} \to \mathrm{h}\mathcal{D}$ is an equivalence of $\mathcal{H}$-enriched categories.
+\end{defi}
+\textcolor{red}{mostra che $hC$ e $hD$ sono categorie $H$-arricchite, quindi dagli struttura da CWcomplessi e munischi gli homesets della topologia corretta.}
+An equivalence of $\mathcal H$-enriched categories is a functor $F : X \to Y$ such that is essentailly surjective, and such that the map $F_{X,Y}$ is a bijection and  an isomorphism in $\mathcal H$, thus we have to require that $F_{X,Y}$ is an homotopy equivalence. Moreover, from the Whitehead theorem, the homotpy equivalence idea is equal to the weakly homotopy equivalence. Thus we have the following reamrk:
+\begin{rema}
+More concretely, a functor $F$ is an equivalence if and only if the following conditions are satisfied:
+\begin{itemize}
+    \item For every pair of objects $X, Y \in \mathcal{C}$, the induced map
+    \[
+        \mathrm{Map}_{\mathcal{C}}(X, Y) \to \mathrm{Map}_{\mathcal{D}}(F(X), F(Y))
+    \]
+    is a weak homotopy equivalence of topological spaces.
+    \item Every object of $\mathcal{D}$ is isomorphic in $\mathrm{h}\mathcal{D}$ to $F(X)$ for some $X \in \mathcal{C}$.
+\end{itemize}
+\end{rema}
+\begin{defi}[\textit{Equivalence for topological categories}]
+ We say that two topological categories are \textit{equivalent} if there is an equivalence between them, or more generally if there is a chain of equivalences joining them.
+ \end{defi}
+ \begin{rema}
+     In other words, the homotopy category $\mathrm{h}\mathcal{C}$ (regarded as a category which is enriched over $\mathcal{H}$) is an invariant of $\mathcal{C}$ which is sufficiently powerful to detect equivalences between $\infty$-categories. This should be regarded as analogous to the more classical fact that the homotopy groups $\pi_i(X, x)$ of a CW complex $X$ are homotopy invariants which detect homotopy equivalences between CW complexes (by Whitehead's theorem). However, it is important to remember that $\mathrm{h}\mathcal{C}$ does not determine $\mathcal{C}$ up to equivalence, just as the homotopy type of a CW complex is not determined by its homotopy groups.
+ \end{rema}

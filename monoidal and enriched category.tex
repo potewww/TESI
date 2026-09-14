@@ -1,0 +1,181 @@
+
+\begin{defi}
+    A \textit{monoidal category} is a category equipped with a functor $\otimes: \mathcal C \times \mathcal C \to \mathcal C$ and a unit object $\mathbf 1$ in $\mathcal C$ such that:
+    \begin{itemize}
+
+\item The natural transformation (definita in modo ovvio) $\eta_{A,B,C}$ 
+\[
+\eta_{A,B,C}: ( A \otimes  B ) \otimes  C \to 
+ A \otimes  (B  \otimes C) 
+\]
+depends \textit{functorially} on the triple $(A,B,C)$;
+in other words, $\eta$ may be regarded as a natural isomorphism between the functors
+\[
+    \mathcal{C} \times \mathcal{C} \times \mathcal{C} \to \mathcal{C}
+\]
+\[
+    (A, B, C) \mapsto (A \otimes B) \otimes C
+\]
+\[
+    (A, B, C) \mapsto A \otimes (B \otimes C).
+\]
+Similarly, $\alpha_A$ and $\beta_A$
+\[
+\alpha _A: \mathbf 1 \otimes A \to A
+\]
+\[
+\beta _A: A \otimes \mathbf 1  \to A
+\]
+depend functorially on $A$.
+
+\item Given any quadruple $(A, B, C, D)$ of objects of $\mathcal{C}$, the \textit{MacLane pentagon}
+\[
+\begin{tikzcd}[column sep=-0.5cm, row sep=1.2cm]
+    & ((A \otimes B) \otimes C) \otimes D 
+        \arrow[dl, "\eta_{A,B,C} \otimes \mathrm{id}_D"'] 
+        \arrow[dr, "\eta_{A \otimes B,C,D}"] & \\
+    (A \otimes (B \otimes C)) \otimes D 
+        \arrow[d, "\eta_{A, B \otimes C, D}"'] & & 
+    (A \otimes B) \otimes (C \otimes D) 
+        \arrow[d, "\eta_{A,B,C \otimes D}"] \\
+    A \otimes ((B \otimes C) \otimes D) 
+        \arrow[rr, "\mathrm{id}_A \otimes \eta_{B,C,D}"'] & & 
+    A \otimes (B \otimes (C \otimes D))
+\end{tikzcd}
+\]
+is commutative.
+
+\item For any pair $(A, B)$ of objects of $\mathcal{C}$, the triangle
+\[
+\begin{tikzcd}[column sep=1cm, row sep=1.2cm]
+    (A \otimes \mathbf{1}) \otimes B 
+        \arrow[rr, "\eta_{A,1,B}"] 
+        \arrow[dr, "\alpha_A \otimes \mathrm{id}_B"'] & & 
+    A \otimes (\mathbf{1} \otimes B) 
+        \arrow[dl, "\mathrm{id}_A \otimes \beta_B"] \\
+    & A \otimes B &
+\end{tikzcd}
+\]
+is commutative.
+
+\end{itemize}    
+\end{defi}
+
+\begin{rema}
+    MacLane's coherence theorem asserts that the commutativity of this pair 
+of diagrams implies the commutativity of \textit{all} diagrams that can 
+be written using only the isomorphisms $\eta_{A,B,C}$, $\alpha_A$, and 
+$\beta_A$. More precisely, any monoidal category is equivalent (as a 
+monoidal category) to a \textit{strict} monoidal category: that is, a 
+monoidal category in which $\otimes$ is literally associative, $\mathbf{1}$ 
+is literally a unit with respect to $\otimes$, and the isomorphisms 
+$\eta_{A,B,C}$, $\alpha_A$, $\beta_A$ are the identity maps.
+\textcolor{red}{Le condizioni della definizione sopra sono tutte necessarie ?}
+\end{rema}
+
+\begin{defi}
+Let $(\mathcal{C}, \otimes)$ be a monoidal category. A $\mathcal{C}$\textit{-enriched category} $\mathcal{D}$ consists of the following data:
+
+\begin{enumerate}
+    \item A collection of objects.
+
+    \item For every pair of objects $X, Y \in \mathcal{D}$, a mapping object $\mathrm{Map}_{\mathcal{D}}(X, Y)$ of $\mathcal{C}$.
+
+    \item For every triple of objects $X, Y, Z \in \mathcal{D}$, a composition map
+    \[
+        \mathrm{Map}_{\mathcal{D}}(Y, Z) \otimes \mathrm{Map}_{\mathcal{D}}(X, Y) \to \mathrm{Map}_{\mathcal{D}}(X, Z).
+    \]
+    Composition is required to be associative in the sense that for any $W, X, Y, Z \in \mathcal{C}$, the diagram
+    \[
+\begin{tikzcd}[column sep=-1cm, row sep=1.5cm]
+    & \mathrm{Map}_{\mathcal{D}}(Y,Z) \otimes \mathrm{Map}_{\mathcal{D}}(X,Y) \otimes \mathrm{Map}_{\mathcal{D}}(W,X) 
+    \arrow[dl] \arrow[dr] & \\
+    \mathrm{Map}_{\mathcal{D}}(Y,Z) \otimes \mathrm{Map}_{\mathcal{D}}(W,Y) \arrow[dr] & & 
+    \mathrm{Map}_{\mathcal{D}}(X,Z) \otimes \mathrm{Map}_{\mathcal{D}}(W,X) \arrow[dl] \\
+    & \mathrm{Map}_{\mathcal{D}}(W, Z) &
+\end{tikzcd}
+\]
+    is commutative.
+
+    \item For every object $X \in \mathcal{D}$, a unit map $\mathbf{1} \to \mathrm{Map}_{\mathcal{D}}(X, X)$ rendering commutative the diagrams
+    \[
+    \begin{tikzcd}[column sep=small]
+        \mathbf{1} \otimes \mathrm{Map}_{\mathcal{D}}(Y,X) \arrow[r] \arrow[dr] & 
+        \mathrm{Map}_{\mathcal{D}}(X,X) \otimes \mathrm{Map}_{\mathcal{D}}(Y,X) \arrow[d] \\
+        & \mathrm{Map}_{\mathcal{D}}(Y,X)
+    \end{tikzcd}
+    \]
+    \[
+    \begin{tikzcd}[column sep=small]
+        \mathrm{Map}_{\mathcal{D}}(X,Y) \otimes \mathbf{1} \arrow[r] \arrow[dr] & 
+        \mathrm{Map}_{\mathcal{D}}(X,Y) \otimes \mathrm{Map}_{\mathcal{D}}(X,X) \arrow[d] \\
+        & \mathrm{Map}_{\mathcal{D}}(X,Y).
+    \end{tikzcd}
+    \]
+\end{enumerate}
+\end{defi}
+It is clear that a $\mathcal C$-enriched category is also a category.
+\begin{defi}
+    A functor $F$ between two $\mathcal L$-enriched categories $\mathcal C $ and $\mathcal D$ is a functor (thought as functor between category) such that the map
+    \[
+    \begin{matrix}
+        F_{X,Y} : & \mathrm{Hom}_{\mathcal C}(X,Y)
+        &
+        \to & 
+        \mathrm{Hom}_{\mathcal D}(F(X),F(Y))
+        \\
+        &
+        f & \mapsto & F_{X,Y}(f)
+    \end{matrix}
+    \]
+    is a morphism in $\mathcal L$ in the sense that $F_{X,Y} \in \mathrm{Hom}_{\mathcal L}(\mathrm{Hom}_{\mathcal C}(X,Y)
+        ,
+        \mathrm{Hom}_{\mathcal D}(F(X),F(Y)))$
+\end{defi}
+\begin{defi}
+    A functor $F: \mathcal C \to \mathcal D$ is an equivalence of $\mathcal L$-enriched categories if it is an equivalence between categories and if the morphism $F_{X,Y}$ is an isomprhism in $\mathcal L$
+\end{defi}
+
+\begin{defi}[\textit{Compactly generated}]
+    A topological space  $X$ is \textit{compactly generated} if and only if 
+    for any $U\subset X$ open set, the intersection $U \cap K$ is an open set for any $K$ compact set.
+\end{defi}
+\begin{defi}[\textit{Weakly Hausdorff}]
+    A topological space  $X$ is \textit{weakly Hausdorff} if and only if 
+    for any $K$ compact topological space and for any $f: K \to X$ continuous map the image $f(K)$ is a closed subset in $X$.
+\end{defi}
+
+\begin{defi}
+    $\mathcal{CG}$ is the category of compactly generated and weakly Hausdorﬀ topological spaces.
+\end{defi}
+
+
+\begin{prop}
+    $\mathcal {CG}$ is a monoidal category with $\mathbf 1 = \{ * \}$  and $A \otimes B= k(A \times B)$ (where $k$ is the functor that only change the topology on a set in the following way: $U$ is open in $k(A)$ if and only if for any $K$ compact set of $X$).
+    \begin{proof}
+         We have to prove that $k(A \times B)$ is weakly Hausdorff (\textcolor{red}{Scrivi giustificazioni di queste cose} ) and compactly generated (follows from definition of $k$) .
+         \\
+        Since
+        for any topological space $X$, we have $X \times \{*\} \approx X$ we have done.
+        
+    \end{proof}
+\end{prop}
+
+\begin{defi}[\textit{Topological category}]
+    A \textit{topological category} is a category which is enriched
+over $\mathcal{CG}$, the category of compactly generated and weakly Hausdorﬀ topological spaces.
+The category of topological categories will be denoted by
+$\mathbf{Cat}_{\mathrm{top}}$.
+\end{defi}
+\begin{defi}[\textit{Functor between topological categories}]
+A \textit{functor $F$ between topological categories} is a functor such that the map 
+\[
+\begin{matrix}
+    F_{X,Y}: & \mathrm{Hom}_{\mathcal C} (X,Y ) & \to & 
+    \mathrm{Hom}_{\mathcal D} (F(X),F(Y) )
+    \\
+    & f & \mapsto & F(f)
+\end{matrix}
+\]
+is a continuous map between topological spaces.
+\end{defi}

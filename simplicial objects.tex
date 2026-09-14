@@ -1,0 +1,100 @@
+\begin{defi}[\textit{Category of combinatorial simplices}]
+    For each $n \geq 0$, we let $[n]$ denote the linearly ordered set $\{0, \ldots, n\}$. We let $\boldsymbol{\Delta}$ denote the category of \textit{combinatorial simplices}: the objects of $\boldsymbol{\Delta}$ are the linearly ordered sets $[n]$, and morphisms in $\boldsymbol{\Delta}$ are given by (nonstrictly) order-preserving maps.
+\end{defi}
+\begin{exam}
+    For example, $[5]$ and $[6]$ arre two objects of $\boldsymbol{\Delta}$. Moreover, the map
+    \[
+    f:[5] \to [6]
+    \]
+    \[
+    \begin{matrix}
+        1 \mapsto 1
+        \\
+        2\mapsto 1
+        \\
+        3 \mapsto 2
+        \\
+        4\mapsto 4
+        \\
+        5 \mapsto 6
+    \end{matrix}
+    \]
+    is an object of $\mathrm{Hom}_{\boldsymbol{\Delta}}([5],[6])$.
+    While the map
+     \[
+    f:[5] \to [6]
+    \]
+    \[
+    \begin{matrix}
+        1 \mapsto 1
+        \\
+        2\mapsto 4
+        \\
+        3 \mapsto 1
+        \\
+        4\mapsto 4
+        \\
+        5 \mapsto 6
+    \end{matrix}
+    \]
+    is not. \textcolor{blue}{SI}
+\end{exam}
+\begin{defi}[\textit{Simplicial objects and sets}]
+    If $\mathcal{C}$ is any category, a \textit{simplicial object} of $\mathcal{C}$ is a functor $\boldsymbol{\Delta}^{op} \to \mathcal{C}$. Dually, a \textit{cosimplicial object} of $\mathcal{C}$ is a functor $\boldsymbol{\Delta} \to \mathcal{C}$. A \textit{simplicial set} is a simplicial object in the category of sets.
+    The category of simplicial sets will be denoted by $\mathbf{Set}_{\Delta}$ or $\mathbf{Sset}$.
+\end{defi}
+\begin{nota}
+     If $J$ is a linearly ordered set, we let $\Delta^{J} \in \mathbf{Set}_{\Delta}$ denote the functor $[n] \mapsto \mathrm{Hom}([n], J)$, where the morphisms are taken in the category of linearly ordered sets \footnote{\textcolor{red}{Questo perche il funotre $\Delta^J$ va dalla cateogoria dei linaely ordered set (che è diversa da $\boldsymbol{\Delta}$ visto che contiene anche insiemi infiinti) verso Set}}. For each $n \geq 0$, we will write $\Delta^{n}$ in place of $\Delta^{[n]}$. 
+\end{nota}
+\begin{prop}
+\label{Yoneda for simplicial sets}
+     For any simplicial set $S$, there is a natural identification of sets $S_n \simeq \mathrm{Hom}_{\mathbf{Set}_{\Delta}}(\Delta^{n}, S)$.
+     \begin{proof}
+    The Yoneda lemma says that, for any controvariant functor $G$ and object $A$ we have
+    \[
+    \mathrm{Nat}(h^A,G) \cong G(A)
+    \]
+    Thus, for each natural trasformation $\eta : \Delta ^n \implies S$ we can link bijectively an element of $S_n$.       \textcolor{blue}{SI}
+     \end{proof}
+\end{prop}
+\begin{coro}
+    For any simplicial set $\Delta^m$, there is a natural identification of sets $\Delta^m(n) \simeq \mathrm{Hom}_{\mathbf{Set}_{\Delta}}(\Delta^{n}, \Delta^m)$.
+\end{coro}
+Thus, in order to define morphisms between simplicial sets, one can just define the the map on the vertices.
+\begin{defi}[\textit{Horns}]
+Let $j,n  \in \mathbb Z _{\geq 0}$ such that $j \leq n$. Let $\Lambda^n_j$ denote the \textit{j-th horn}, that is an element of $\mathbf{Set}_{\boldsymbol{\Delta}}$ defined as follows:
+\begin{itemize}
+    \item $\Lambda^n_j(m)=\{ p:[m] \to [n] \, \mid \, \{ j\} \cup p([m]) \neq [n]\}$
+
+    \item if $f: [m] \to [k]$ we define $\Lambda^n_j(f) :
+    \Lambda^n_j(k) \to \Lambda^n_j(m)
+    $ as $p \mapsto p \circ f$. \textcolor{red}{Mostra che $p\circ f$ soddisfa ancora la condizione di $\Lambda^n_j(m)$}.
+\end{itemize}
+\end{defi}
+\begin{rema}
+    It is clear that $\Lambda^n_j$ is a sub-functor of $\Delta^n$.
+\end{rema}
+
+    \textcolor{red}{Aggiugni osservazione con esempio pratico di questo Horn}
+\begin{rema}Let's fix two non-negative number $ k \leq n$.
+    Let $K$ be a simplicial set and let and $f$ a natural transformation
+    \[
+    f: \Delta^n \to K
+    \]
+    We have that $\Delta^n_0=\{g:[0]\to [n] \}=\{p_0, \dots , p_n \}$ where
+    \[
+    \begin{matrix}
+    p_i:& [0] & 
+ \to &  [n]
+ \\
+ & 0 & \mapsto i
+ \end{matrix}
+ \]
+  Thus we clearly have that
+  \[
+  f(0):\Delta^n_0 \to K(0)
+  \]
+\end{rema}
+\begin{defi}
+    The \textit{$k-$th vertex} for $\Delta^n$ is the element $p_k$ in $\Delta^n_0$. Moreover, its image in $K$ is the element $f(0)(p_k)$.
+\end{defi}

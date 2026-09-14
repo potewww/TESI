@@ -1,0 +1,211 @@
+\subsection{First definition}
+In this section le $V$ be a finite set and we will call the elements of $V$ 
+\textit{vertices}.
+\begin{defi}
+    A \textit{simplicial complex} on $V$ is a collection $K$ of nonempty subsets of $V$
+subject to two requirements:
+\begin{enumerate}
+    \item for any $v \in V$, $\{ v \} \in K$;
+    \item if $\tau \in K$, then for any $\sigma \subset \tau$ we have $\sigma \in K$.
+\end{enumerate}
+The element of $K$ are called \textit{simplices}.
+\end{defi}
+\begin{defi}
+    The \textit{dimension} of a simplex $\sigma$ in a complex $K$ is defined to be
+    \[
+    \mathrm{dim}(\sigma)=1-|\sigma|
+    \]
+    Moreover, the dimension of a simplicial complex $K$ is the maximum dimension of its simplices, i.e.
+    \[
+    \mathrm{dim}(K)
+    =
+    \mathrm{max}_{\sigma \in K} \mathrm{dim}(\sigma)
+    \]
+\end{defi}
+Thus, we have that all the singletons $\{ v\}$ lie in $K$ and that $\mathrm{dim}(\{ v\})=0$. We will write $K_i$ for the set of all $i$-dimensional simplices of $K$.
+\begin{exam}
+Let's see 3 examples:
+\begin{enumerate}
+    \item \textbf{Graphs:} let's consider a graph $(E,V)$, then the collection $K=K_0 \cup K_1$ where $K_0=V$ and $K_1=\{\{ x_1,x_2 \}\, | \, (x_1,x_2)\in E \text{ and } x_1 \neq x_2 \}$ is a simplicial complex.
+
+    \item \textbf{Solid simplex:}
+     for each integer $k \geq 0$, the solid $k$-simplex is the simplicial complex
+$\Delta(k)$ defined on the vertex set $\{0, \dots , k\}$ whose simplices are all possible subsets of
+vertices.
+
+\item \textbf{Hollow simplices}:
+the hollow $k$-simplex (for each integer $ k \geq 1$) is denoted $\partial \Delta(k)$ and
+defined exactly like a solid $k$-simplex, except that we discard the unique top-dimensional
+simplex $\{v_0, \dots, v_k\}$. 
+Thus, 
+$\partial \Delta(k)$
+has dimension $k-1$.
+\item \textbf{Horns:} the $k-$horn $\Lambda_k^n$
+is the union of all $(n-1)$-faces of $\Delta^n$ 
+except the one opposite to vertex $k$.
+\end{enumerate}
+\begin{defi}
+    Given two simplices $\sigma$ and $\tau$ of a simplicial complex $K$, we say that $\sigma$ is a
+\textit{face} of $\tau$ denoted $\sigma \leq \tau$, whenever every vertex of $\sigma$ is also a vertex of $\tau$.
+\end{defi}
+\end{exam}
+Given a pair $\sigma \leq \tau$ of simplices of a simplicial complex $K$, we call the difference $\mathrm{dim} \tau-\mathrm{dim}\sigma$
+the \textit{codimension} of $\sigma$ as a face of $\tau$; note that the codimension is always a non-negative integer.
+\subsection{SUBCOMPLEXES, CLOSURES AND FILTRATIONS}
+\begin{defi}
+     Let $K$ be a simplicial complex.
+     A subset $L \subset K$ of simplices is called a
+\textit{subcomplex} of $K$ if it satisfies the following property: for each simplex $ \tau$ in $L$, if $\sigma$ is a face of $\tau$
+in $K$, then $\sigma$ also belongs to $L$.
+\end{defi}
+In the previous definition, we are not
+requiring that every vertex of $K$ has to be a vertex of $L$.
+\begin{exam}
+    Each hollow $k$-simplex $\partial \Delta (k) $ naturally forms a subcomplex of the corresponding solid $k$-simplex $\Delta(k)$; each vertex of a given simplicial complex is automatically a
+subcomplex.
+\end{exam}
+\begin{defi}
+     The closure of a collection of simplices $K'$ in a simplicial complex $K$ is defined to be the smallest subcomplex $L \subset K$ satisfying $K'\subset L$.
+\end{defi}
+Evidently, a nonempty subcollection $K'\subset K$ of simplices forms a subcomplex if and only if it
+equals its own closure. It should be noted that the closure of a given collection $K'$ of simplices
+can be much larger than $K'$.
+\begin{defi}
+    Let $K$ be a simplicial complex; a filtration of $K$ (of length $n$) is a nested
+sequence of subcomplexes of the form
+\[
+F_1K \subset F_2K \subset \dots \subset F_{n-1}K \subset F_nK= K
+\]
+In general, the dimensions of the intermediate $F_iK$ are not constrained by $i$. On the other hand,
+in order to have a well-defined notion of length, we require $F_iK \neq  F_{i+1}K$ for all $i$.
+\end{defi}
+\subsection{GEOMETRIC REALIZATION}
+\begin{defi}
+The \textbf{geometric simplex} spanned by a collection of points $\{x_0, x_1, \ldots, x_k\}$ 
+in $\mathbb{R}^n$ is the closed subset of $\mathbb{R}^n$ given by
+\[
+    \left\{ \sum_{i=0}^{k} t_i x_i \;\middle|\; \text{where } t_i \geq 0 
+    \text{ and } \sum_{i=0}^{k} t_i = 1 \right\}.
+\]
+\end{defi}
+\begin{defi}
+    The points $\{x_0, \ldots, x_k\}$ are said to be \textit{affinely independent} 
+if the collection of vectors
+\[
+    \{(x_1 - x_0),\, (x_2 - x_0),\, \ldots,\, (x_k - x_0)\}
+\]
+is linearly independent.
+\end{defi}
+ There can, therefore, be at most $(n+1)$ affinely independent 
+points in $\mathbb{R}^n$; the canonical example of such a set has $x_0$ as the origin 
+while $x_i$ for $0 < i \leq n$ is the standard basis vector with $1$ in the $i$-th 
+coordinate and zeros elsewhere.
+\begin{defi}
+    Let $\phi : K_0 \to \mathbb{R}^n$ be any function that sends the vertices of $K$ 
+to points in $\mathbb{R}^n$. The \textbf{geometric realization} of $K$ \textit{with 
+respect to $\phi$} is the union
+\[
+    |K|_\phi = \bigcup_{\sigma \in K} |\sigma|_\phi,
+\]
+where for each $\sigma = \{v_0, \ldots, v_k\}$ in $K$, the set $|\sigma|_\phi \subset 
+\mathbb{R}^n$ is the geometric simplex spanned by the points $\{\phi(v_0), \ldots, \phi(v_k)\}$.
+\end{defi}
+If we use a particularly degenerate $\phi : K_0 \to \mathbb R^n$, such as the map sending every vertex
+to the origin, then the topological space $|K|_\phi \subset\mathbb R_n$ might be quite uninteresting and bear no
+resemblance with $K$.
+\begin{defi}
+We call $\phi : K_0 \to \mathbb R^n$ an \textit{affine embedding} of $K$ in $R^n$ if $\phi$ is injective (i.e.,
+it sends different vertices to different points) and if its image $\phi(K_0)$ is affinely independent.
+\end{defi}
+It
+turns out that the topology of $|K|_\phi$ is independent of the choice of $\phi$ provided that we stay within
+the realm of affine embeddings.
+\begin{prop}
+    For any two affine embeddings $\phi, \psi : K_0 \to \mathbb R^n$, there is a homeomorphism
+$|K|_\phi \cong |K|_\psi$ between the corresponding geometric realizations.
+\begin{proof}
+Let $K_0 = \{v_0, \ldots, v_k\}$ be the vertex set of $K$; for each $i$ in $\{1, \ldots k\}$ 
+define the following sets of vectors in $\mathbb{R}^n$
+\[
+    x_i = \phi(v_i) - \phi(v_0) \qquad \text{and} \qquad y_i = \psi(v_i) - \psi(v_0).
+\]
+Since the vectors $\{x_i\}$ and $\{y_i\}$ are linearly independent by our assumption on 
+$\phi$ and $\psi$, they each span (possibly distinct) $k$-dimensional subspaces of 
+$\mathbb{R}^n$. Thus, there is an invertible $n \times n$ matrix $M$ sending $x_i$ to 
+$y_i$ for each $i$, and this $M$ maps $|K|_\phi$ to $|K|_\psi$ homeomorphically (è continua poiche è polinomio in ogni componente, quindi è continua in ogni componente).
+\end{proof}
+\end{prop}
+In light of the preceding result, we will usually write the geometric realization of a simplicial
+complex $K$ as $|K|$, and omit any mention whatsoever of the affine embedding $\phi$. It is often
+convenient to use the endpoints of standard basis vectors in $\mathbb R^n$ as targets of the vertices — this
+ensures, for instance, that every simplicial complex $K $ has a geometric realization embeddable in
+$\mathbb R^n$ for $n = \#K_0$. 
+\begin{exam}
+    The geometric realization $|\Delta(k)|$is homeomorphic to a $k$-dimensional disk while the realization of 
+    $\partial \Delta (k)$ is a homeomorphic to the $(k-1)$-dimensional sphere.
+\end{exam}
+\subsection{Nerves for a topological space}
+\begin{defi}
+The \textbf{nerve} $N(U_\bullet)$ of an open cover $\{U_\alpha \mid \alpha \in A\}$ 
+of a topological space $X$ is the simplicial complex whose $i$-simplices are given 
+by all subsets $\sigma \subset A$ of cardinality $(i+1)$ for which the intersection
+\[
+    \mathbf{Supp}(\sigma) := \bigcap_{\alpha \in \sigma} U_\alpha
+\]
+is nonempty.
+\end{defi}
+This intersection $\mathrm{Supp}(\sigma) \subset X$ is called the support of the simplex
+$\sigma$, and those encountering this notion for the first time should beware
+that $\sigma \leq \tau$ in $N(U_\bullet)$ means 
+$\mathrm{Supp}(\sigma)
+\supset
+\mathrm {Supp} (\tau)$
+as subsets of $X$.
+
+Having gone through the effort of finding an open cover $U_\bullet$ of a
+topological space $X$, one wonders to what extent the homotopy type
+of $X$ is captured by the geometric realization $|N(U_\bullet)|$ of the associated nerve.
+If we
+require all nonempty supports to be contractible subsets of X, then the following miracle occurs.
+\begin{theo}
+    [The Nerve theorem]
+Let $\{U_\alpha \mid \alpha \in A\}$ be a finite open cover of a topological space $X$. 
+If each simplex $\sigma \in N(U_\bullet)$ has contractible support 
+$\mathbf{Supp}(\sigma) \subset X$, then $|N(U_\bullet)|$ is homotopy equivalent to $X$.
+\begin{proof}
+Let $X(U_\bullet)$ be the subset of the product $X \times |N(U_\bullet)|$ containing 
+all pairs $(x, u)$ for which there is a simplex $\sigma$ in $N(U_\bullet)$ satisfying 
+both $x \in \mathbf{Supp}(\sigma)$ and $u \in |\sigma|$. There are natural projection 
+maps from $X(U_\bullet)$ to both $X$ and $|N(U_\bullet)|$:
+\[
+\begin{tikzcd}
+    & X(U_\bullet) \arrow[dl, "p"'] \arrow[dr, "q"] & \\
+    X & & \mid N(U_\bullet) \mid
+\end{tikzcd}
+\]
+In particular, $p(x,u) = x$ and $q(x,u) = u$ for every $(x,u)$ in $X(U_\bullet)$. 
+Next, we show that for each point $x$ in $X$ and $u$ in $|N(U_\bullet)|$, the fibers 
+$p^{-1}(x)$ and $q^{-1}(u)$ are contractible subsets of $X(U_\bullet)$.
+
+\textbf{1. Fibers of $p$:} For each point $x$ in $X$, the fiber $p^{-1}(x) \subset 
+X(U_\bullet)$ is homeomorphic to the set of all $u \in |N(U_\bullet)|$ lying in the 
+realizations of simplices $\sigma$ whose supports contain $x$. But all such $\sigma$ 
+must be faces of the single simplex $\sigma_x$ in $N(U_\bullet)$ whose support is the 
+intersection of all $U_\alpha$ satisfying $x \in U_\alpha$. Thus, $p^{-1}(x)$ is 
+homeomorphic to the geometric realization of $|\sigma_x|$, which must be contractible 
+by Proposition~2.6.
+
+\textbf{2. Fibers of $q$:} Given $u$ in $|N(U_\bullet)|$, let $\sigma_u \in N(U_\bullet)$ 
+be the unique simplex containing $u$ in the interior of its realization. The fiber 
+$q^{-1}(u) \subset X(U_\bullet)$ is homeomorphic to the support $\mathbf{Supp}(\sigma_u) 
+\subset X$, which is contractible by assumption.
+
+\textbf{3. Finale:} There is a variant of Theorem
+\footnote{S Smale’s 1957 paper A "Vietoris Mapping Theorem for Homotopy".}, and this result implies that sufficiently well-behaved 
+maps --- such as our $p$ and $q$ --- induce homotopy equivalences if their fibers over 
+all \textit{points} of their codomains are contractible\textsuperscript{2}. An appeal 
+to this  theorem establishes that $X$ and $|N(U_\bullet)|$ are both 
+homotopy equivalent to $X(U_\bullet)$ via $p$ and $q$ respectively, so the desired 
+conclusion follows.
+\end{proof}
+\end{theo}

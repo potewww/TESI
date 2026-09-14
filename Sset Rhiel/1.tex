@@ -1,0 +1,175 @@
+
+
+
+In $\Delta$ we can find a "natural" set of generating morphism. 
+Let fix $n \in \mathbb N _{\geq1}$, then we can define $n+1$ maps $d^i: [n-1]\to[n] $ with $i \in \{0 , \dots , n \}$ in the following way
+\[
+\begin{matrix}
+    d^i(k)=
+    \begin{cases}
+        k & \text{if } k <i
+        \\
+        k+1 & \text{if } k \geq i
+    \end{cases}
+\end{matrix}
+\]
+Moreover, fixed $n \in \mathbb N$ we can define $n+1$ maps $s^i: [n+1]\to[n] $ with $i \in \{0 , \dots , n \}$ in the following way
+\[
+\begin{matrix}
+    s^i(k)=
+    \begin{cases}
+        k & \text{if } k \leq i
+        \\
+        k-1 & \text{if } k > i
+    \end{cases}
+\end{matrix}
+\]
+\begin{defi}
+    The maps $d^i$ are called \textit{coface } maps and the maps $s^i$ are called \textit{codegeneracy } maps
+\end{defi}
+It is can be proved that every morphism of $\Delta$ can be expressed as a
+composite of the coface and codegeneracy maps.
+
+    Given a simplicial set $X$, $n \in \mathbb N$ and $i \in \{ 0 , \dots , n\}$ we can define
+    the maps
+    \[
+    \begin{matrix}
+        d_i:=X(d^i):&X(n)\to X(n-1)
+        \\
+    s_i:=X(s^i):&X(n)\to  X(n+1) &
+    \end{matrix}
+    \]
+This maps satisfies the following relations:
+\begin{equation}
+\label{eq:cosimplicial_relations}
+\begin{aligned}
+    d^j d^i &= d^i d^{j-1}, \quad i < j \\
+    s^j s^i &= s^i s^{j+1}, \quad i \leq j \\
+    s^j d^i &= \begin{cases}
+        1, & i = j,\, j+1 \\
+        d^i s^{j-1}, & i < j \\
+        d^{i-1} s^j, & i > j+1.
+    \end{cases}
+\end{aligned}
+\end{equation} \textcolor{red}{fai le verifiche}
+\begin{defi}
+    The maps $d_i$ are called \textit{face} maps and the maps $s_i$ are called \textit{degeneracy} maps. Moreover, given a simplicial set $X$, we will say that a $n$-simplex $x\in X_n$ is \textit{degenerate} if there exists an $i \in \{0, \dots , n -1\}$ such that $s_i(y)=x$ for some $y \in X_{n-1}$.
+\end{defi}
+Let's see now these maps in the case $X=\Delta^n$. Since $\Delta^n=\mathrm{Hom}_{\Delta}(-,[n])$ we have that:
+\[
+\begin{matrix}
+    \Delta^n([m])
+    =
+    \Delta^n_m
+    =
+    \mathrm{Hom}_{\Delta}([m],[n])
+    \\
+    \Delta^n(f:[m]\to[k])=(f^*:\mathrm{Hom}_{\Delta}([k],[n])
+    \to
+    \mathrm{Hom}_{\Delta}([m],[n])
+    )
+\end{matrix}
+\]
+Thus, we can compute explicitely also $d_i$ and $s_i$:
+\[
+\begin{matrix}
+    d_i:\Delta^n_k \to \Delta^n_{k-1} & \text{sends }([k]\overset{f}{\to}[n]) 
+    \mapsto 
+    d_i^*=([k-1]\overset{d^i}{\to}[k]
+    \overset{f}{\to}[n]
+    )
+    \\
+    s_i:\Delta^n_k \to \Delta^n_{k+1} & \text{sends }([k]\overset{f}{\to}[n]) 
+    \mapsto 
+    s_i^*=([k+1]\overset{s^i}{\to}[k]
+    \overset{f}{\to}[n]
+    )
+\end{matrix}
+\]
+\begin{prop}
+        The non-degenerate $k$-simplices of $\Delta^n$
+are precisely the injective maps $[k] \to [n]$ in $\Delta$.
+In particular, the simplicial set $\Delta^n$ has a unique non-degenerate $n$-simplex, which corresponds
+to the identity map at $[n]$. 
+\begin{proof}
+    Let $a\in \Delta^n_{k+1}$ a $(k+1)$-simplex ($a: [k+1] \to [n]$).
+    \\
+    $(\implies)$ By contronominality, let's suppose that $a$ is degenerative, then there exists a map $b:[k]\to [n]$ such that $s_i(b)=a$. Then we have that $a=([k+1] \overset{s_i}{\to }[k] \overset{b}{\to}[n])=(b \circ s_i)$. Since $s_i $ is not injective, thus also $a$ it is not. Thus we have proved that if $a$ is injective it is non degenerative.
+    \\
+    $(\impliedby)$Let's prove also this one by contronominality. If $a$ is a non injective map, then we have (\textcolor{red}{la mappa non dovrebbe essere difficile da costuire })
+\end{proof}
+\end{prop}
+
+
+Let's consider now also the following definition for simplicial sets:
+\begin{defi}
+\label{def:simplicial_set}
+A \textit{simplicial set} $X$ is a collection of sets $X_n$ for each integer $n \geq 0$ together with functions $d_i \colon X_n \to X_{n-1}$ and $s_i \colon X_n \to X_{n+1}$ for all $0 \leq i \leq n$ and for each $n$ satisfying the following relations:
+\begin{equation}
+\label{eq:simplicial_relations}
+\begin{aligned}
+    d_i d_j &= d_{j-1} d_i, \quad i < j \\
+    s_i s_j &= s_{j+1} s_i, \quad i \leq j \\
+    d_i s_j &= \begin{cases}
+        1, & i = j,\, j+1 \\
+        s_{j-1} d_i, & i < j \\
+        s_j d_{i-1}, & i > j+1.
+    \end{cases}
+\end{aligned}
+\end{equation}
+\end{defi}
+It can be proven that the two definitions are equivalent(\textcolor{red}{cerca referenza dove viene fatto}).
+Anyway, it is easy to see that the fisrt definition implies the second.
+\begin{defi}
+A simplicial set $X$ has an associated \textit{category of elements} $\mathbf{el}\, X$, 
+in this case called the \textit{category} of simplices, obtained by applying the 
+Grothendieck construction to the functor $X \colon \boldsymbol{\Delta}^{\mathrm{op}} 
+\to \mathbf{Set}$. Objects of $\mathbf{el}\, X$ are simplices $x \in X_n$ for some $n$. 
+A morphism $x \in X_n \to y \in X_m$ is given by a map $f \colon [n] \to [m]$ in 
+$\boldsymbol{\Delta}$ such that $yf = x$. 
+\end{defi}
+\begin{exam}[Nerve of a category]
+Let $\mathcal{C}$ be any small category. Define the \textit{nerve} of $\mathcal{C}$ to be the simplicial set $N\mathcal{C}$ defined as follows:
+\begin{align*}
+    N\mathcal{C}_0 &= \operatorname{ob} \mathcal{C} \\
+    N\mathcal{C}_1 &= \operatorname{mor} \mathcal{C} \\
+    N\mathcal{C}_2 &= \{\text{pairs of composable arrows } \to\to \text{ in } \mathcal{C}\} \\
+    &\vdots \\
+    N\mathcal{C}_n &= \{\text{strings of } n \text{ composable arrows } \to\to \cdots \to \text{ in } \mathcal{C}\}.
+\end{align*}
+The degeneracy map $s_i \colon N\mathcal{C}_n \to N\mathcal{C}_{n+1}$ takes a string of $n$ composable arrows
+\[
+    c_0 \to c_1 \to \cdots \to c_i \to \cdots \to c_n
+\]
+and obtains $n+1$ composable arrows by inserting the identity at $c_i$ in the $i$-th spot. The face map $d_i \colon N\mathcal{C}_n \to N\mathcal{C}_{n-1}$ composes the $i$-th and $i+1$-th arrows if $0 < i < n$, and leaves out the first or last arrow for $i = 0$ or $n$ respectively. One can verify directly that these maps satisfy the relations from \S2. However, we decline to do so because this will become obvious once we redefine the nerve of a category in \S4.
+\end{exam}
+
+\begin{exam}
+To begin, we define a \textit{covariant} functor $\Delta \colon \boldsymbol{\Delta} \to \mathbf{Top}$ that sends $[n]$ to the standard topological $n$-simplex
+\[
+    \Delta_n = \{(x_0, \ldots, x_n) \in \mathbb{R}^{n+1} \mid x_0 + \cdots + x_n = 1,\, x_i \geq 0\}.
+\]
+The morphisms $d^i \colon \Delta_{n-1} \to \Delta_n$ insert a zero in the $i$-th coordinate, while the morphisms $s^i \colon \Delta_{n+1} \to \Delta_n$ add the $x_i$ and $x_{i+1}$ coordinates. Geometrically, $d^i$ inserts $\Delta_{n-1}$ as the $i$-th face of $\Delta_n$ and $s^i$ projects the $n+1$ simplex $\Delta_{n+1}$ onto the $n$-simplex that is orthogonal to its $i$-th face.
+Let now $Y$ be any topological space. We define a simplicial set $SY$ by defining $SY_n = \mathbf{Top}(\Delta_n, Y)$ to be the set of continuous maps from the standard topological $n$-simplex to $Y$. Elements of this set are called $n$-simplices of $Y$ in algebraic topology, which coincides with our terminology. Pre-composition by $d^i$ induces a map of sets
+\[
+    d_i \colon \mathbf{Top}(\Delta_{n+1}, Y) \to \mathbf{Top}(\Delta_n, Y),
+\]
+which obtains a singular $n$-simplex as the $i$-th face of a singular $n+1$-simplex. Similarly, pre-composition by $s^i$ induces a map of sets
+\[
+    s_i \colon \mathbf{Top}(\Delta_{n-1}, Y) \to \mathbf{Top}(\Delta_n, Y),
+\]
+whose image consists of the degenerate singular $n$-simplices, which are continuous functions $\Delta_n \to Y$ that factor through $\Delta_{n-1}$ along $s^i$. 
+The morphisms $d_i$ and $s_i$ will satisfy (\ref{eq:simplicial_relations}) because the $d^i$ and $s^i$ satisfy the dual relations (\ref{eq:cosimplicial_relations}). This makes $SY$ a simplicial set. It is called the \textit{total singular complex} of a topological space.
+\end{exam}
+
+In fact, both $N$ and $S$ are functors with a wide variety of applications. The functor $S$ is implicit in the definition of singular homology, the $n$-th homology functor factoring as
+\[
+    H_n(-, \mathbb{Z}) \colon \mathbf{Top} \xrightarrow{S} \mathbf{sSet} \xrightarrow{F_\xi} \mathbf{sAb} \xrightarrow{\sum_i (-1)^i d_i} \mathbf{Ch}_{\mathbb{Z}} \xrightarrow{H_n} \mathbf{Ab}.
+\]
+The first functor associates the total singular complex to each space. The second
+maps this to the simplicial abelian group, with $FSY_k$ the free abelian group on
+the $k$-simplices of $S_Y$. The third functor converts this into a chain complex with
+differentials defined to be the alternating sum of the face maps of the simplicial
+abelian group. 
+The final functor takes homology of this chain complex, yielding the
+homology of the space $Y$.

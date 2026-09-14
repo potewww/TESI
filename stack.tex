@@ -1,0 +1,100 @@
+For this chapter, let fix $\mathcal C$ a category and $(\mathcal J,\mathcal C)$ a site (add all the hypotesis to $\mathcal C$ to have a site well defined).
+\begin{defi}
+A category $X$ \textit{is over $\mathcal C$} if there exists  a functor $\pi : X \to \mathcal C$. An object $E \in \mathrm{Ob}(X)$  \textit{is over an object}  $S \in \mathrm{Ob}(\mathcal C)$ (also called \textit{lifting of $S$}) if $\pi(E)=S$.
+\end{defi}
+
+\begin{defi}[\textit{Category fibered in groupoids  }]
+    Let $X$ a category over $\mathcal  C$. We say that $X$ is a 
+\textit{category fibered in groupoids  over $S$}, or
+\textit{
+groupoid fibration over $S$} 
+if for any choice of :
+\begin{enumerate}
+    \item object $S,T \in \mathrm   {Ob}(\mathcal C)$;
+
+    \item morphism $f: T \to S$ in $\mathcal C$
+
+    \item lifting $E \in \mathrm {Ob} (X)$ of $S$ (thus we have $\pi(E)=S$.
+\end{enumerate}
+there exists a lifting $F$ for $T$ ($\pi(F)=T$) and a \textit{lifting } $\overline f $ of $f$ (a map $\overline f : F \to E$ such that $\pi(\overline f)=f$) and the lifting $\overline f$ is unique ap to a \textit{unique isomorphism} (thus for any other object and map $f' : F' \to E$ such that $\pi(f')=f$ there exists a unique morphism $\alpha : F \to F'$ such that $\alpha \circ f' = \overline f$).
+\[
+\begin{tikzcd}
+    F'\arrow[r, "f'"]  &  E, & \pi(F')=T & \pi(f')=f
+    \\
+    F \arrow[r, "\overline f"]  &  E & \pi(F)=T & \pi(\overline f)=f
+    \\
+    T \arrow[r, "f"]   &  S 
+\end{tikzcd}
+\]
+\[
+\begin{tikzcd}
+F' \arrow[rd, "f'"]
+\\
+F \arrow[r, "\overline f"]
+\arrow[u, "\alpha"]
+& E
+\end{tikzcd}
+\]
+Sometimes we will write $f^*E$ for $F$ and $f_E$ for $\overline f$ \textcolor{red}{questa cosa ancora mai usata}.
+\end{defi}
+Now let's fix some notation. 
+\begin{itemize}
+    \item for a given $\{ S_i \to S\}$ open cover of $S$ we will write $S_{ij}$ for $S_i \times _S S_j$ (we clearly have an isomorphism $S_{ij} \cong S_{ji}$).
+
+    \item Let's fix $i \in I$. We define $E_{|S_i}$ as the lifting of $S_i$ using the map $s_i$, thus we have the following diagram
+    \[
+    \begin{tikzcd}
+        E_{|S_i} \arrow[r] & E_i
+        \\
+        S_i \arrow[r, "s_i"] & S
+    \end{tikzcd}
+    \]
+
+    \item Let's fix two indexes $i,j$.  Given $S_i \to S$ we define ${E_i}_{|S_{ij}}$ as the lifting of the map $s_i\circ p_i:S_{ij} \to S$ ($p_i$ are the projections given by the fiber product); thus we have the following diagram
+    \[
+    \begin{tikzcd}
+    {E_i}_{|S_{ij}} \arrow[r ]& E &
+    \\
+    S_{ij} \arrow[r, "s_i \circ p_i"] & S & 
+    \end{tikzcd}
+    \]
+    Moreover, we can consider the lifting defined using the map $s_j \circ p_j$ as in the following diagram
+    \[
+    \begin{tikzcd}
+    {E_j}_{|S_{ij}} \arrow[r]& E_j &
+    \\
+    S_{ij} \arrow[r, "s_j \circ p_j"] & S & 
+    \end{tikzcd}
+    \]
+    Thus, assuming that the category is fibered in groupoids and since the above diagram commutes (we have $s_i \circ p_i = s_j \circ p_j$ for the property of the fiber product), there exists the isomorphism ${E_i}_{|S_{ij}} \overset{\alpha_{ij}}{\cong}{E_j}_{|S_{ij}}$.
+    \item Now we want to deal the case with tre indexes, thus lte's fix $i,j,k \in I$.
+    We define ${\alpha_{ij}}_{|S_{ijk}}$ as the lifting of the map $s_i \circ p_i \circ p_{ij} $ (where $p_{ij}: S_{ij} \to S_{ijk}$ is the canonical projection map) and we have the following diagram
+    \[
+    \begin{tikzcd}
+    {E_i}_{|S_{ijk}}  \arrow[r] & E
+    \\
+    S_{ijk} \arrow[r, "s_i \circ p_i \circ p_{ij}"]& S
+    \end{tikzcd}
+    \]
+    Moreover, we can consider the lifting defined using the map $s_j \circ p_j \circ p_{ij}$ as in the following diagram
+    \[
+    \begin{tikzcd}
+    {E_j}_{|S_{ijk}} \arrow[r] & E
+    \\
+    S_{ijk} \arrow[r, "s_j \circ p_j \circ p_{ij}"]& S
+    \end{tikzcd}
+    \]
+    from the properties of the fiber product and assuming again that the category is fibered in groupoids, we have that there exists an isomorphism ${\alpha_{ij}}_{|S_{ijk}}: {E_i}_{|S_{ijk}} \to {E_j}_{|S_{ijk}}$. Replacing $i$ or $j$ with $k$ we can build also the morphisms ${\alpha_{ik}}_{|S_{ijk}}$ and ${\alpha_{jk}}_{|S_{ijk}}$. 
+\end{itemize}
+
+\begin{defi} {Let $X$ be a category fibered in groupoids over $\mathcal{C}$. A} \textit{descent datum} for $X$ over an object $S$ of $\mathcal C$ is the following: 
+\begin{enumerate}
+    \item 
+an open covering $\{S_i \to S\}$; 
+\item
+for every $i$, a lifting $E_i$ of $S_i$ to $X$; 
+\item for every $i$, $j$ an isomorphism $\alpha_{ij} \colon E_i \mid S_{ij} \to E_j \mid S_{ij}$ in the fiber which satisfies the cocycle condition $\alpha_{ik} = \alpha_{jk} \circ \alpha_{ij}$ over $S_{ijk}$.
+\textcolor{red}{Ma qui la richiesta è solamente della condizione di ccociclo? In teoria lesistenza degli isomorfismi viene dallosservazione sopra. In più, se richiedo anche lessitenza poi non ha senso la restrizione.}
+\end{enumerate}
+{The descent datum is said to be} \textit{effective} {if there exists a lifting $E$ of $S$ to $X$ together with isomorphisms $\alpha_i \colon E \mid S_i \to E_i$ in the fiber such that $\alpha_{ij} = \alpha_j \mid S_{ij} \circ (\alpha_i \mid S_{ij})^{-1}$.}
+\end{defi}

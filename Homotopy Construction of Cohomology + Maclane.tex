@@ -1,0 +1,409 @@
+
+
+
+\subsection{Maclane spaces, Huruwichtz theorem and Brown representability theorem}
+\begin{defi}[Eilenberg–MacLane space]
+    A path connected topological space $X$ such that $\pi_n(X)\neq 0$ for exactly only one $n \in \mathbb N_{\geq1}$ is called \textit{Eilenberg–MacLane space}. If we have the relation $\pi_n(X)\cong G$ for some group $G$, we will say that $X$ is a $K(G,n)$ space.
+\end{defi}
+\begin{exam}For example, fixing a group $G$, a  $K ( G , 1)$ space 
+    is a path-connected space whose fundamental group is isomorphic to $G$ such that has a contractible universal covering space.
+\end{exam}
+Assuming some hypothesis on $G$, one can prove the existence of this groups also for $n>1$:
+\begin{prop}
+    Let $n>1$ and $G$ be an abelian group. There exist a CW complex such that is a  $K(G,n)$ space.
+    \begin{proof}
+        ATHCER section 4.2
+    \end{proof}
+\end{prop}
+Are these spaces unique?
+\begin{theo}
+    The homotopy type of a CW complex $K(G,n)$ is uniquely determined by $G$ and $n$. Which means that if $X$ and $Y$ are both $K(G,n)$ spaces, then we have that $X \simeq Y$ (they are homotopic equivalent).
+\end{theo}
+\begin{theo}[Hurewicz]
+     If a space $X$ is
+     $(n-1)$-connected,
+     $n\geq 2$ , then 
+     $H^i(X)=0$
+     for $i<n$
+and 
+$\pi_n(X)\approx H^n(X)$. 
+If a pair 
+$(X,A)$
+is 
+$(n-1)$-connected, $n\geq 2$ , with $A$ 
+simply-connected and nonempty, then $H^i(X,A)=0$ for $i<n$ and $\pi_n(X,A)\approx H^n(X,A)$.
+\end{theo}
+
+\subsection{The Homotopy Construction of Cohomology}
+
+ \textcolor{red}{pagina 394 da inserire ancora }
+
+\begin{defi}
+The notation $[X,Y]$ denotes the set of {free homotopy classes of continuous maps} between topological spaces $X$ and $Y$. Two continuous maps $f,g:X\to Y$ are called \textit{freely homotopic} if there exists a continuous map $H:X\times [0,1]\to Y$ such that $H(x,0)=f(x)$ and $H(x,1)=g(x)$ for all $x \in X$.
+\end{defi}
+
+
+\begin{defi}
+Let $(X,x_0)$ and $(Y,y_0)$ be pointed topological spaces. A continuous map
+\[
+f:(X,x_0)\longrightarrow (Y,y_0)
+\]
+is called a \emph{based map} if
+\[
+f(x_0)=y_0.
+\]
+Two based maps
+\[
+f,g:(X,x_0)\longrightarrow (Y,y_0)
+\]
+are said to be \emph{based homotopic} ($f\simeq _* g$) if there exists a continuous map
+\[
+H:X\times I\longrightarrow Y
+\]
+such that
+\[
+H(x,0)=f(x),\qquad H(x,1)=g(x)
+\]
+for every $x\in X$, and
+\[
+H(x_0,t)=y_0
+\]
+for every $t\in I$.
+We denote by
+\[
+\langle X,Y\rangle
+\]
+the set of equivalence classes of based maps under based homotopy, namely
+\[
+\langle X,Y\rangle
+:=
+\operatorname{Map}_*((X,x_0),(Y,y_0))/\simeq_* .
+\]
+\textcolor{red}{Questa definizione sta ometttendo i punti base $x_0$ e $y_0$ giusto ?}
+\end{defi}
+In this section we want to answer two questions.
+\begin{center}
+    Fixed the functor  $h^n(X):=\langle X,K(G,n)\rangle$, when does a sequence of
+spaces $K_n$ define a cohomology theory by setting $ h^n(X)=\langle X,K_n\rangle$?
+\end{center}
+In order to answer the previous question, we want to put a group structure on the set $\langle X,K \rangle $ arising from a special structure on $K$.
+\begin{defi}
+    For a topological space $K$, we can define the \textit{loop space} $\Omega K$ as the space of loops with as base point a fixed point of $K$.
+\textcolor{red}{Anche qui, andrebbe specificato un punto $k \in K$, per il momento ... ogni volta che mi serve un punto fisso per $K$ scrivero $k$.}
+\end{defi}
+We can consider $\Omega K$ as a topological space, indeed we have that $\Omega K \subseteq K^{I}$. Since we can give to $K^{I}$ the compact-open topology 
+\footnote{
+A basis for $X^Y$ consists of collections of maps sending a finite family of compact subsets $K_i \subset Y$ to corresponding open subsets $U_i \subset X$.
+}
+then we can give to $\Omega K$ the subspace topology.
+\begin{rema}
+We can define an operation on the topological space $\Omega K$: 
+\[
+\begin{matrix}
+    * : & \Omega K \times \Omega K & \to & \Omega K
+    \\
+    &
+    (\alpha,\beta) & \mapsto & \alpha * \beta
+\end{matrix}
+\]
+where the operation $*$ is the composition of the loops. This give an operation on $ \langle X, \Omega K \rangle$ as
+\[
+(f + g)(x)=f(x) * g(x)
+\]
+\end{rema}
+Now, we want to give to $\Omega K$ the same operation but arising it from another construction.
+\begin{rema}
+    Clearly, we have that
+    \[
+    \langle S^n , K\rangle = \pi_1(K)
+    \]
+    thus, in this case it has the obvious group structure.
+\end{rema}
+\begin{defi}
+    For a topological space $X$ we can define the \textit{suspension } of $X$ as
+    \[
+    SX:=\frac{X \times [0,1]}{(X \times \{ 0\} )\cup
+    (X \times \{ 1\} )
+    }
+    \]
+    and (choosing a basepoint for $X$)the \textit{reduced suspension}
+    \[
+    \Sigma X := \frac{SX}{\{x_0\} \times [0,1]  }
+    \]
+ \end{defi}
+ More in general, we can give a group structure (pag 394) also to
+ \[
+ \langle SX, K \rangle
+ \]
+ and one can also prove the homeomorphism 
+ \[
+ \langle SX, K \rangle
+ \approx
+  \langle \Sigma X, K \rangle
+ \]
+ In this way we have a group structure on
+ \[
+  \langle \Sigma X, K \rangle
+ \]
+ \begin{prop}
+     Holds the following relation
+     \[
+      \langle SX, K \rangle
+      =
+       \langle X, \Omega K \rangle
+     \]
+ \end{prop}
+ One can prove that the the two operations defined on $\langle X, \Omega K \rangle$ are the same.\textcolor{red}{da vedere}
+ \\
+ Now we have that $\langle X, \Omega K \rangle$ is a group with:
+ \begin{itemize}
+    \item $e_{\langle X, \Omega K \rangle}=i$ where $i: X \to \Omega K$ and $i(x):=k$ for any $x \in X$;
+    \item and the inverse for an arbitrary $f$ is the map
+     \[
+     \begin{matrix}
+        g: & X & \to & K 
+        \\
+        & t & \mapsto & \overline {f}(t)       
+     \end{matrix}
+     \]
+     where $\overline{f}(t)$ is the loop $f$ percorso al contrario.
+     \textcolor{red}{Da mostrare che la mappa $g$ sia effettivamente una mappa continua tra sapzi topologici.}
+ \end{itemize}.
+Since we want a cohomology, we want also that $\langle X, \Omega K \rangle$ is abelian. This can be achieved choosing $K=\Omega K'$ (one can prove that is abelian generalizing the proof of abelianity of $\pi_2(\cdot)$). Thus, in order to define a cohomology theory, one can assume that the sequence $K_n$ is a sequence of double loopspace 
+ \footnote{One can also ask less then thi hipothesys pag. 396 Atcher, in fact it would suﬃce to have just a weak homotopy equivalence $K_n
+\to \Omega L_n$ for some space $L_n$ since this would induce a bijection
+$\langle X,K_n\rangle=\langle X, \Omega L_n\rangle$.} . 
+These observations lead to the following definition.
+\begin{defi}
+An \textit{$\Omega$-spectrum} is a sequence
+of CW complexes $( K_i)_{i \in \mathbb N}$ together with weak homotopy equivalences $K_n \to \Omega K_{n+1}$
+for all $n$.
+\end{defi}
+Using a theorem of Milnor mentioned above it would be possible to
+replace ‘weak homotopy equivalence’ by ‘homotopy equivalence’ in the previous definition.
+\begin{theo}
+    If $(K)_{n\in \mathbb N}$ is an $\Omega$-spectrum, then the functors 
+    $X\mapsto  h^n(X)=\langle X,K_n\rangle$,
+$n\in \mathbb Z$ , define a reduced cohomology theory on the category of basepointed CW complexes and basepoint-preserving maps.
+\begin{proof}
+    THe discussion above shows that 
+    $h^n(X)$
+     is an abelian group for any 
+    $n \in \mathbb N$.
+    Let's now prove the three axioms:
+    \begin{itemize}
+        \item for the Homotopy axiom we can observe that if 
+        $f: X \to Y$
+        then  for any $n$ we have 
+        \[
+        \begin{matrix}
+        f^*: & \langle Y , K_n \rangle & \to & \langle X , K_n \rangle
+        \\
+        & h & \mapsto & [h \circ f]
+    \end{matrix}
+        \]
+        if $f \simeq g$, then $[f]=[g]$ and we get 
+        \[
+        [h \circ f]
+        =
+        [h] \circ [f]
+        =
+        [h] \circ [g]
+        =
+        [h \circ g]
+        \]
+        which means
+        \[
+        f^* = g^*
+        \]
+        \textcolor{red}{RIcorda di scrivere dimostrazione che $[h \circ f]
+        =
+        [h] \circ [f]$}.
+
+        \item to prove the wedge axiom we have to prove that
+        \[
+        \prod_{\alpha}i^*_\alpha :h^n(\bigvee_\alpha X_\alpha) \to \prod_{\alpha} h^n(X_\alpha)
+        \]
+        is an isomorphism. Using the definition for $h$, we have to show that the map
+         \[
+        \prod_{\alpha}i^*_\alpha :\langle \bigvee_\alpha X_\alpha, K_n \rangle \to \prod_{\alpha} \langle X_\alpha , K_n \rangle
+        \]
+        is an isomoprhism. 
+        Now, giving a map 
+        $f : \bigvee_\alpha X_\alpha \to K_n$
+        is the same as to give a collection of maps
+        $\{f_\alpha: X_ \alpha \to K_n\}_\alpha $ such that 
+        $f_\alpha = f \circ i_\alpha$ (where all the maps respect the baspoints).
+        Thus we have the bijection
+        \[
+        Map_*( \bigvee_\alpha X_\alpha ,K_n )
+        \cong
+        \prod _\alpha Map_*( X_\alpha , K_n )
+        \]
+        To finish, we have to show that the bijection works well with the quotient.
+        If we have two maps $f, g \in Map_*( \bigvee_\alpha X_\alpha ,K_n )$ such that
+        $f \simeq_*^{\phi} g$, thus the homotopy is a map of the form
+        \[
+        \begin{matrix}
+        \phi : & \bigvee_\alpha X_\alpha \times I & \to & K_n
+        \end{matrix}
+        \]
+        which correpsond to a collection of homotopies $\{\phi_\alpha :  X_\alpha \times I \to K_n\}$
+        thus we also have an homotopy betweeen $ \prod_{\alpha}i^*_\alpha (f)$ anf $ \prod_{\alpha}i^*_\alpha (g) $.
+        Thus we have the isomiprhism above (we do not have to prove the addittivy since the operation is pointwise).
+    \end{itemize}
+The bulk of the proof involves associating a long exact sequence to each CW pair
+$(X,A)$. Let's suppose that one can build  an exact sequence
+\begin{align}
+    \label{suspension sequence}
+A\hookrightarrow 
+X 
+\to 
+ X/A 
+\to 
+\Sigma 
+A
+ \hookrightarrow
+ \Sigma X
+\to  
+\Sigma (X/A)
+\to 
+\Sigma ^2 A
+\rightarrow
+\Sigma ^2 X
+\to
+\cdots 
+\end{align}
+where we identify $\Sigma X/ \Sigma A$ with $\Sigma (X/A)$.
+Taking basepoint-preserving homotopy classes of maps from the spaces in  to (\ref{suspension sequence})
+a fixed space $K$ gives a sequence
+\begin{align}
+    \label{suspension sequence htpy classes}
+    \langle A,K\rangle \leftarrow 
+    \langle X,K \rangle 
+    \leftarrow
+    \langle X/A,K \rangle
+    \leftarrow
+    \langle \Sigma A,K \rangle 
+    \leftarrow 
+    \langle \Sigma X,K\rangle \leftarrow \cdots 
+\end{align}
+whose maps are defined by composition with those in (\ref{suspension sequence}).
+Moreover, if we have a waek homotopy equivalence $K \to  \Omega K'$ for some topological space $K'$,
+then the sequence (\ref{suspension sequence htpy classes}) can be continued three steps to the left using the commutative diagram
+obtaining the exact sequence 
+\[
+ \langle A,K'\rangle \leftarrow 
+    \langle X,K' \rangle 
+    \leftarrow
+    \langle X/A,K' \rangle
+    \leftarrow
+ \langle A,K\rangle \leftarrow 
+    \langle X,K \rangle 
+    \leftarrow
+    \langle X/A,K \rangle
+    \leftarrow \cdots 
+\]
+thanks to the commutative diagram
+\[
+\begin{tikzcd}[column sep=small, row sep=large]
+\cdots \arrow[r]
+  & \langle X/A,K\rangle \arrow[r] \arrow[d,"\approx"']
+  & \langle X,K\rangle \arrow[r] \arrow[d,"\approx"']
+  & \langle A,K\rangle \arrow[d,"\approx"'] \\
+\cdots \arrow[r]
+  & \langle X/A,\Omega K'\rangle \arrow[r] \arrow[d,"\approx"']
+  & \langle X,\Omega K'\rangle \arrow[r] \arrow[d,"\approx"']
+  & \langle A,\Omega K'\rangle \arrow[d,"\approx"'] \\
+\cdots \arrow[r]
+  & \langle \Sigma(X/A),K'\rangle \arrow[r]
+  & \langle \Sigma X,K'\rangle \arrow[r]
+  & \langle \Sigma A,K'\rangle \arrow[r]
+  & \langle X/A,K'\rangle \arrow[r]
+  & \langle X,K'\rangle \arrow[r]
+  & \langle A,K'\rangle
+\end{tikzcd}
+\]
+Thus, since we have weak homotopy equivalences $K_n \to \Omega K_{n+1}$ and repeating the process,
+we can build an exact sequence of the form
+\[
+   \cdots  \leftarrow
+ \langle A,K_{n+1}\rangle \leftarrow 
+    \langle X,K_{n+1} \rangle 
+    \leftarrow
+    \langle X/A,K_{n+1} \rangle
+    \leftarrow
+ \langle A,K_n\rangle \leftarrow 
+    \langle X,K_n \rangle 
+    \leftarrow
+    \langle X/A,K_n \rangle
+    \leftarrow \cdots 
+\]
+Thus we have done.
+\textcolor{red}{Hai omesso la costruzione della successione \ref{suspension sequence}, il perche il diagramma commuta e perche i verticali sono isomorfismi di gruppi.}
+\end{proof}
+\end{theo}
+Rather amazingly, the converse is also true: Every reduced cohomology theory
+on CW complexes arises from an 
+ $\Omega$-spectrum in this way. This is the Brown representability theorem.
+ \subsection{Brown representability theorem}
+ We showed that $\Omega$- spectra define cohomology theories,
+and now we will prove the converse statement that all cohomology theories on the
+CW category arise in this way from $\Omega$-spectra. Thus we will prove the following
+\begin{theo}
+    Every reduced cohomology theory on the category of basepointed
+CW complexes and basepoint-preserving maps has the form 
+$h^n(X)=\langle X, K_n\rangle$
+ for
+some $\Omega$ spectrum $\{ K_n\}$.
+\end{theo}
+We will also see that the spaces $K_n$ are unique up to homotopy equivalence.
+We will use the following definition for cohomology theory on the cateogory $\mathcal C$ of  pointed $CW$ complexes: 
+\begin{defi}
+    A \textit{reduced cohomology theory} on the category $\mathcal{C}$ whose objects are CW complexes with a chosen basepoint $0$-cell and whose morphisms are basepoint-preserving maps is a sequence of functors
+\[
+h^n,\quad n \in \mathbb{Z},
+\]
+from $\mathcal{C}$ to abelian groups, together with natural isomorphisms
+\[
+h^n(X) \cong h^{n+1}(\Sigma X)
+\]
+for all $X$ in $\mathcal{C}$, such that the following axioms hold for each $h^n$:
+
+\begin{enumerate}
+    \item (Homotopy axiom) If $f \simeq g : X \to Y$ in the basepointed sense, then
+    \[
+    f^* = g^* : h^n(Y) \to h^n(X).
+    \]
+
+    \item  For each inclusion $A \hookrightarrow X$ in $\mathcal{C}$ the sequence
+    \[
+    h^n(X/A) \to h^n(X) \to h^n(A)
+    \]
+    is exact.
+
+    \item (wedge sum axiom holds) For a wedge sum
+    \[
+    X = \bigvee_\alpha X_\alpha
+    \]
+    with inclusions $i_\alpha : X_\alpha \hookrightarrow X$, the product map
+    \[
+    \prod_\alpha i_\alpha^* : h^n(X) \to \prod_\alpha h^n(X_\alpha)
+    \]
+    is an isomorphism.
+\end{enumerate}
+\end{defi}
+\begin{rema}Let us study some properties of reduced cohomology theory:
+    \begin{enumerate}
+        \item The wedge axiom implies that $h(point )$ is trivial. To see this, just use the fact that
+for any $X$ we have $X \bigvee point\approx X$, so the map $h(X) \times h(point) \to h(X)$ induced by
+inclusion of the first summand is a bijection, but this map is the projection $(a,b)\mapsto a$,
+hence $h(point )$must have only one element.
+
+\item Axioms (i), (iii), and the Mayer–Vietoris axiom imply axiom (ii) (pagina 449 ATCHER).
+
+\item  If hsatisfies axioms (i) and (iii) then $h(\Sigma Y)$is a group and $T_u: \langle \Sigma Y,K\rangle \to h(\Sigma Y)$ is
+a homomorphism for all suspensions $\Sigma Y$ and all pairs $(K,u)$.
+\textcolor{red}{Il fatto che $h(\Sigma Y)$ sia un gruppo dovrebbe venire direttametne dalla definizione di teoria comologica? }
+    \end{enumerate}
+\end{rema}
