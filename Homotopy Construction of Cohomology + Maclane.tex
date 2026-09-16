@@ -422,14 +422,204 @@ a homomorphism for all suspensions $\Sigma Y$ and all pairs $(K,u)$.
 \textcolor{red}{Il fatto che $h(\Sigma Y)$ sia un gruppo dovrebbe venire direttametne dalla definizione di teoria comologica? }
     \end{enumerate}
 \end{rema}
-The first thing to prove is the following:
+Before attacking the proof of the main theorem,
+ we have to set some notations and state some lemmas.
+ \begin{defi}
+ Consider pairs $(K,u)$ with $K$ a basepointed connected CW complex and $u \in h(K)$,
+where $h$ satisfies the hypotheses of the theorem. Call such a pair $(K,u)$ \textit{$n$-universal} if the
+homomorphism 
+\[
+\begin{matrix}
+    T_u: &  \pi _i(K) & \to & h(S^i)
+    \\
+    &
+    f & \mapsto & f^*(u)=h(f)(u)
+\end{matrix}
+\]
+ is an isomorphism for $i < n$ and surjective for $i=n$.
+Call $(K,u)$ \textit{$\pi _*$} universal if it is $n$-universal for all $n$.
+ \end{defi}
+\begin{rema}
+    Let's understand the previous definition: 
+    $f$ is a map of the form $f: S^i \to K$. 
+    By the contravariant functoriality of $h$, $f$ induces a homomorphism $h(f)$ in the opposite direction. Thus, its pullback $f^*$ is exactly $h(f)$, acting on elements as:
+    \[
+    \begin{matrix}
+        f^* := h(f): & h(K) & \to & h(S^i)
+        \\
+        & g & \mapsto & h(f)(g)
+    \end{matrix}
+    \]
+\end{rema}
+\begin{lemm}
+    Given any pair $(Z,z)$
+    with 
+    $Z$
+     a connected CW complex and 
+     $z\in h(Z)$,
+there exists a 
+$\pi_*$-universal
+ pair 
+$(K,u)$
+with 
+$Z$
+a subcomplex of 
+$K$
+ and 
+ $u_{|Z}=z$.
+ \textcolor{red}{Che vuol dire restringere?}
+\end{lemm}
+\begin{lemm}
+    Let 
+    $(K,u)$
+    be a 
+    $\pi_*$-universal
+     pair and let 
+     $(X,A)$
+      be a basepointed CW pair. 
+      Then for each 
+      $x \in h(X)$
+       and each map 
+       $f:A \to K$
+        with 
+        $f^*(u) = x|_A$
+         there exists a map 
+         $g:X \to K$ extending $f$
+    with 
+    $g^*(u) = x$.
+\end{lemm}
+Using the previous lemmas we can prove the following:
 \begin{theo}
 If $h$ is a contravariant functor from the category
- of connected basepointed CW complexes to the category 
- of pointed sets, satisfying the homotopy axiom (i), 
- the Mayer--Vietoris axiom, and the wedge axiom (iii),
-  then there exists a connected CW complex $K$ and an element 
-  $u \in h(K)$ such that the transformation 
-  $T_u \colon \langle X, K \rangle \to h(X)$, $T_u(f) = f^*(u)$,
-   is a bijection for all $X$.
+of connected basepointed CW complexes to the category 
+of pointed sets, satisfying the homotopy axiom (i), 
+the Mayer--Vietoris axiom, and the wedge axiom (iii),
+then there exists a connected CW complex $K$ and an element 
+$u \in h(K)$ such that the transformation 
+$T_u \colon \langle X, K \rangle \to h(X)$, $T_u(f) = f^*(u)$,
+is a bijection for all $X$.
 \end{theo}
+Now we are ready to prove the main theroem:
+\begin{proof}[Proof of Brown theorem (inizio sottosezione)]
+    We have already seen that the axioms (i), (iii) and Mayer Vietoris implies the axiom (ii).
+    Thus,
+    using the previous theorem,
+    we only have to prove that the bijection
+    $T_u$
+    is an isomoprhism of abelian groups and that
+    $h^n$ 
+    for any 
+    $n$ 
+    give rise to a collection of 
+    $K_n$
+    that is an $\Omega$-spectrum. 
+    First of all, 
+    to prove the isomorphism we can 
+    reduce to the connected case.
+    Indeed,
+    let 
+    $X$ 
+    be a CW complex.
+    We can consider the reduced suspension
+    $\Sigma X$.
+    We clearly have that the suspension is path connected.
+    Moreover,
+    from the properties of the reduced cohomology theory
+    we have
+    \[
+    h^n(X)
+    \cong
+    h^{n+1}(\Sigma X)
+    \]
+    Let's firstly show that the natural isomorphisms 
+    $h^n(X) \approx h^{n+1}(\Sigma X)$
+    correspond to weak homotopy equivalences
+    $K^n \to \Omega K^{n+1}$. 
+    The natural isomiprhism above,
+    gives a natural bijcetion $\Phi$
+    \[
+    \langle X , K_n \rangle 
+    \cong
+    \langle \Sigma X , K_{n+1} \rangle 
+    \cong
+    \langle X, \Omega K_{n+1} \rangle 
+    \]
+    Thus, $\Phi$ is a natural bijection between the following two functors
+    \[
+    \begin{matrix}
+      CW-comp & \to  & AbGrp
+      \\
+      X  & \mapsto & \langle X , K_n \rangle 
+    \end{matrix}
+    \]
+    \[
+    \begin{matrix}
+      CW-comp & \to  & AbGrp
+      \\
+      X  & \mapsto & \langle X , \Omega K_{n+1} \rangle 
+    \end{matrix}
+    \]
+    Using the definition of natural transformation, 
+    given a map 
+    $f :X \to K_n$
+     we have the we have the following commutative diagram
+    \[
+    \begin{tikzcd}
+        \langle K_n , K_n \rangle \arrow[d, "\cdot \circ f"'] \arrow[r,  "\Phi (K_n)"] & \langle K_n , \Omega K_{n+1} \rangle \arrow[d, "\cdot \circ f"]
+        \\
+        \langle X , K_n \rangle  \arrow[r,  "\Phi (X)"'] & \langle X , \Omega K_{n+1} \rangle 
+    \end{tikzcd}
+    \]
+    If we consider the map
+    \[
+    \epsilon _n
+    :=
+    \Phi(K_n)(Id): K_n  \to \Omega K_{n+1} 
+    \]
+    we can use the commutative diagram above to get the following relation
+    \begin{align*}
+        \Phi(X) (f)
+        =
+        \Phi(X) (Id \circ f )
+        =
+        \Phi(X) (f^* (Id) )
+        =
+        f^* (\Phi (K_n) (Id))
+        =
+        f^*(\epsilon _n)
+        =
+        \epsilon _n \circ f
+    \end{align*}
+    Now, choosing 
+    $X=S^i$
+    we have the isomiprhism
+    \[
+    \begin{matrix}
+        \Phi(S^i): &
+        \pi_i(K_n)=\langle S^i , K_n \rangle &
+        \to &
+        \pi_i(K_{n+1})=\langle S^i , \Omega K_{n+1} \rangle
+        \\
+        & f & \mapsto & \epsilon_n \circ f 
+    \end{matrix}
+    \]
+    for any $i$. 
+    Thus, 
+    we have shown that each map 
+    $\epsilon _n$ 
+    induces an isomoprhism on each homotpy group.
+    Thus, the collection 
+    $\{ K_n\}$
+    is an $\Omega$-spectrum.
+    Now we have to prove that the 
+    bijection 
+    $h^n(X)=\langle X,K_n \rangle$
+    is a group isomorphism
+    where 
+    $\langle X,K_n \rangle$ 
+    has the group structure that comes from identifying
+    it with 
+    $\langle X, \Omega K_{n+1}\rangle
+    =
+    \langle \Sigma X,K_{n+1}\rangle $
+\end{proof}
