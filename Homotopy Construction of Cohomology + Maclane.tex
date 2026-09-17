@@ -3,7 +3,10 @@
 
 \subsection{Maclane spaces, Huruwichtz theorem and Brown representability theorem}
 \begin{defi}[Eilenberg–MacLane space]
-    A path connected topological space $X$ such that $\pi_n(X)\neq 0$ for exactly only one $n \in \mathbb N_{\geq1}$ is called \textit{Eilenberg–MacLane space}. If we have the relation $\pi_n(X)\cong G$ for some group $G$, we will say that $X$ is a $K(G,n)$ space.
+    A path connected topological
+    space $X$ such that $\pi_n(X)\neq 0$
+    for exactly only one $n \in \mathbb N_{\geq1}$
+     is called \textit{Eilenberg–MacLane space}. If we have the relation $\pi_n(X)\cong G$ for some group $G$, we will say that $X$ is a $K(G,n)$ space.
 \end{defi}
 \begin{exam}For example, fixing a group $G$, a  $K ( G , 1)$ space 
     is a path-connected space whose fundamental group is isomorphic to $G$ such that has a contractible universal covering space.
@@ -39,14 +42,27 @@ simply-connected and nonempty, then $H^i(X,A)=0$ for $i<n$ and $\pi_n(X,A)\appro
  \textcolor{red}{pagina 394 da inserire ancora }
 
 \begin{defi}
-The notation $[X,Y]$ denotes the set of {free homotopy classes of continuous maps} between topological spaces $X$ and $Y$. Two continuous maps $f,g:X\to Y$ are called \textit{freely homotopic} if there exists a continuous map $H:X\times [0,1]\to Y$ such that $H(x,0)=f(x)$ and $H(x,1)=g(x)$ for all $x \in X$.
+Two continuous maps 
+$f,g:X\to Y$
+are called \textit{homotopic}, 
+in symbol $f \simeq g$,
+if there exists a continuous map 
+$H:X\times [0,1]\to Y$
+\textit{homotopy}
+such that $H(x,0)=f(x)$ and $H(x,1)=g(x)$ for all $x \in X$.
+The notation 
+$[X,Y]$
+denotes the set of 
+{homotopy classes of continuous maps}
+between topological spaces 
+$X$ and $Y$.
 \end{defi}
 
 
 \begin{defi}
 Let $(X,x_0)$ and $(Y,y_0)$ be pointed topological spaces. A continuous map
 \[
-f:(X,x_0)\longrightarrow (Y,y_0)
+f:(X,x_0) \to (Y,y_0)
 \]
 is called a \emph{based map} if
 \[
@@ -54,21 +70,12 @@ f(x_0)=y_0.
 \]
 Two based maps
 \[
-f,g:(X,x_0)\longrightarrow (Y,y_0)
+f,g:(X,x_0)\to (Y,y_0)
 \]
-are said to be \emph{based homotopic} ($f\simeq _* g$) if there exists a continuous map
-\[
-H:X\times I\longrightarrow Y
-\]
-such that
-\[
-H(x,0)=f(x),\qquad H(x,1)=g(x)
-\]
-for every $x\in X$, and
-\[
-H(x_0,t)=y_0
-\]
-for every $t\in I$.
+are said to be \emph{based homotopic} 
+($f\simeq _* g$)
+if there exists an homotopy between 
+$f,g$.
 We denote by
 \[
 \langle X,Y\rangle
@@ -79,11 +86,10 @@ the set of equivalence classes of based maps under based homotopy, namely
 :=
 \operatorname{Map}_*((X,x_0),(Y,y_0))/\simeq_* .
 \]
-\textcolor{red}{Questa definizione sta ometttendo i punti base $x_0$ e $y_0$ giusto ?}
 \end{defi}
 In this section we want to answer two questions.
 \begin{center}
-    Fixed the functor  $h^n(X):=\langle X,K(G,n)\rangle$, when does a sequence of
+When does a sequence of
 spaces $K_n$ define a cohomology theory by setting $ h^n(X)=\langle X,K_n\rangle$?
 \end{center}
 In order to answer the previous question, we want to put a group structure on the set $\langle X,K \rangle $ arising from a special structure on $K$.
@@ -91,11 +97,29 @@ In order to answer the previous question, we want to put a group structure on th
     For a topological space $K$, we can define the \textit{loop space} $\Omega K$ as the space of loops with as base point a fixed point of $K$.
 \textcolor{red}{Anche qui, andrebbe specificato un punto $k \in K$, per il momento ... ogni volta che mi serve un punto fisso per $K$ scrivero $k$.}
 \end{defi}
-We can consider $\Omega K$ as a topological space, indeed we have that $\Omega K \subseteq K^{I}$. Since we can give to $K^{I}$ the compact-open topology 
+\begin{defi}
+    Let $X, Y$ be topological spaces and let $C(X,Y)$ denote the set of continuous maps $f \colon X \to Y$. For every compact subset $K \subseteq X$ and every open subset $U \subseteq Y$, define
+\[
+V(K,U) = \{ f \in C(X,Y) \mid f(K) \subseteq U \}.
+\]
+The \emph{compact-open topology} on $C(X,Y)$ is the topology generated
 \footnote{
-A basis for $X^Y$ consists of collections of maps sending a finite family of compact subsets $K_i \subset Y$ to corresponding open subsets $U_i \subset X$.
-}
-then we can give to $\Omega K$ the subspace topology.
+Data una suttobase $S$, 
+si può definire una base
+$B=\{\bigcap _{i =1}^n S_i \, | \, n \in \mathbb N, \, S_i \in S  \}$.
+Prendedo le unioni arbitrarie di elementi di $B$ si crea la topologia.
+  }
+by the subbasis
+\[
+\mathcal{S} = \{ V(K,U) \mid K \subseteq X \text{ compact}, \ U \subseteq Y \text{ open} \}.
+\]
+\end{defi}
+Thus, 
+we can consider 
+$\Omega K$
+as a topological space
+since we have that 
+$\Omega K \subseteq K^{I}$. 
 \begin{rema}
 We can define an operation on the topological space $\Omega K$: 
 \[
@@ -115,7 +139,7 @@ Now, we want to give to $\Omega K$ the same operation but arising it from anothe
 \begin{rema}
     Clearly, we have that
     \[
-    \langle S^n , K\rangle = \pi_1(K)
+    \langle S^n , K\rangle = \pi_n(K)
     \]
     thus, in this case it has the obvious group structure.
 \end{rema}
@@ -126,35 +150,119 @@ Now, we want to give to $\Omega K$ the same operation but arising it from anothe
     (X \times \{ 1\} )
     }
     \]
-    and (choosing a basepoint for $X$)the \textit{reduced suspension}
+ \end{defi}
+Our next goal is to put a group structure also to
+ \[
+ \langle SX, K \rangle
+ \]
+The main problem is that, 
+if one considers 
+$(X,x_0)$
+as a pointed space,
+then we have to chose a base point also for
+$SX$. 
+We would do the most
+"natural" choice,
+that is a point in
+$X \times [0,1]$. 
+Which one do we have to choose?
+Well, the correct idea 
+(se si scegliesse un punto non si avrebbe una definizione corretta)
+is to consider as base point all the segment.
+\begin{defi}
+    For a topological pointed space $(X,x_0)$ we can define
+    the \textit{reduced suspension}
     \[
     \Sigma X := \frac{SX}{\{x_0\} \times [0,1]  }
     \]
- \end{defi}
- More in general, we can give a group structure (pag 394) also to
- \[
- \langle SX, K \rangle
- \]
- and one can also prove the homeomorphism 
- \[
- \langle SX, K \rangle
- \approx
-  \langle \Sigma X, K \rangle
- \]
- In this way we have a group structure on
- \[
-  \langle \Sigma X, K \rangle
- \]
+\end{defi}
+Now, from a pointed space 
+$(X,x_0)$
+we can consider the pointed space
+$(\Sigma X, [(x_0,0)])$.
+If we consider 
+$X$ 
+as a CW complex
+with $x_0$
+a $0$-cell, then the quotient map
+$SX \to \Sigma X$
+is an homotopy equivalence
+\footnote{Da controllare}, 
+thus we have that
+$\langle SX,K \rangle
+=
+\langle \Sigma X,K \rangle$\footnote{Da controllare anche qui}.
+Now,
+given two maps 
+$f,g : \Sigma X\to K$
+we can define the operation
+\[
+(f+g)[(x,t)]:=
+\left\{
+\begin{matrix}
+    f([x,2t]) & t \in [0,1/2]
+    \\
+    g([x,2t-1]) & t \in [1/2,1]
+\end{matrix}
+\right.
+\]
+\footnote{Se avessimo scelto $SX$ invece che la sospensione ridotta, non avremmo potuto ben definire questa somma.}
+This operation induces a group structure.
+In this way, we have also defined a group structure on $\langle SX, K \rangle$.
  \begin{prop}
      Holds the following relation
      \[
-      \langle SX, K \rangle
-      =
+      \langle \Sigma X, K \rangle
+      \cong
        \langle X, \Omega K \rangle
      \]
+    \begin{proof}
+        We build the corrispondence.
+        Let's fix a basepointed map $f:\Sigma X \to K $.
+        Thus, we can define the map
+        \[
+        \begin{matrix}
+            f':& X & \to & \Omega K
+            \\
+            & x & \mapsto &
+            \left(
+            \begin{matrix}
+                f'_x: & [0,1] & \to & K 
+                \\
+                & t & \mapsto & f[(x,t)]
+            \end{matrix}
+            \right)
+        \end{matrix}
+        \]
+        In order to check that the loop 
+        $f'x$
+        is well defined,
+        we havonly to check that its basepoint is
+        $k_0$ (the basepoint for $K$).
+        This is true since 
+        \[
+        f'_x(0)
+        =
+        f[(x,0)]
+        =
+        f[(x_0,0)]
+        =
+        k
+        \]
+        \[
+        f'_x(1)
+        =
+        f[(x,1)]
+        =
+        f[(x_0,1)]
+        =
+        k
+        \]
+        \textcolor{red}{devo sistemare la scrittura con le classi e mostra biezione + addittivy}.
+    \end{proof}
  \end{prop}
- One can prove that the the two operations defined on $\langle X, \Omega K \rangle$ are the same.\textcolor{red}{da vedere}
- \\
+ In this way we have a group isomoprhism,
+ and we can use la più conveniente in base alla situazione.
  Now we have that $\langle X, \Omega K \rangle$ is a group with:
  \begin{itemize}
     \item $e_{\langle X, \Omega K \rangle}=i$ where $i: X \to \Omega K$ and $i(x):=k$ for any $x \in X$;
@@ -169,30 +277,39 @@ Now, we want to give to $\Omega K$ the same operation but arising it from anothe
      where with the symbol $\overline{f(t)}$ we mean the loop $f$ percorso al contrario.
      \textcolor{red}{Da mostrare che la mappa $g$ sia effettivamente una mappa continua tra sapzi topologici.}
  \end{itemize}.
-Since we want a cohomology, we want also that $\langle X, \Omega K \rangle$ is abelian. This can be achieved choosing $K=\Omega K'$ (one can prove that is abelian generalizing the proof of abelianity of $\pi_2(\cdot)$). Thus, in order to define a cohomology theory, one can assume that the sequence $K_n$ is a sequence of double loopspace 
- \footnote{One can also ask less then thi hipothesys pag. 396 Atcher, in fact it would suﬃce to have just a weak homotopy equivalence $K_n
+Since we want a cohomology, we want also that $\langle X, \Omega K \rangle$ is abelian. This can be achieved choosing $K=\Omega K'$ (one can prove that is abelian generalizing the proof of abelianity of $\pi_2(\cdot)$). Thus, in order to define a cohomology theory, one can assume that the sequence $K_n$ is a sequence of double loopspace
+\footnote{One can also ask less then thi hipothesys pag. 396 Atcher, in fact it would suﬃce to have just a weak homotopy equivalence $K_n
 \to \Omega L_n$ for some space $L_n$ since this would induce a bijection
-$\langle X,K_n\rangle=\langle X, \Omega L_n\rangle$.} . 
+$\langle X,K_n\rangle=\langle X, \Omega L_n\rangle$.} .
 These observations lead to the following definition.
 \begin{defi}
 An \textit{$\Omega$-spectrum} is a sequence
 of CW complexes $( K_i)_{i \in \mathbb N}$ together with weak homotopy equivalences $K_n \to \Omega K_{n+1}$
 for all $n$.
 \end{defi}
-Using all the facts before, we have that
+Using the bijection between
 \[
 \langle X , K_n \rangle 
-=
+\]
+and
+\[\langle X , \Omega K_{n+1} \rangle \]
+we can give to 
+$\langle X , K_n \rangle $
+the abelian group structure of
+$\langle X , \Omega K_{n+1} \rangle $.
+Using all the facts before, we have that
+\[
+h^n(X):=
+\langle X , K_n \rangle 
+\cong
 \langle X , \Omega K_{n+1} \rangle 
-=
-\langle SX, K_{n+1} \rangle 
-=
+\cong
 \langle \Sigma X, K_{n+1} \rangle 
 \]
 Thus,
 holds 
 \[
-h^n(X)\approx h^{n+1}(\Sigma X)
+h^n(X)\cong h^{n+1}(\Sigma X)
 \]
 Using a theorem of Milnor mentioned above it would be possible to
 replace ‘weak homotopy equivalence’ by ‘homotopy equivalence’ in the previous definition.
