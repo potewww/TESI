@@ -136,13 +136,6 @@ where the operation $*$ is the composition of the loops. This give an operation 
 \]
 \end{rema}
 Now, we want to give to $\Omega K$ the same operation but arising it from another construction.
-\begin{rema}
-    Clearly, we have that
-    \[
-    \langle S^n , K\rangle = \pi_n(K)
-    \]
-    thus, in this case it has the obvious group structure.
-\end{rema}
 \begin{defi}
     For a topological space $X$ we can define the \textit{suspension } of $X$ as
     \[
@@ -216,6 +209,7 @@ In this way, we have also defined a group structure on $\langle SX, K \rangle$.
       \cong
        \langle X, \Omega K \rangle
      \]
+     Moreover, the isomorphism is a natural isomorphism.
     \begin{proof}
         We build the corrispondence.
         Let's fix a basepointed map $f:\Sigma X \to K $.
@@ -382,7 +376,7 @@ $n\in \mathbb Z$ , define a reduced cohomology theory on the category of basepoi
         \]
         which correpsond to a collection of homotopies $\{\phi_\alpha :  X_\alpha \times I \to K_n\}$
         thus we also have an homotopy betweeen $ \prod_{\alpha}i^*_\alpha (f)$ anf $ \prod_{\alpha}i^*_\alpha (g) $.
-        Thus we have the isomiprhism above (we do not have to prove the addittivy since the operation is pointwise).
+        Thus we have the isomiprhism above \textcolor{red}{(we do not have to prove the addittivy since the operation is pointwise)}.
     \end{itemize}
 The bulk of the proof involves associating a long exact sequence to each CW pair
 $(X,A)$. Let's suppose that one can build  an exact sequence
@@ -456,6 +450,7 @@ thanks to the commutative diagram
   & \langle A,K'\rangle
 \end{tikzcd}
 \]
+The above diagram commute since there are natural isomiprhisms.
 Thus, since we have weak homotopy equivalences $K_n \to \Omega K_{n+1}$ and repeating the process,
 we can build an exact sequence of the form
 \[
@@ -472,7 +467,8 @@ we can build an exact sequence of the form
     \leftarrow \cdots 
 \]
 Thus we have done.
-\textcolor{red}{Hai omesso la costruzione della successione \ref{suspension sequence}, il perche il diagramma commuta e perche i verticali sono isomorfismi di gruppi.}
+\textcolor{red}{Hai omesso la costruzione della successione \ref{suspension sequence},
+le mappe verticali sono isom di gruppi.}
 \end{proof}
 \end{theo}
 Rather amazingly, the converse is also true: Every reduced cohomology theory
@@ -525,7 +521,8 @@ for all $X$ in $\mathcal{C}$, such that the following axioms hold for each $h^n$
     is an isomorphism.
 \end{enumerate}
 \end{defi}
-\begin{rema}Let us study some properties of reduced cohomology theory:
+\begin{rema}\textcolor{red}{Non considerare questa osservazione}
+    Let us study some properties of reduced cohomology theory:
     \begin{enumerate}
         \item The wedge axiom implies that $h(point )$ is trivial. To see this, just use the fact that
 for any $X$ we have $X \bigvee point\approx X$, so the map $h(X) \times h(point) \to h(X)$ induced by
@@ -554,7 +551,7 @@ homomorphism
 \end{matrix}
 \]
  is an isomorphism for $i < n$ and surjective for $i=n$.
-Call $(K,u)$ \textit{$\pi _*$} universal if it is $n$-universal for all $n$.
+Call $(K,u)$ \textit{$\pi _*$-universal} if it is $n$-universal for all $n$.
  \end{defi}
 \begin{rema}
     Let's understand the previous definition: 
@@ -749,7 +746,7 @@ Now we are ready to prove the main theroem:
     is an $\Omega$-spectrum.
     Now we have to prove that the 
     bijection 
-    $h^n(X)=\langle X,K_n \rangle$
+    $T_u: \langle X,K_n \rangle \to h^n(X)$
     is a group isomorphism
     where 
     $\langle X,K_n \rangle$ 
