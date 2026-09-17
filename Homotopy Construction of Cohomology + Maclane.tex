@@ -451,6 +451,26 @@ Call $(K,u)$ \textit{$\pi _*$} universal if it is $n$-universal for all $n$.
     \end{matrix}
     \]
 \end{rema}
+\begin{defi}
+    Given $A$ a subcomplex of 
+    $B$
+    a CW complex 
+    we have the following maps:
+    \[
+    i : A \hookrightarrow B
+    \]
+    and
+    \[
+    \begin{matrix}
+        h(i): & h(B) & \to & h(A)
+        \\
+        & b & \mapsto & h(i)(b)
+    \end{matrix}
+    \]
+    We will write
+    $b_{|A}$ instead of $h(i)(b)$,
+    and we will call it \textit{restriction}.
+\end{defi}
 \begin{lemm}
     Given any pair $(Z,z)$
     with 
@@ -467,7 +487,6 @@ a subcomplex of
 $K$
  and 
  $u_{|Z}=z$.
- \textcolor{red}{Che vuol dire restringere?}
 \end{lemm}
 \begin{lemm}
     Let 
@@ -622,4 +641,33 @@ Now we are ready to prove the main theroem:
     $\langle X, \Omega K_{n+1}\rangle
     =
     \langle \Sigma X,K_{n+1}\rangle $
+    Via the natural isomorphism 
+    $h^n(X)\cong h^{n+1}(\Sigma X)$
+    this is equivalent to showing the bijection 
+    $h^{n+1}(\Sigma X)=\langle \Sigma X,K^{n+1} \rangle $
+    preserves group structure.
+    For maps 
+    $f,g: \Sigma X \to K$,
+    the relation 
+    $T_u(f +g)=T_u(f)+T_u(g)$
+    means
+    $(f+g)^*(u)=f^*(u)+g^*(u)$,
+    and this holds since 
+    $(f+g)^*=f^*+g^*: h(K) \to h(\Sigma X)$
+    by the following lemma.
 \end{proof}
+\begin{lemm} 
+    If a functor
+    $h$
+    from basepointed CW complexes to abelian groups satisfies the homotopy and wedge axioms,
+    then for any two basepoint-preserving maps
+    $f,g: \Sigma X \to K$, 
+    we have 
+    $(f+g)^* =f^*+g^* $
+    if his covariant and 
+    $(f+g)^*=f^*+g^*$
+    if his contravariant.
+    \begin{proof}
+        Lemma 4.60. Atcher.
+    \end{proof}
+\end{lemm}
