@@ -634,8 +634,42 @@ is a bijection for all $X$.
 \end{theo}
 \textcolor{red}{La naturalità della mappa nel teorema di Brown, 
 viene dalla naturalità della mappa del teorema qui sopra,
-che viene direttamente dalla forma di $T_u$.
+che viene direttamente dalla forma di $T_u$. Osservazione sotto per dimostrazione.
 }
+\begin{rema}
+The transformation $T_u$ is natural in $X$, 
+indeed let's consider a map
+$g:Y \to X$
+between two CW complexes.
+We have to prove that the diagram
+\[
+        \begin{tikzcd}
+            \langle X , K\rangle \arrow[r, "T_u(X)"] \arrow[d, "\cdot \circ g"'] & h(X) \arrow[d, "g^*"]
+            \\
+            \langle Y , K\rangle \arrow[r, "T_u(Y)"'] & h(Y)
+        \end{tikzcd}
+\]
+is commutative. 
+This is easy since, 
+for any $[f] \in \langle X , K\rangle$
+we have
+\[
+(T_u(Y) \circ (\cdot \circ g))(f)
+=
+T_u(Y)(f \circ g)
+=
+(f \circ g)^*(u)
+=
+(g^*\circ f^*)(u)
+=
+g^* (f^* (u))
+=
+g^* (T_u(X)(f))
+\]
+where the lasts equalities are true since 
+$h$
+is a controvariant functor.
+    \end{rema}
 Now we are ready to prove the main theroem:
 \begin{proof}[Proof of Brown theorem (inizio sottosezione)]
     We have already seen that the axioms (i), (iii) and Mayer Vietoris implies the axiom (ii).
