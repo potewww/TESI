@@ -632,6 +632,10 @@ $u \in h(K)$ such that the transformation
 $T_u \colon \langle X, K \rangle \to h(X)$, $T_u(f) = f^*(u)$,
 is a bijection for all $X$.
 \end{theo}
+\textcolor{red}{La naturalità della mappa nel teorema di Brown, 
+viene dalla naturalità della mappa del teorema qui sopra,
+che viene direttamente dalla forma di $T_u$.
+}
 Now we are ready to prove the main theroem:
 \begin{proof}[Proof of Brown theorem (inizio sottosezione)]
     We have already seen that the axioms (i), (iii) and Mayer Vietoris implies the axiom (ii).
@@ -785,3 +789,90 @@ Now we are ready to prove the main theroem:
         Lemma 4.60. Atcher.
     \end{proof}
 \end{lemm}
+As application of the Brown theorem, 
+we have the following result:
+\begin{theo}
+    Let $G$ be an abelian group,
+    $n \in \mathbb N$ and
+    $X$ a CW complex,
+    then there exists 
+    a $K(G,n)$ space that we will call $Y$ and 
+    a natural bijection \textcolor{red}{(credo intenda naturale in $X$, nel senso che il funtore $H^n(-; G)$ è rappresetnato da $Y$.)} with the following form
+    \[
+    \begin{matrix}
+        T : 
+        &
+        \langle X ,Y \rangle 
+        &
+        \to
+        &
+        H^n(X,G)
+        \\
+        &
+        [f]
+        &
+        \mapsto 
+        &
+        f^*(\alpha)
+    \end{matrix}
+    \]
+    where $\alpha \in H^n(Y;G)$.
+    \begin{proof}
+        We can apply the previous theorem to the functor
+        $H^n$.
+        This means that for any 
+        $ n \in \mathbb N$
+        there exists a CW complex
+        $Y$
+        such that
+        \[
+        H^n(X;G)\cong 
+        \langle X , Y \rangle 
+        \]
+        Now we have to prove that 
+        $Y$
+        is a 
+        $K(G,n)$.
+        In order to do this,
+        we have to compute the homotopy groups $\pi_k(Y)$.
+        Using $S^k$ instead of $X$ we have the following
+        \[
+        \pi_k(Y)
+        =
+        \langle S^k, Y \rangle
+        \cong
+        H^n(S^k; G)
+        \]
+        Since we know that
+        $H^n(S^k; G)=G$ when $k=n$ and $H^n(S^k; G)=0$ 
+        otherway,
+        we have that $Y$ is a $K(G,n)$ space.
+        Now we want to show the structure of the bijection.
+        \textcolor{red}{Controlla che il teorema di Brown da una corrispondenza naturale}
+        Let's consider a class
+        $[f] \in \langle X , Y \rangle$.
+        Thus we can also consider the continuous map $f : X \to Y $ between CW complexes.
+        Using the naturality of the bijection,
+        we can consider the following natural commutative diagram
+        \[
+        \begin{tikzcd}
+            \langle Y , Y\rangle \arrow[r, "T(Y)"] \arrow[d, "\cdot \circ f"'] & H^n(Y;G) \arrow[d, "f^*"]
+            \\
+            \langle X , Y\rangle \arrow[r, "T(X)"'] & H^n(X;G)
+        \end{tikzcd}
+        \]
+        Thus, we have the following relation
+        \[
+        T_X([f])
+        =
+        (T_X\circ (\cdot \circ f))(Id)
+        =
+        (f^* \circ T_Y)(Id)
+        =
+        f^*(T_Y(Id))
+        \]
+        since the element $T_Y(Id) \in H^n(Y;G)$ 
+        is univocamente determinato from the coiche of $Y$, 
+        we have that $T$ has the form of thesis.
+    \end{proof}
+\end{theo}
