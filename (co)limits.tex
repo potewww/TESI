@@ -1,0 +1,40 @@
+As one does for the  ordinary cateogries, 
+one can define limits and colimits in the context of $\infty$-categories. 
+Let's fix some notations.
+\begin{defi}
+If we set $I$ a simplicial set,
+$C$ an  $\infty$-category
+and $F: I \to C$ a map of simplicial sets.
+Given an object $l \in C$, we can define the 
+\textit{constant functor with value l}
+\[
+\underline{l}: I \to C
+\]
+in the following way: for any $n \in \mathbb N$
+\[
+\begin{matrix}
+    \underline{l}(n): & I(n) & \to & \Delta^0(n)& \to & C (n)
+    \\
+    & x & \mapsto &p_0 & \mapsto & s_n(l)
+\end{matrix}
+\]
+\end{defi}
+Now, we can define the cone over a natural transfomation such $F$:
+\begin{defi}
+    A \textit{cone} over $F$
+    is a pair $(l, \eta)$
+    where $l $ is an object of $C$ and 
+    $\eta: \underline{l} \to F$ is a natural transformation.
+    Moreover, such a pair is called a 
+    \textit{limit cone}
+    if for each object $c\in C$ the composition
+    \[
+    \operatorname{Map}_C(c,l) 
+    \overset{\underline{(-)}}{\to}
+    \operatorname{Map}_{Fun(I,C)}(\underline{c}, \underline{l}) 
+    \overset{\eta_*}{\to}
+    \operatorname{Map}_{Fun(I,C)}(\underline{c}, F)
+    \]
+    is a homotopy equivalence.
+    In that case, we say that $l$ is the \textit{limit} of $F$ and we write $l = \lim_I F$
+\end{defi}
