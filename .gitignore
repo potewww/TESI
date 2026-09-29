@@ -10,5 +10,5 @@
 *.synctex.gz
 *.toc
 
-# Se non vuoi tracciare le versioni del PDF su GitHub, decommenta la riga sotto:
-# *.pdf
+# Se non vuoi tracciare le versioni del PDF su GitHub, decommenta la riga sotto
+#*.pdf
