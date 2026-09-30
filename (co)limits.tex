@@ -38,3 +38,89 @@ Now, we can define the cone over a natural transfomation such $F$:
     is a homotopy equivalence.
     In that case, we say that $l$ is the \textit{limit} of $F$ and we write $l = \lim_I F$
 \end{defi}
+Let's understand this definition.
+First of all, 
+we want to analyze the elements in
+$\operatorname{Map}_{Fun(I,C)}(\underline{c}, \underline{l})$
+As we have shown, 
+an element $T \in
+\operatorname{Map}_{Fun(I,C)}(\underline{c}, \underline{l}) (0)$
+is a morphism $T: \underline c \to \underline l $
+that lives in $\operatorname{Fun}(I,C)(1)$
+(formally, $d_1(T)=\underline c$ 
+and $d_0(T)=\underline l$).
+Thus we have the following
+equalities
+\[
+\operatorname{Map}_{Fun(I,C)}
+(\underline{c}, 
+\underline{l}) (0)
+\subseteq
+\operatorname{Fun}(I,C)(1)
+=
+\operatorname{Hom}
+_{\mathbf{sSet}}(I\times \Delta^1, C)
+\]
+Thus, $T$
+is a natural transfomation of the form
+\[
+\begin{matrix}
+    T: 
+    I \times \Delta^1 
+    \implies C
+\end{matrix}
+\]
+Moreover,
+we have that $d_1(T)=\underline c$ 
+and $d_0(T)=\underline l$
+are respectvely
+the compositions
+\[
+\begin{matrix}
+    I \cong  I 
+    \times
+    \{p_0 \} 
+    \hookrightarrow
+    I 
+    \times
+    \Delta^1
+     \to 
+    C
+    \\
+    I \cong  I 
+    \times
+    \{p_1 \} 
+    \hookrightarrow
+    I 
+    \times
+    \Delta^1
+     \to 
+    C
+\end{matrix}
+\]
+Cerchiamo di capire
+la forma di
+$T\in
+\operatorname{Map}_{Fun(I,C)}
+(\underline{c}, 
+\underline{l}) (1)
+$:
+\[
+\operatorname{Map}_{Fun(I,C)}
+(\underline{c}, 
+\underline{l}) (1)
+\subseteq
+\operatorname{Hom}_{sSet}
+(\Delta^1 \times \Delta^1,Fun(I,C))
+\]
+usando l'aggiunzione
+(non ricordo) psossiamo considerare
+\[
+\operatorname{Map}_{Fun(I,C)}
+(\underline{c}, 
+\underline{l}) (1)
+\hookrightarrow
+\operatorname{Hom}_{sSet}
+(\Delta^1 \times \Delta^1\times I,
+C)
+\]
