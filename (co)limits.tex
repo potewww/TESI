@@ -38,6 +38,10 @@ Now, we can define the cone over a natural transfomation such $F$:
     is a homotopy equivalence.
     In that case, we say that $l$ is the \textit{limit} of $F$ and we write $l = \lim_I F$
 \end{defi}
+\begin{rema}
+Thus, the definition of limit depends only
+from the functor $F:I \to C$.
+\end{rema}
 Let's understand this definition.
 First of all, 
 we want to analyze the elements in
@@ -170,3 +174,72 @@ T & \mapsto &
 \]
 The second map $\eta_*$
 is the postcomposition with $\eta$.
+\begin{rema}
+    One can prove that if 
+    $I$ and $C$ are 
+    (nerves of ) 
+    ordinary categories, 
+    then the previous definition
+recovers the notion of a 
+limit in ordinary category theory.
+\end{rema}
+\begin{exam}
+Let $I$ be a discrete $\infty$-category. 
+The functor $\infty$-category 
+$C^I \cong \prod_I C$ 
+is the product in simplicial sets so that 
+$\operatorname{Map}_{C^I}(\underline{c}, F) 
+\cong \prod_i \operatorname{Map}_C(c, F_0(i))$.
+We deduce that, up to equivalence, 
+a morphism into the product 
+$\prod_i F_0(i) := \lim F \in C$
+amounts to a family of morphisms into each 
+$F_0(i) \in C$, as in ordinary category theory.
+\end{exam}
+\begin{exam}
+    We want to understand the structure
+    of a map
+    from an element
+    $c\in C$ 
+    to the limit of a funtor 
+    $F:\Lambda _2^2 \to C$.
+    Usando cosa abbiamo visto
+    nei capitoli precedent
+    (capitolo 5.3 sopra, Horns as colimits),
+    possiamo associare in modo univoco,
+    al funtore $F$
+    il diagramma
+    \[
+    \begin{tikzcd}
+        & r \arrow[d, "f"]
+        \\
+        s\arrow[r, "g"'] & t
+    \end{tikzcd}
+    \]
+    Following
+    the previous definition,
+    $\operatorname{lim}_IF$ is a couple
+    $(l, \eta)$ with
+    $l \in C$ and $\eta:\underline l \to F$
+    such that $\dots$.
+    Using the
+    universality of the
+    definition, 
+    give a morphism (an element of
+    $\operatorname{Map}_C(c,l)(0)$)
+    is the same as giving an element in
+    \[
+    \operatorname{Map}_{C^I}(\underline c,F)(0)
+    \]
+    Again, as we have seen before, 
+    an element in 
+    $\operatorname{Map}_{C^I}(\underline c,F)(0)$
+    is a map
+    \[
+    \eta:
+    \Delta^1 \times 
+    \Lambda^2_2 \to C
+    \]
+    such that $d_1(\eta)=\underline c$
+    and $d_2(\eta)=F$.
+\end{exam}
