@@ -19,6 +19,7 @@ in the following way: for any $n \in \mathbb N$
 \end{matrix}
 \]
 \end{defi}
+We will write $C^I$ instead of $\operatorname{Fun}(I,C)$.
 Now, we can define the cone over a natural transfomation such $F$:
 \begin{defi}
     A \textit{cone} over $F$
@@ -183,6 +184,107 @@ is the postcomposition with $\eta$.
 recovers the notion of a 
 limit in ordinary category theory.
 \end{rema}
+\subsection{Products}
+\begin{defi}
+    Let $ I$ be a set.
+    A \textit{discrete simplicial set} $\overline I$ 
+    is a simplicial set of the form
+    \[
+    \begin{matrix}
+      \overline I: &\Delta^{op} & \to & \mathbf{Set}
+      \\
+      &   [n] & \mapsto &  I
+      \\
+      &
+      (
+        f: [n]  \to [m]
+      )
+      &\mapsto&
+      ( \operatorname{Id}_I:\overline{I}(m)=I \to \overline{I}(n)=I)
+    \end{matrix}
+    \]
+    We will use $I$ both for the set and the functor.
+\end{defi}
+\begin{rema}
+    Any discrete simplical set is an $\infty$-category. \textcolor{red}{Prova}
+\end{rema}
+\begin{lemm}
+     If $I$ is a discrete $\infty$-category, then holds
+     \[
+     C^I\cong \prod_IC
+     \]
+     \begin{proof}
+    Since the relation above as to be true in the category of
+    simplical sets, we have to build a a natural isomorphism 
+    (that is a morhpism in the category of
+    simplical sets)
+    between the two objects.
+        By definition we have
+        \[
+        C^I=\operatorname{Fun}(I,C)
+        \]
+        Thus we have
+        \[
+        C^I(n)=\operatorname{Hom}_{\mathbf{sSet}}(I \times \Delta^n, C)
+        \]
+        Then we have to build a natural transformation $\eta$ of the form
+        \[
+        \begin{matrix}
+          \eta(n):   & \operatorname{Hom}_{\mathbf{sSet}}(I \times \Delta^n, C) & \to & \prod_IC(n)
+        \end{matrix}
+        \]
+        for any $n\in \mathbb N$ and such that for any $l,p \in \mathbb N$ and $f: [l]\to [p]$ the diagram
+        \[
+        \begin{tikzcd}
+            \operatorname{Hom}_{\mathbf{sSet}}(I \times \Delta^p, C) \arrow[r, "\eta (p)"] \arrow[d, "C^I(f)" ]&  \prod_IC(p)\arrow[d, "(\prod_IC)(f)" ]
+            \\
+            \operatorname{Hom}_{\mathbf{sSet}}(I \times \Delta^l, C) \arrow[r, "\eta (l)"]& \prod_IC(l)
+        \end{tikzcd}
+        \]
+        commutes. 
+        We can define $\eta$ as follows
+        \[
+        \begin{matrix}
+          \eta(n):   & \operatorname{Hom}_{\mathbf{sSet}}(I \times \Delta^n, C) & \to & \prod_IC(n)
+          \\
+          &F & \mapsto & 
+          (F_n(i,\operatorname{id}_{[n]}))_{i \in I}
+        \end{matrix}
+        \]
+        The map above is a bijection since the inverse is
+        \[
+        \begin{matrix}
+          \eta(n):   &  \prod_IC(n) & \to &  \operatorname{Hom}_{\mathbf{sSet}}(I \times \Delta^n, C) 
+          \\
+          & (c_i)_{i \in I} & \mapsto & 
+          \begin{pmatrix}
+            \overline F(k):& (I\times \Delta^n)(k) & \to & C (k)
+            \\
+            & (i,\alpha) & \mapsto & C(\alpha ) (c_i)
+          \end{pmatrix}
+        \end{matrix}
+        \]
+        \textcolor{red}{Mostra che il diagramma commuta.}     
+     \end{proof}
+\end{lemm}
+\begin{prop}
+    If $I$ is a discrete $\infty$-category, then holds
+    \[
+    \operatorname{Map}_{C^I}(\underline{c}, F) 
+\cong \prod_i \operatorname{Map}_C(c, F_0(i))
+    \]
+    \begin{proof}
+        Using the previous lemma
+        we have that
+        \[
+        \operatorname{Map}_{C^I}(\underline c, F)
+        \cong 
+        \operatorname{Map}_{\prod_{i \in I}C}((c)_{i \in I}, (F_0(i,\operatorname{id}_{[0]}))_{i\in I})
+        \]
+        \textcolor{red}{ricorda di scrivere che isomrofismi inducono ismorfismi sugli spazi Map}
+        
+    \end{proof}
+\end{prop}
 \begin{exam}
 Let $I$ be a discrete $\infty$-category. 
 The functor $\infty$-category 
@@ -196,6 +298,7 @@ $\prod_i F_0(i) := \lim F \in C$
 amounts to a family of morphisms into each 
 $F_0(i) \in C$, as in ordinary category theory.
 \end{exam}
+\subsection{A former example}
 \begin{exam}
     We want to understand the structure
     of a map

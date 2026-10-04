@@ -62,8 +62,8 @@ Here, the right vertical map is restriction along the inclusion $\partial \Delta
         \\
         (i, \sigma) & \mapsto & 
         \begin{cases} 
-        s^m(c) & \text{if } i = 0 \\ 
-        s^m(d) & \text{if } i = 1 
+        s_m(\cdots (s_0(c))) & \text{if } i = 0 \\ 
+        s_m(\cdots (s_0(d))) & \text{if } i = 1 
         \end{cases}
     \end{matrix}\right)
 \end{matrix}
@@ -106,99 +106,301 @@ We want to prove that the objects of $\mathrm{Map}_C(c,d)$ are precisely the mor
 \end{tikzcd}
 \]
 
-Since $\Delta^0_0=\{ *\}$, the set of $0$-simplices $\operatorname{Map}_C(c,d)_0$ is the subset $A$ of $\mathrm{Fun}(\Delta^1, C)_0$ such that $i_0(A)=\{ (c,d)_0(*) \}$.
+Since $\Delta^0_0=\{ *\}$, 
+the set of $0$-simplices $\operatorname{Map}_C(c,d
+)_0$ is the subset $A$ of 
+$\mathrm{Fun}(\Delta^1, C)_0$
+ such that $A=i_0^{-1}\{ (c,d)_0(*) \}$.
 
-First, we explicitly define $(c,d)_0(*)$. The boundary $\partial \Delta^1$ is the disjoint union of two vertices. In any dimension $m$, it has exactly two simplices, which are the $m$-th degeneracies of the vertices $0$ and $1$. Let us denote them as $0_m$ and $1_m$. The simplicial map $(c,d)(*)$ acts in dimension $m$ as follows:
+First, 
+we explicitly define $(c,d)_0(*)$. The boundary $\partial \Delta^1$ is the disjoint union of two vertices. In any dimension $m$, it has exactly two simplices, which are the $m$-th degeneracies of the vertices $0$ and $1$. Let us denote them as $0_m$ and $1_m$. The simplicial map $(c,d)(*)$ acts in dimension $m$ as follows:
 
 \[
 \begin{matrix}
-(c,d)(*)_m : & (\partial \Delta^1)_m \times (\Delta^0)_m & \to & C_m \\
+(c,d)_0(*)_m : & (\partial \Delta^1)_m \times (\Delta^0)_m & \to & C_m \\
 & (0_m, \sigma_m ) & \mapsto & s_{m-1}(\cdots (s_0(c))\cdots) \\
 & (1_m, \sigma_m ) & \mapsto & s_{m-1}(\cdots (s_0(d))\cdots)
 \end{matrix}
 \]
-
-Next, consider a generic element $F \in \mathrm{Fun}(\Delta^1, C)_0$. By definition, $F$ is a simplicial map in $\mathrm{Hom}_{\mathbf{sSet}}(\Delta^1 \times \Delta^0, C)$. Since $\Delta^1 \times \Delta^0 \cong \Delta^1$, $F$ uniquely corresponds to a simplicial map from $\Delta^1$ to $C$. Such a map is entirely determined by its value on the non-degenerate $1$-simplex $\iota \in (\Delta^1)_1$. Thus, $F$ identifies exactly one $1$-simplex $f \in C_1$. Evaluating $F$ on the vertices $0_0, 1_0 \in (\Delta^1)_0$ yields the source and target objects of $f$:
-
-\[ F_0(0_0, \sigma_0) = d_1(f) \]
-\[ F_0(1_0, \sigma_0) = d_0(f) \]
-
-Now we compute the action of the restriction map $i_0$ on $F$. This map acts by pre-composition with the boundary inclusion $j: \partial \Delta^1 \hookrightarrow \Delta^1$. Therefore, $i_0(F)$ is the restriction of $F$ to the domain $\partial \Delta^1 \times \Delta^0$. Evaluating this at the level of $0$-simplices ($m=0$), we obtain:
-
-\[ i_0(F)_0(0_0, \sigma_0) = F_0(j(0_0), \sigma_0) = d_1(f) \]
-\[ i_0(F)_0(1_0, \sigma_0) = F_0(j(1_0), \sigma_0) = d_0(f) \]
-
-For $F \in A$, the simplicial equality $i_0(F) = (c,d)(*)$ must hold. This requires the maps to coincide across all dimensions, and specifically at $m=0$. Equating our results gives the following system:
-
-\[ d_1(f) = (c,d)(*)_0(0_0, \sigma_0) = c \]
-\[ d_0(f) = (c,d)(*)_0(1_0, \sigma_0) = d \]
-
-This condition forces the $1$-simplex $f$ associated with $F$ to have source $c$ and target $d$. Any $1$-simplex satisfying this boundary property automatically guarantees the equality for all dimensions $m > 0$ due to the simplicial identities (degeneracy maps commute). 
-
-We conclude that the set of objects of the mapping space is exactly:
-
-\[ A = \{ f \in C_1 \mid d_1(f) = c \text{ and } d_0(f) = d \} \]
-
-This is precisely the set of all morphisms $f: c \to d$ in the $\infty$-category $C$.
-
+Next, 
+consider a generic element 
+$F \in \mathrm{Fun}(\Delta^1, C)_0$. 
+By definition, 
+$F$ is a simplicial map in 
+$\mathrm{Hom}_{\mathbf{sSet}}
+(\Delta^1 \times \Delta^0, C)$. 
+Let's understand the action of $i_0$ on $F$.
+For any $m \in \mathbb N$, we have
+\[
+\begin{matrix}
+i_0(F)(m):&
+(\partial \Delta^1 \times \Delta^0)(m)&
+\to & C(m)
+\\
+&(0_m, \cdot ) & \mapsto & F(m)(0_m, \cdot )
+\\
+&(1_m, \cdot ) & \mapsto & F(m)(1_m, \cdot )
+\end{matrix}
+\]
+To compute the pullback,
+we want to find all $F$'s
+such that satisfy the following:
+\[
+i_0(F)=(c,d)_0(*)
+\]
+Since $\partial \Delta^1$ 
+has only degenerated elements, 
+using the previous remark
+we only have to check the following condition
+\[
+i_0(F)(0)=(c,d)_0(*)(0)
+\]
+wich means that
+\begin{align}
+    \label{Map space condition 0}
+\begin{cases}
+    (i_0(F)(0))(0_0, \cdot)=(c,d)_0(*)(0)(0_0, \sigma_0)=c
+    \\
+    (i_0(F)(0))(1_0, \cdot)=(c,d)_0(*)(0)(1_0, \sigma_0)=d
+\end{cases}
+\end{align}
+Thus, the pullback is
+\[
+A=
+\{
+F \in \operatorname{Hom}_{\mathbf{sSet}}
+(\Delta^1 \times \Delta ^0,C) \, | \, (\ref{Map space condition 0}) \text{ holds}
+\}
+\]
+Now, since hold the following isomorphisms
+\[
+\operatorname{Hom}_{\mathbf{sSet}}
+(\Delta^1 \times \Delta ^0,C) 
+\cong
+\operatorname{Hom}_{\mathbf{sSet}}
+(\Delta^1 ,C) 
+\cong
+C(1)
+\]
+and since
+$\Delta^0(m)$ is a singleton,
+and using the previous remark,
+$F$ is entirely determined 
+by its value on the non-degenerate  
+$0$-simplices and on the
+$1$-simplex $\iota \in (\Delta^1)_1$,
+which is of the form
+\[
+\begin{matrix}
+\iota :&[1] & \to & [1]
+\\
+& 0  &\mapsto & 0
+\\
+& 1 &\mapsto & 1
+\end{matrix}
+\] 
+we have that
+\[
+A\cong
+\left\{
+f \in C(1)
+\, \left|  \, 
+\begin{matrix}
+    d_1(f)=c
+    \\
+    d_0(f)=d
+\end{matrix}
+\right\}\right.
+\]
 \end{rema}
 \begin{rema}
-We want to prove that the $1$-simplices of $\mathrm{Map}_C(c,d)$ are precisely the homotopies (or $2$-morphisms) between morphisms $f, g: c \to d$ in $C$. To do this, we compute the pullback in $\mathbf{Set}$ of the $1$-simplices for the given diagram:
+We want to describe the $1$-simplices of $\mathrm{Map}_C(c,d)$.
+To do this, we compute the pullback in $\mathbf{Set}$ of the $1$-simplices
+for the given diagram:
 
 \[
 \begin{tikzcd}
     & \mathrm{Fun}(\Delta^1, C)_1 \arrow[d, "i_1"]
-    \\
-     \Delta^0_1  \arrow[r, "{(c,d)_1}"'] & \mathrm{Fun}(\partial \Delta^1, C)_1
+\\
+\Delta^0_1  \arrow[r, "{(c,d)_1}"'] & \mathrm{Fun}(\partial \Delta^1, C)_1
 \end{tikzcd}
 \]
 
-Since $\Delta^0_1=\{ \sigma_1 \}$ (the unique degenerate $1$-simplex of $\Delta^0$), the set of $1$-simplices $\operatorname{Map}_C(c,d)_1$ is the subset $A$ of $\mathrm{Fun}(\Delta^1, C)_1$ such that $i_1(A)=\{ (c,d)_1(\sigma_1) \}$.
+Since $\Delta^0_1=\{ *_1 \}$,
+the set of $1$-simplices $\operatorname{Map}_C(c,d)_1$ is the subset $A$ of
+$\mathrm{Fun}(\Delta^1, C)_1$
+such that $A=i_1^{-1}\big( (c,d)_1(*_1) \big)$.
 
-First, we explicitly define $(c,d)_1(\sigma_1)$. The boundary $\partial \Delta^1$ is the disjoint union of two vertices. The simplicial map $(c,d)_1(\sigma_1)$ acts in dimension $m$ by extending the degenerate simplices constantly:
-
+First, we explicitly define $(c,d)_1(*_1)$.
+As in the previous remark (Remark~\ref{rem:map-0-simplices}), the boundary
+$\partial \Delta^1$ has exactly two simplices in each dimension $m$,
+namely $0_m$ and $1_m$.
+The simplicial map $(c,d)_1(*_1)$ acts in dimension $m$ as follows:
 \[
 \begin{matrix}
-(c,d)_1(\sigma_1)_m : & (\partial \Delta^1)_m \times (\Delta^1)_m & \to & C_m \\
-& (0_m, \tau_m ) & \mapsto & s_{m-1}(\cdots (s_0(c))\cdots) \\
-& (1_m, \tau_m ) & \mapsto & s_{m-1}(\cdots (s_0(d))\cdots)
+(c,d)_1(*_1)_m : & (\partial \Delta^1)_m \times (\Delta^1)_m & \to & C_m \\
+& (0_m, \tau ) & \mapsto & s_{m-1}(\cdots (s_0(c))\cdots) \\
+& (1_m, \tau ) & \mapsto & s_{m-1}(\cdots (s_0(d))\cdots)
 \end{matrix}
 \]
-where $\tau_m \in (\Delta^1)_m$ is any $m$-simplex in the second factor.
+Note that $\partial\Delta^1\times\Delta^1\cong \Delta^1\sqcup\Delta^1$, so
+$(c,d)_1(*_1)$ is the pair of degenerate edges $(s_0(c),s_0(d))\in C_1\times C_1$.
 
-Next, consider a generic element $F \in \mathrm{Fun}(\Delta^1, C)_1$. 
-By definition, 
-$F$ is a simplicial map in 
-$\mathrm{Hom}_{\mathbf{sSet}}(\Delta^1 \times \Delta^1, C)$. 
-Such a map corresponds to a square in $C$, 
-which is determined by its evaluation 
-on all the non-degenerate simplices of 
-$\Delta^1 \times \Delta^1$ 
-(its four vertices, its five edges including the diagonal, and the two $2$-simplices filling the interior). 
+Next, consider a generic element
+$F \in \mathrm{Fun}(\Delta^1, C)_1$.
+By definition,
+$F$ is a simplicial map in
+$\mathrm{Hom}_{\mathbf{sSet}}(\Delta^1 \times \Delta^1, C)$.
+Let's understand the action of $i_1$ on $F$.
+For any $m \in \mathbb N$, we have
+\[
+\begin{matrix}
+i_1(F)_m:&
+(\partial \Delta^1 \times \Delta^1)_m&
+\to & C_m
 \\
-Now we compute the action of the restriction map $i_1$ on $F$. This map acts by pre-composition with the boundary inclusion $j: \partial \Delta^1 \hookrightarrow \Delta^1$ on the first factor. Therefore, $i_1(F)$ is the restriction of $F$ to the domain $\partial \Delta^1 \times \Delta^1$. Evaluating this at the level of $1$-simplices ($m=1$) on the non-degenerate simplex $\iota \in (\Delta^1)_1$ of the second factor, we obtain:
-
-\[ i_1(F)_1(0_1, \iota) = F_1(j(0_1), \iota) \]
-\[ i_1(F)_1(1_1, \iota) = F_1(j(1_1), \iota) \]
-
-For $F \in A$, the simplicial equality $i_1(F) = (c,d)_1(\sigma_1)$ must hold. This requires the maps to coincide across all dimensions, and specifically at $m=1$. Equating our results gives the following system:
-
-\[ F_1(j(0_1), \iota) = (c,d)_1(\sigma_1)_1(0_1, \iota) = s_0(c) \]
-\[ F_1(j(1_1), \iota) = (c,d)_1(\sigma_1)_1(1_1, \iota) = s_0(d) \]
-
-This condition forces the square $F$ associated with the $1$-simplex in the mapping space to have its "left" and "right" boundaries strictly equal to the degenerate identity morphisms at $c$ and $d$. Any such map $\Delta^1 \times \Delta^1 \to C$ satisfying this boundary property automatically defines a cylinder (or left homotopy) between the top morphism $f$ and the bottom morphism $g$. 
-
-We conclude that the set of $1$-simplices of the mapping space is exactly:
-
-\[ A = 
-\{ F \in \mathrm{Hom}_{\mathbf{sSet}}
-(\Delta^1 \times \Delta^1, C) \mid 
-F_1(0_1,\iota)
-= s_0(c) \text{ and } 
-F_1(1_1,\iota) = s_0(d) \} \]
-
-This is precisely the set of all homotopies between morphisms $f,g: c \to d$ in the $\infty$-category $C$.
-
+&(0_m, \tau ) & \mapsto & F_m(0_m, \tau )
+\\
+&(1_m, \tau ) & \mapsto & F_m(1_m, \tau )
+\end{matrix}
+\]
+To compute the pullback,
+we want to find all $F$'s
+such that satisfy the following:
+\[
+i_1(F)=(c,d)_1(*_1)
+\]
+Since $\partial \Delta^1\times\Delta^1\cong\Delta^1\sqcup\Delta^1$ has only two
+non-degenerate simplices, namely the edges
+\[
+a_0=\big((0,0),(0,1)\big)
+\qquad\text{and}\qquad
+a_1=\big((1,0),(1,1)\big),
+\]
+we only have to check the following condition
+\[
+i_1(F)_1=(c,d)_1(*_1)_1
+\]
+which means that
+\begin{align}
+\label{eq:map-space-cond-1}
+\begin{cases}
+    F(a_0)=s_0(c)
+\\
+    F(a_1)=s_0(d)
+\end{cases}
+\end{align}
+Thus, the pullback is
+\[
+A=
+\{
+F \in \operatorname{Hom}_{\mathbf{sSet}}
+(\Delta^1 \times \Delta^1,C) \, | \, \eqref{eq:map-space-cond-1} \text{ holds}
+\}
+\]
+Now, the simplicial set $\Delta^1\times\Delta^1$ has exactly two non-degenerate
+$2$-simplices, namely
+\[
+\begin{matrix}
+\theta :&[2] & \to & [1]\times[1]
+\\
+& 0  &\mapsto & (0,0)
+\\
+& 1 &\mapsto & (0,1)
+\\
+& 2 &\mapsto & (1,1)
+\end{matrix}
+\qquad
+\begin{matrix}
+\theta' :&[2] & \to & [1]\times[1]
+\\
+& 0  &\mapsto & (0,0)
+\\
+& 1 &\mapsto & (1,0)
+\\
+& 2 &\mapsto & (1,1)
+\end{matrix}
+\]
+and it is the union of the images of $\theta$ and $\theta'$, glued along the
+common edge $\delta=\big((0,0),(1,1)\big)$, i.e.\
+$\Delta^1\times\Delta^1\cong\Delta^2\sqcup_{\Delta^1}\Delta^2$.
+By the Yoneda lemma, we have the isomorphisms
+\[
+\operatorname{Hom}_{\mathbf{sSet}}(\Delta^1 \times \Delta^1,C)
+\cong
+\operatorname{Hom}_{\mathbf{sSet}}(\Delta^2,C)\times_{C_1}
+\operatorname{Hom}_{\mathbf{sSet}}(\Delta^2,C)
+\cong
+C_2\times_{C_1}C_2
+\]
+via $F\mapsto(\alpha,\beta):=(F(\theta),F(\theta'))$, where the fibre product is
+taken over $d_1\colon C_2\to C_1$ on both factors, i.e.\ $d_1\alpha=d_1\beta$.
+Moreover, the edges $a_0,a_1$ are faces of $\theta,\theta'$:
+\[
+a_0=d_2\theta,
+\qquad
+a_1=d_0\theta',
+\qquad
+\delta=d_1\theta=d_1\theta'.
+\]
+Hence $F(a_0)=d_2\alpha$ and $F(a_1)=d_0\beta$, so
+\eqref{eq:map-space-cond-1} becomes $d_2\alpha=s_0(c)$ and $d_0\beta=s_0(d)$.
+We conclude that
+\[
+A\cong
+\left\{
+(\alpha,\beta) \in C_2\times C_2
+\, \middle| \,
+\begin{matrix}
+    d_2(\alpha)=s_0(c)
+\\
+    d_0(\beta)=s_0(d)
+\\
+    d_1(\alpha)=d_1(\beta)
+\end{matrix}
+\right\}
+\]
+Finally, the faces of the $1$-simplex $(\alpha,\beta)$ of $\mathrm{Map}_C(c,d)$ are
+the restrictions of $F$ to $\Delta^1\times\{0\}$ and $\Delta^1\times\{1\}$,
+that is
+\[
+d_1(\alpha,\beta)=d_2\beta=:f,
+\qquad
+d_0(\alpha,\beta)=d_0\alpha=:g,
+\]
+which are morphisms $c\to d$ by the previous remark.
+So the $1$-simplices of $\mathrm{Map}_C(c,d)$ are the pairs of $2$-simplices
+$(\alpha,\beta)$ as above, from $f$ to $g$.
+\end{rema}
+\begin{rema}
+For every $n\ge 0$, the set of $n$-simplices of $\mathrm{Map}_C(c,d)$ is
+\[
+\mathrm{Map}_C(c,d)_n 
+=
+\left\{
+F\in\operatorname{Hom}_{\mathbf{sSet}}(\Delta^1\times\Delta^n,C)
+\, \middle| \,
+\begin{matrix}
+    F\circ(\delta^1\times\mathrm{id}_{\Delta^n})=c_n
+\\
+    F\circ(\delta^0\times\mathrm{id}_{\Delta^n})=d_n
+\end{matrix}
+\right\}
+\]
+\[
+\cong
+\left\{
+(\sigma_0,\dots,\sigma_n)\in (C_{n+1})^{n+1}
+\, \middle| \,
+\begin{matrix}
+    d_0(\sigma_0)=s_0^{\,n}(d)
+\\
+    d_{n+1}(\sigma_n)=s_0^{\,n}(c)
+\\
+    d_{k+1}(\sigma_k)=d_{k+1}(\sigma_{k+1}) \quad 0\le k<n
+\end{matrix}
+\right\}.
+\]
 \end{rema}
 \begin{rema}
     Recall that for a simplicial set $X$, $\pi_0(X)$ denotes its set of \textit{connected components}. It is defined as the quotient of the set of vertices $X_0$ by the equivalence relation generated by the $1$-simplices $X_1$ (two vertices are equivalent if there is an edge connecting them). 
