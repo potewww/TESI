@@ -1,0 +1,152 @@
+\subsection{$\infty$-category of spaces}
+\begin{rema}
+    One can generalize the concept of
+    nerve of a category also for
+    the simplicial categories 
+    (category such that $Hom(X,Y)$
+    are simplicial sets).
+    We will write $N_{hc}$ for the 
+    simplicial categories.
+\end{rema}
+\begin{defi}
+Let $\mathbf{Kan}$ 
+be the smallest full 
+ubcategory
+of $\mathbf{Set}_\Delta$ 
+such that contains all
+the Kan complexes.
+We can define the
+simplicial set 
+$\mathbf S :=N_{hc}(\mathbf{Kan})$
+and we will call it the 
+\textit{
+$\infty$-category of spaces}.
+\end{defi}
+\begin{prop}
+    The simplicial set
+    $\mathbf S$ is an
+    $\infty$-category.
+    \begin{proof}
+        See
+        Lurie Higher Topoi 
+        Remark 1.2.16.2.
+    \end{proof}
+\end{prop}
+Now we can give also the following
+definition
+\begin{defi}
+Let $S $
+be a simplicial set. 
+We let 
+$\mathbf P(S)$ 
+denote the simplicial set 
+$\operatorname{Fun}
+(S^{op},\mathbf S)$.
+We will refer to 
+$\mathbf P(S)$ as the 
+\textit{$\infty$-category of 
+presheaves on $S$}.
+\end{defi}
+\subsection{Ind objects}
+\begin{defi}
+    We say that a
+    simplicial set is 
+    \textit{finite}
+    if the set
+    of non degenerate simplices
+    is finite.
+    More in general,
+    fixed a $\kappa$ a
+    cardinal, 
+    we say that a simplicial
+    set is 
+    \textit{$\kappa$-small}
+    if 
+    the set
+    of non degenerate simplices
+    has cardinality
+    strictly less then $\kappa$.
+\end{defi}
+
+\begin{defi}
+    Given $I$ an $\infty$-category
+    we can define the
+    \textit{right cone} on $I$
+    as the simplicial set
+    \[
+    (I^{\triangleright})_n
+    :=
+    I_n \sqcup \{ *_n \}
+    \bigsqcup _{
+    \begin{matrix}
+        p+q+n=1
+        \\
+        p,q \in \mathbb N
+    \end{matrix}}I_p
+    \]
+\end{defi}
+
+
+
+
+\begin{defi}
+An $\infty$-category 
+$C$ is called 
+\textit{filtered} if 
+for any finite
+simplicial set 
+$I$ and any $F \colon I \to C$ 
+there exists an extension 
+$\bar{F} 
+\colon I^{\triangleright} 
+\to C$. 
+A \textit{filtered colimit} 
+is one indexed by a filtered 
+$\infty$-category.
+\end{defi}
+
+\begin{defi}
+Let $p \colon X \to S$ be a map of simplicial sets.
+We say that $p$ is a \emph{right fibration} if it has the right lifting property with respect to the horn inclusions
+$\Lambda^n_i \hookrightarrow \Delta^n$ for all $n \geq 1$ and $0 < i \leq n$.
+That is, for every commutative square
+\[
+\begin{tikzcd}
+\Lambda^n_i \arrow[r] \arrow[d, hook] & X \arrow[d, "p"] \\
+\Delta^n \arrow[r] \arrow[ru, dashed] & S
+\end{tikzcd}
+\]
+there exists a dashed arrow $\Delta^n \to X$ making both triangles commute.
+\end{defi} 
+
+\begin{defi}
+Let $\mathcal{C}$ be a small 
+$\infty$-category and let 
+$\kappa$ be a regular cardinal.
+We let 
+$\mathrm{Ind}_\kappa
+(\mathcal{C})$ 
+denote the full subcategory of 
+$\mathcal{P}(\mathcal{C})$
+spanned by those functors 
+$f \colon 
+\mathcal{C}^{\mathrm{op}}
+ \to \mathcal{S}$
+which classify right fibrations 
+$\widetilde{\mathcal{C}}
+ \to \mathcal{C}$, 
+ where the $\infty$-category 
+ $\widetilde{\mathcal{C}}$
+  is $\kappa$-filtered.
+In the case where 
+$\kappa = \omega$, 
+we will simply write 
+$\mathrm{Ind}(\mathcal{C})$ 
+for $\mathrm{Ind}_\kappa
+(\mathcal{C})$.
+We will refer to 
+$\mathrm{Ind}(\mathcal{C})$ 
+as the $\infty$-category of 
+\emph{Ind-objects} of 
+$\mathcal{C}$.
+\end{defi}

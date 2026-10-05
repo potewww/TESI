@@ -281,23 +281,36 @@ limit in ordinary category theory.
         \cong 
         \operatorname{Map}_{\prod_{i \in I}C}((c)_{i \in I}, (F_0(i,\operatorname{id}_{[0]}))_{i\in I})
         \]
-        \textcolor{red}{ricorda di scrivere che isomrofismi inducono ismorfismi sugli spazi Map}
-        
+        \textcolor{red}{ricorda di scrivere che isomrofismi inducono ismorfismi sugli spazi Map. Finisci la dim}
     \end{proof}
 \end{prop}
-\begin{exam}
-Let $I$ be a discrete $\infty$-category. 
-The functor $\infty$-category 
-$C^I \cong \prod_I C$ 
-is the product in simplicial sets so that 
-$\operatorname{Map}_{C^I}(\underline{c}, F) 
-\cong \prod_i \operatorname{Map}_C(c, F_0(i))$.
-We deduce that, up to equivalence, 
-a morphism into the product 
-$\prod_i F_0(i) := \lim F \in C$
-amounts to a family of morphisms into each 
-$F_0(i) \in C$, as in ordinary category theory.
-\end{exam}
+\begin{defi}
+    Let $I$ be
+    a discrete $\infty$-category
+    and $F: I \to C$
+    a functor.
+    We can define
+    \[
+    \prod_i F_0(i):= 
+    \operatorname{lim}F
+    \]
+\end{defi}
+\begin{rema}
+    Using the definition of limit
+    and the previous results,
+    we have that
+    \[
+    \operatorname{Map}_{C}(c,
+    \prod_i F_0(i))= 
+    \operatorname{Map}_{C}(c,\operatorname{lim}F)
+    \cong 
+    \operatorname{Map}_{C^I}(\underline{c}, F)
+    \cong
+    \prod_i
+    \operatorname{Map}_C(c, F_0(i))
+    \]
+    questo è risultato in inf cat simile a quello per cat ordinarie.
+\end{rema}
 \subsection{A former example}
 \begin{exam}
     We want to understand the structure
