@@ -150,3 +150,22 @@ as the $\infty$-category of
 \emph{Ind-objects} of 
 $\mathcal{C}$.
 \end{defi}
+
+\subsection{Compact generation}
+\begin{defi}
+Let $\kappa$ be a regular cardinal. An $\infty$-category $C$ is called
+\emph{$\kappa$-compactly generated} if there exists a small $\infty$-category
+$C'$ that admits $\kappa$-small colimits, and an equivalence
+$C \cong \operatorname{Ind}_\kappa(C')$. (For $\kappa = \omega$ we also just
+say \emph{compactly generated}.) An $\infty$-category is \emph{presentable}
+if it is $\kappa$-compactly generated for some $\kappa$.
+\end{defi}
+\begin{prop}
+    If $C \simeq \operatorname{Ind}_\kappa(C')$ is $\kappa$-compactly generated
+then there is a canonical choice for $C'$, namely $C^\kappa$. Indeed, show
+that there is a canonical equivalence
+$\operatorname{Ind}_\kappa(C') \simeq \operatorname{Ind}_\kappa(C^\kappa)$.
+\end{prop}
+\begin{theo}
+    Every presentable $\infty$-category admits all (small) limits and colimits.
+\end{theo}
