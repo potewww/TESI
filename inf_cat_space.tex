@@ -62,8 +62,8 @@ Here, the right vertical map is restriction along the inclusion $\partial \Delta
         \\
         (i, \sigma) & \mapsto & 
         \begin{cases} 
-        s_m(\cdots (s_0(c))) & \text{if } i = 0 \\ 
-        s_m(\cdots (s_0(d))) & \text{if } i = 1 
+        s_0^{m-1}(\cdots (s_0^{0}(c))) & \text{if } i = 0 \\ 
+        s_0(\cdots (s_0(d))) & \text{if } i = 1 
         \end{cases}
     \end{matrix}\right)
 \end{matrix}
@@ -71,6 +71,36 @@ Here, the right vertical map is restriction along the inclusion $\partial \Delta
 where $i \in (\partial \Delta^1)(m) = \{0,1\}$ represents the constant map from $[m]$ to the vertex $0$ or $1$, $\sigma \in \Delta^n(m)$, and $s^m(c), s^m(d)$ denote the unique completely degenerate $m$-simplices in $C$ on the objects $c$ and $d$.
 \footnote{Si sta usando implicitamente questo fatto $\mathrm{Fun}(\partial \Delta^1, C) \cong \mathrm{Fun}(\Delta^0 \sqcup \Delta^0, C) \cong \mathrm{Fun}(\Delta^0, C) \times \mathrm{Fun}(\Delta^0, C) \cong C \times C$.}
 \end{defi}
+\begin{rema}
+    The maps $s_0^k$ are the maps induced by
+    the maps $s_0:[m+1 ] \to [m]$ on 
+    each level.
+    Just to be clear:
+    \[
+    \begin{matrix}
+    s_0^0:=C(s^0):C(0)\to C(1)
+    \\
+    s_0^1:=C(s^0):C(1)\to C(2)
+    \\
+    \vdots
+    \\
+    s_0^{m-1}:=C(s^0):C(m-1)\to C(m)
+    \end{matrix}
+    \]
+    \textcolor{blue}{In realtà,}
+    to do the jump between
+    $C(k)$ and $C(k+1)$ one could use
+    any of the $k+1 $ map of the form
+    \[
+    s^k0 , \dots , s^k
+    \]
+    this is true, since on degenerate simpleces 
+    $\sigma$ the maps do the same thing, indeed holds
+    \[
+    s_is_j=s_{j+1}s_i: C(n)\to C(n+2)
+    \]
+    with $0 \leq i \leq j \leq n$.
+\end{rema}
 \begin{rema}
     The previous definition says that we have the following commutative square 
     \begin{equation}\label{mappingspace comm square}
