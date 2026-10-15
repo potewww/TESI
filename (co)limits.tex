@@ -175,6 +175,227 @@ T & \mapsto &
 \]
 The second map $\eta_*$
 is the postcomposition with $\eta$.
+Let's see an example to understand the map:
+\begin{exam}
+    We fix $I=\Delta^0$, $C=\Delta^3$ and $F:I \to C$.
+    We also consider
+    \[
+    \begin{matrix}
+        c=c_2: & [0] & \to & [3]
+        \\
+        & 0 & \mapsto & 2
+    \end{matrix}
+    \]
+    \[
+    \begin{matrix}
+        l=l_0: & [0] & \to & [3]
+        \\
+        & 0 & \mapsto & 0
+    \end{matrix}
+    \]
+    Then, for any $n \in \mathbb N$, we obtain
+    \[
+    \begin{matrix}
+        \underline{c_2}(n): & \Delta^0(n) &\to & \Delta ^3(n)
+        \\
+        &
+        (u :[ n] \to 0)
+        & 
+        \mapsto &\left(
+        \begin{matrix}
+                [n] & \to & [3]
+                \\
+                x & \mapsto & 2
+        \end{matrix}\right)
+    \end{matrix}
+    \]  
+     \[
+    \begin{matrix}
+        \underline{l_0}(n): & \Delta^0(n) &\to & \Delta ^3(n)
+        \\
+        &
+        (u :[ n] \to 0)
+        & 
+        \mapsto &\left(
+        \begin{matrix}
+                [n] & \to & [3]
+                \\
+                x & \mapsto & 0
+        \end{matrix}\right)
+    \end{matrix}
+    \]
+    Thus we have that
+    \[
+    \operatorname{Map}_{\operatorname{Fun}(\Delta^0, \Delta ^3)}(\underline{c_2}, \underline{l_0})(0)
+    =
+    \{
+        G \in \operatorname{Hom}_{sSet}
+        (\Delta^1 \times \Delta ^0, \Delta ^3)
+        \, | \, 
+        i_0(G)
+        =(\underline{c_2}, \underline{l_0})(0)(*)
+    \}
+    \]
+    For any $m\in \mathbb N$ we have that
+    $i_0(G)(m)$ is a map of the form
+    \[
+    \begin{matrix}
+    i_0(G)(m):& 
+    (\partial \Delta^1 \times \Delta ^0)(m) 
+    & \to  & \Delta ^3
+    \end{matrix}
+    \]
+    where
+    \[
+    (\partial \Delta^1 \times \Delta ^0)(m)
+    =
+    \{
+        (0_m, * ), (1_m, *)
+    \}
+    \]  
+    with
+    \[
+    \begin{matrix}
+        * : & [m] & \to & [0]
+        \\
+        & x & \mapsto & 0
+    \end{matrix}
+    \]
+    For any $m$, $G$ has to satisfy the condition
+    \[
+    i_0(G)(m)
+    =(\underline{c_2}, \underline{l_0})(0)(*)(m)
+    \]
+    We have that\textcolor{red}{RICORDA IL FUN FUN}
+    \[
+    \begin{matrix}
+        (\underline{c_2}, \underline{l_0})(m)(*):&
+        (\partial \Delta^1 \times \Delta ^0)(m) & \to &  \Delta^3(m)
+        \\
+        & (0_m, *) & \mapsto & s_0^{m-1} 
+        (\cdots s_0(\underline{c_2}))=c_2^m
+        \\
+        & (1_m, *) & \mapsto & s_0^{m-1} 
+        (\cdots s_0(\underline{l_0}))=l_0^m
+    \end{matrix}
+    \]
+    where
+    \[
+    \begin{matrix}
+        c_2^m: & [m] & \to & [3]
+        \\
+        & x & \mapsto & 2
+    \end{matrix}
+    \]
+    \[
+    \begin{matrix}
+        l_0^m: & [m] & \to & [3]
+        \\
+        & x & \mapsto & 0
+    \end{matrix}
+    \]
+    Using a previous remark, we only have to pute the condition on the level $0$,
+    this means that
+    \begin{align*}
+    \operatorname{Map}_
+    {\operatorname{Fun}(\Delta^0, \Delta ^3)}
+    (\underline{c_2}, \underline{l_0})(0)
+    &=
+    \{
+        G \in \operatorname{Hom}_{sSet}
+        (\Delta^1 \times \Delta ^0, \Delta ^3)
+        \, | \, 
+        i_0(G)(0)
+        =(\underline{c_2}, 
+        \underline{l_0})(0)(*)
+    \}
+    \\
+    &=
+    \left\{
+        G \in \operatorname{Hom}_{sSet}
+        (\Delta^1 \times \Delta ^0, \Delta ^3)
+        \, \left| \, 
+        \begin{matrix}
+        i_0(G)(0)(0_0, *)
+        =
+        (\underline{c_2}, \underline{l_0})(0)(*)(0_0, *)
+        \\
+         i_0(G)(0)(1_0, *)
+        =(\underline{c_2}, \underline{l_0})(0)(*)(1_0, *)
+        \end{matrix}   
+        \right. 
+    \right\}
+     \\
+    &=
+    \left\{
+        G \in \operatorname{Hom}_{sSet}
+        (\Delta^1 \times \Delta ^0, \Delta ^3)
+        \, \left| \, 
+        \begin{matrix}
+        i_0(G)(0)(0_0, *)
+        =
+        c_2
+        \\
+         i_0(G)(0)(1_0, *)
+        =l_0
+        \end{matrix}   
+        \right. 
+    \right\}
+    \\&=
+    \{ G_{c_2, l_0}\}
+    \end{align*}
+    dove $G_{c_2, l_0}$ è l'unico elemento che soddisfa quelle condizioni.
+    Analogamente, otteniamo
+    \begin{align*}
+    \operatorname{Map}_
+    {\operatorname{Fun}(\Delta^0, \Delta ^3)}
+    (\underline{c_2}, \underline{F})(0)
+    &=
+    \{
+        G \in \operatorname{Hom}_{sSet}
+        (\Delta^1 \times \Delta ^0, \Delta ^3)
+        \, | \, 
+        i_0(G)(0)
+        =(\underline{c_2}, 
+        F)(0)(*)
+    \}
+    \\
+    &=
+    \left\{
+        G \in \operatorname{Hom}_{sSet}
+        (\Delta^1 \times \Delta ^0, \Delta ^3)
+        \, \left| \, 
+        \begin{matrix}
+        i_0(G)(0)(0_0, *)
+        =
+        (\underline{c_2}, F)(0)(*)(0_0, *)
+        \\
+         i_0(G)(0)(1_0, *)
+        =(\underline{c_2}, F)(0)(*)(1_0, *)
+        \end{matrix}   
+        \right. 
+    \right\}
+     \\
+    &=
+    \left\{
+        G \in \operatorname{Hom}_{sSet}
+        (\Delta^1 \times \Delta ^0, \Delta ^3)
+        \, \left| \, 
+        \begin{matrix}
+        i_0(G)(0)(0_0, *)
+        =
+        c_2
+        \\
+         i_0(G)(0)(1_0, *)
+        =l_0
+        \end{matrix}   
+        \right. 
+    \right\}
+    \\&=
+    \{ G_{c_2, l_0}\}
+    \end{align*}
+
+\end{exam}
 \begin{rema}
     One can prove that if 
     $I$ and $C$ are 
@@ -279,7 +500,9 @@ limit in ordinary category theory.
         \[
         \operatorname{Map}_{C^I}(\underline c, F)
         \cong 
-        \operatorname{Map}_{\prod_{i \in I}C}((c)_{i \in I}, (F_0(i,\operatorname{id}_{[0]}))_{i\in I})
+        \operatorname{Map}_
+        {\prod_{i \in I}C}((c)_{i \in I}, 
+        (F_0(i,\operatorname{id}_{[0]}))_{i\in I})
         \]
         \textcolor{red}{ricorda di scrivere che isomrofismi inducono ismorfismi sugli spazi Map. Finisci la dim}
     \end{proof}
