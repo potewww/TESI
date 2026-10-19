@@ -224,13 +224,30 @@ Let's see an example to understand the map:
         \end{matrix}\right)
     \end{matrix}
     \]
+    We want to compute $\operatorname{Map}_{\operatorname{Fun}(\Delta^0, \Delta ^3)}(\underline{c_2}, \underline{l_0})$.
+    That is the limit of the diagram
+    \[
+\begin{tikzcd}
+    & \mathrm{Fun}(\Delta^1, \operatorname{Fun}(\Delta^0, \Delta ^3))\arrow[d]
+    \\
+     \Delta^0  \arrow[r, "{(\underline{c_2},\underline{l_0})}"'] & \mathrm{Fun}(\partial \Delta^1, {\operatorname{Fun}(\Delta^0, \Delta ^3)})
+\end{tikzcd}
+\]
+Let's analyze the level zero of the diagram, that is
+ \[
+\begin{tikzcd}
+    & \mathrm{Hom}_{sSet}(\Delta^1 \times \Delta^0, {\operatorname{Fun}(\Delta^0, \Delta ^3)})\arrow[d,"i_0"]
+    \\
+     \Delta^0(0)  \arrow[r, "{(\underline{c_2},\underline{l_0})_0}"'] & \mathrm{Hom}_{sSet}(\partial \Delta^1 \times \Delta^0, {\operatorname{Fun}(\Delta^0, \Delta ^3)})
+\end{tikzcd}
+\]
     Thus we have that
     \[
     \operatorname{Map}_{\operatorname{Fun}(\Delta^0, \Delta ^3)}(\underline{c_2}, \underline{l_0})(0)
     =
     \{
         G \in \operatorname{Hom}_{sSet}
-        (\Delta^1 \times \Delta ^0, \Delta ^3)
+        (\Delta^1 \times \Delta ^0, {\operatorname{Fun}(\Delta^0, \Delta ^3)})
         \, | \, 
         i_0(G)
         =(\underline{c_2}, \underline{l_0})(0)(*)
@@ -242,7 +259,7 @@ Let's see an example to understand the map:
     \begin{matrix}
     i_0(G)(m):& 
     (\partial \Delta^1 \times \Delta ^0)(m) 
-    & \to  & \Delta ^3
+    & \to  & {\operatorname{Fun}(\Delta^0, \Delta ^3)}(m)
     \end{matrix}
     \]
     where
@@ -252,7 +269,7 @@ Let's see an example to understand the map:
     \{
         (0_m, * ), (1_m, *)
     \}
-    \]  
+    \] 
     with
     \[
     \begin{matrix}
@@ -261,39 +278,56 @@ Let's see an example to understand the map:
         & x & \mapsto & 0
     \end{matrix}
     \]
+    and
+    \[
+    \begin{matrix}
+        {\operatorname{Fun}(\Delta^0, \Delta ^3)}(m)
+        =
+        \operatorname{Hom}_{sSet}(\Delta^0 \times \Delta^m, \Delta ^3)
+    \end{matrix}
+    \]
+    This means that,
+    \[
+    i_0(G)(m)(0_m,*) \text{ and }i_0(G)(m)(1_m,*)
+    \]
+    are simplicial set of the form
+    \[
+    \Delta^0 \times \Delta^m \to \Delta^3
+    \]
     For any $m$, $G$ has to satisfy the condition
     \[
     i_0(G)(m)
-    =(\underline{c_2}, \underline{l_0})(0)(*)(m)
+    =(\underline{c_2}, \underline{l_0})_0(*)(m)
     \]
     We have that\textcolor{red}{RICORDA IL FUN FUN}
     \[
     \begin{matrix}
-        (\underline{c_2}, \underline{l_0})(m)(*):&
-        (\partial \Delta^1 \times \Delta ^0)(m) & \to &  \Delta^3(m)
+        (\underline{c_2}, \underline{l_0})_0(*)(m):&
+        (\partial \Delta^1 \times \Delta ^0)(m) & \to &
+        \operatorname{Fun}(\Delta^0, \Delta^3)(m)
+        =
+        \operatorname{Hom}_{sSet}(\Delta^0 \times \Delta^m, \Delta^3)
         \\
         & (0_m, *) & \mapsto & s_0^{m-1} 
-        (\cdots s_0(\underline{c_2}))=c_2^m
+        (\cdots s_0(\underline{c_2}))=\underline{c_2^m}
         \\
         & (1_m, *) & \mapsto & s_0^{m-1} 
-        (\cdots s_0(\underline{l_0}))=l_0^m
+        (\cdots s_0(\underline{l_0}))=\underline{l_0^m}
     \end{matrix}
     \]
     where
     \[
-    \begin{matrix}
-        c_2^m: & [m] & \to & [3]
-        \\
-        & x & \mapsto & 2
-    \end{matrix}
-    \]
-    \[
-    \begin{matrix}
-        l_0^m: & [m] & \to & [3]
-        \\
-        & x & \mapsto & 0
-    \end{matrix}
-    \]
+\begin{matrix}
+\underline{c_2^m}(n): & (\Delta^0 \times \Delta^m)(n) & \longrightarrow & \Delta^3(n) \\
+& (*, f_2) & \longmapsto & \left( \begin{matrix} [n] & \to & [3] \\ x & \mapsto & 2 \end{matrix} \right)
+\end{matrix}
+\]
+   \[
+\begin{matrix}
+\underline{l_0^m}(n): & (\Delta^0 \times \Delta^m)(n) & \longrightarrow & \Delta^3(n) \\
+& (*, f_2) & \longmapsto & \left( \begin{matrix} [n] & \to & [3] \\ x & \mapsto & 0 \end{matrix} \right)
+\end{matrix}
+\]
     Using a previous remark, we only have to pute the condition on the level $0$,
     this means that
     \begin{align*}
