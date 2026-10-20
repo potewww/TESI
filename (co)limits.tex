@@ -175,6 +175,98 @@ T & \mapsto &
 \]
 The second map $\eta_*$
 is the postcomposition with $\eta$.
+\begin{rema}
+    L'isomorfismo di chiusura cartesiana
+\[
+\Phi : \operatorname{Hom}_{sSet}(A \times B, \operatorname{Fun}(C,D)) \xrightarrow{\quad\cong\quad} \operatorname{Hom}_{sSet}(A \times B \times C, D)
+\]
+è esplicitato a livello di $n$ ed $m$-simplici come segue.
+
+Ricordiamo che per definizione di funtore interno, per ogni $n \in \mathbb{N}$ l'insieme degli $n$-simplici di $\operatorname{Fun}(C,D)$ è:
+\[
+\operatorname{Fun}(C,D)(n) = \operatorname{Hom}_{sSet}(C \times \Delta^n, D)
+\]
+
+\paragraph{Mappa diretta $\Phi$:}
+Data una trasformazione naturale $f \in \operatorname{Hom}_{sSet}(A \times B, \operatorname{Fun}(C,D))$, la corrispondente mappa $\Phi(f) \in \operatorname{Hom}_{sSet}(A \times B \times C, D)$ è definita al livello $m$ associando a ogni tripla $(a, b, c) \in A(m) \times B(m) \times C(m)$ l'elemento:
+\[
+\Phi(f)_m(a, b, c) = f_m(a,b) \Big(c, \text{id}_{[m]}\Big) \;\in D(m)
+\]
+dove:
+\begin{itemize}
+    \item $f_m(a,b)(m) \in \operatorname{Hom}_{sSet}(C \times \Delta^m, D)$ è l'$m$-simplicio ottenuto valutando $f$ su $(a,b) \in A(m) \times B(m)$;
+    \item $\text{id}_{[m]} \in \Delta^m(m) = \operatorname{Hom}_{\mathbf{\Delta}}([m], [m])$ è l'$m$-simplicio principale dato dalla mappa identità su $[m]$.
+\end{itemize}
+
+\paragraph{Mappa inversa $\Psi = \Phi^{-1}$:}
+Viceversa, data una trasformazione naturale $g \in \operatorname{Hom}_{sSet}(A \times B \times C, D)$, la mappa $f = \Psi(g) \in \operatorname{Hom}_{sSet}(A \times B, \operatorname{Fun}(C,D))$ è definita in modo tale che, per ogni coppia $(a, b) \in A(n) \times B(n)$, il morfismo $f_n(a,b) : C \times \Delta^n \to D$ agisca al livello $m$ su una generica coppia $(c, \theta) \in C(m) \times \Delta^n(m)$ (con $\theta : [m] \to [n]$ in $\mathbf{\Delta}$) nel seguente modo:
+\[
+f_n(a,b)_m(m) (c, \theta) = g_m\Big(\theta^*(a),\, \theta^*(b),\, c\Big) \;\in D(m)
+\]
+dove $\theta^* : A(n) \to A(m)$ e $\theta^* : B(n) \to B(m)$ indicano l'azione degli operatori di faccia e degenerazione indotti dalla mappa simpliciale $\theta$.
+\end{rema}
+\begin{rema}
+    In this way, we have a easier way to describe
+    $\operatorname{Map}_{\operatorname{Fun}(I,C)}(\underline{c}, \underline{l})$.
+    Using the previous remark,
+    we have that the limit
+    of the diagram
+\[
+\begin{tikzcd}
+    & \mathrm{Fun}(\Delta^1, \mathrm{Fun}(I,C))_m \arrow[d, "i_m"]
+\\
+\Delta^0_m  \arrow[r, "{(c,d)}_m"'] & \mathrm{Fun}(\partial \Delta^1, \mathrm{Fun}(I,C))_m
+\end{tikzcd}
+\]
+is isomorphic to the limit of the diagram
+\[
+\begin{tikzcd}
+    & \mathrm{Hom}_{sSet}(\Delta^1 \times \Delta^m \times I,C) \arrow[d, "i_m^*"]
+\\
+\Delta^0_m  \arrow[r, "{(c,d)}_m^*"'] & \mathrm{Hom}_{sSet}(\partial \Delta^1 \times \Delta^m \times I, C)
+\end{tikzcd}
+\]
+where the map $(c,d)^*_m$ is the composition $\Phi_m \circ (c,d)_m$.
+We have that
+\(
+(c,d)_m(\star)
+\) is a map of the form
+$\partial \Delta^1 \times \Delta^m \to \operatorname{Fun}(I,C)$
+thus, for any $n$ we have
+\[
+\begin{matrix}
+    (\underline c,\underline d)_m(\star)(n): & \partial \Delta^1_n \times \Delta^m_n & \to & \operatorname{Hom}_{sSet}(I \times \Delta ^n, C)
+    \\& (i, \sigma) & \mapsto 
+    &
+    \begin{cases}
+        s^n(\underline{c})
+        \\
+        s^n(\underline{d})
+    \end{cases}
+\end{matrix}
+\]
+and if we do also the composition with $\Phi_m$ we get
+\[
+\begin{matrix}
+    (\underline c, \underline d)^*_m
+    (\star)=\Phi_m((\underline c, \underline d)_m(\star))
+    \in  
+    \mathrm{Hom}_{sSet}(\partial \Delta^1 \times \Delta^m \times I, C)
+\end{matrix}
+\]
+an, for any $n$ we have maps of the form
+\[
+\begin{matrix}
+    (\underline c, \underline d)^*_m
+    (\star)(n)
+    :
+    &
+    \partial \Delta^1_n \times \Delta^m_n \times I_n & \to & C_n
+    \\
+    &(a,b,c) & \mapsto 
+\end{matrix}
+\]
+\end{rema}
 Let's see an example to understand the map:
 \begin{exam}
     We fix $I=\Delta^0$, $C=\Delta^3$ and $F:I \to C$.
@@ -241,18 +333,35 @@ Let's analyze the level zero of the diagram, that is
      \Delta^0(0)  \arrow[r, "{(\underline{c_2},\underline{l_0})_0}"'] & \mathrm{Hom}_{sSet}(\partial \Delta^1 \times \Delta^0, {\operatorname{Fun}(\Delta^0, \Delta ^3)})
 \end{tikzcd}
 \]
-    Thus we have that
-    \[
-    \operatorname{Map}_{\operatorname{Fun}(\Delta^0, \Delta ^3)}(\underline{c_2}, \underline{l_0})(0)
-    =
-    \{
-        G \in \operatorname{Hom}_{sSet}
-        (\Delta^1 \times \Delta ^0, {\operatorname{Fun}(\Delta^0, \Delta ^3)})
-        \, | \, 
-        i_0(G)
-        =(\underline{c_2}, \underline{l_0})(0)(*)
-    \}
-    \]
+We can use the isomorphism
+\[
+\operatorname{Hom}_{sSet}(A \times B, Fun(C,D))
+\cong
+\operatorname{Hom}_{sSet}(A \times B \times C, D)
+\]
+and we can obtain an equivalent diagram
+\[
+\begin{tikzcd} & \mathrm{Fun}(\Delta^1   \times \Delta^0, 
+    \Delta^3)\arrow[d, "{i}"] \\ \Delta^0  \arrow[r, "{\Phi \circ (c_2, l_0)}"'] & \mathrm{Fun}(\partial \Delta^1\times \Delta^0 , \Delta^3) 
+ \end{tikzcd}
+\]
+that a level zero became
+\[
+\begin{tikzcd}
+    & \mathrm{Hom}_{sSet}(\Delta^1 \times \Delta^0\times \Delta^0, \Delta ^3)\arrow[d,"i_0"]
+    \\
+     \Delta^0(0)  \arrow[r, "(\Phi \circ {(\underline{c_2},\underline{l_0})})_0"'] & \mathrm{Hom}_{sSet}(\partial \Delta^1 \times \Delta^0\times \Delta^0, { \Delta ^3})
+\end{tikzcd}
+\]
+    Thus we have That
+    \begin{align*}
+\operatorname{Map}_{\operatorname{Fun}(\Delta^0, \Delta^3)}(\underline{c_2}, \underline{l_0})(0) 
+&= \left\{ G \in \operatorname{Hom}_{sSet}(\Delta^1 \times \Delta^0 \times \Delta^0, \Delta^3) \,\Big|\, i_0(G) = \big(\Phi \circ (\underline{c_2}, \underline{l_0})_0\big)(*) \right\} \\
+&\cong \left\{ \sigma \in \operatorname{Hom}_{sSet}(\Delta^1, \Delta^3) \,\Big|\, d_1(\sigma) = c_2 \quad \text{e} \quad d_0(\sigma) = l_0 \right\} \\
+&= \left\{ \sigma \in \Delta^3_1 \,\Big|\, \sigma(0) = 2 \quad \text{e} \quad \sigma(1) = 0 \right\} \\
+&= \left\{ \sigma : [1] \to [3] \text{ monotona} \,\Big|\, \sigma(0) = 2, \, \sigma(1) = 0 \right\} \\
+&= \emptyset
+\end{align*}
     For any $m\in \mathbb N$ we have that
     $i_0(G)(m)$ is a map of the form
     \[
