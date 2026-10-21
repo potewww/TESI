@@ -194,7 +194,7 @@ Data una trasformazione naturale $f \in \operatorname{Hom}_{sSet}(A \times B, \o
 \]
 dove:
 \begin{itemize}
-    \item $f_m(a,b)(m) \in \operatorname{Hom}_{sSet}(C \times \Delta^m, D)$ è l'$m$-simplicio ottenuto valutando $f$ su $(a,b) \in A(m) \times B(m)$;
+    \item $f_m(a,b) \in \operatorname{Hom}_{sSet}(C \times \Delta^m, D)$ è l'$m$-simplicio ottenuto valutando $f_m$ su $(a,b) \in A(m) \times B(m)$;
     \item $\text{id}_{[m]} \in \Delta^m(m) = \operatorname{Hom}_{\mathbf{\Delta}}([m], [m])$ è l'$m$-simplicio principale dato dalla mappa identità su $[m]$.
 \end{itemize}
 
@@ -257,15 +257,36 @@ and if we do also the composition with $\Phi_m$ we get
 an, for any $n$ we have maps of the form
 \[
 \begin{matrix}
-    (\underline c, \underline d)^*_m
-    (\star)(n)
-    :
-    &
-    \partial \Delta^1_n \times \Delta^m_n \times I_n & \to & C_n
-    \\
-    &(a,b,c) & \mapsto 
+    (\underline{c}, \underline{d})^*_m(\star)(n) : & \partial \Delta^1_n \times \Delta^m_n \times I_n & \longrightarrow & C_n \\
+    & (i, \sigma, x) & \longmapsto & 
+    \begin{cases}
+        s^n(\underline{c})_n(x)=s^n(c) & \text{se } i = 0, \\
+        s^n(\underline{d})_n(x)=s^n(d) & \text{se } i = 1.
+    \end{cases}
 \end{matrix}
 \]
+Thus, for any $m$ we have that
+\[
+\operatorname{Map}_{\operatorname{Fun}(I,C)}(\underline{c}, \underline{l})(m)
+=
+\{
+    F \in  \mathrm{Hom}_{sSet}( \Delta^1 \times \Delta^m \times I, C)
+    \, | \, i^*_m(F)= (\underline{c}, \underline{d})^*_m(\star)
+\}
+\]
+which means that should hold the followings
+\[
+\begin{cases}
+   F_n(0,\sigma , x)
+=
+s^n(c) 
+\\
+F_n(1,\sigma , x)
+=
+s^n(l)
+\end{cases}
+\]
+for any $n \in \mathbb N$ and $(\sigma, x )\in (\Delta^m_n \times I_n)$.
 \end{rema}
 Let's see an example to understand the map:
 \begin{exam}
@@ -317,6 +338,73 @@ Let's see an example to understand the map:
     \end{matrix}
     \]
     We want to compute $\operatorname{Map}_{\operatorname{Fun}(\Delta^0, \Delta ^3)}(\underline{c_2}, \underline{l_0})$.
+    Using the previous remark,
+    we have that
+    \[
+\operatorname{Map}_{\operatorname{Fun}(\Delta^0,\Delta^3)}
+(\underline{c}, \underline{l})(m)
+=
+\{
+    F \in  \mathrm{Hom}_{sSet}( \Delta^1 \times \Delta^m \times \Delta^0, \Delta^3)
+    \, | \, i^*_m(F)= (\underline{c_2}, \underline{d_2})^*_m(\star)
+\}
+\]
+which means that should hold the followings
+\[
+\begin{cases}
+   F_n(0,\sigma , x)
+=
+s^n(c_2) 
+\\
+F_n(1,\sigma , x)
+=
+s^n(l_2)
+\end{cases}
+\]
+We want to prove that
+\[
+\operatorname{Map}_{\operatorname{Fun}(\Delta^0,\Delta^3)}
+(\underline{c}, \underline{l})(m)=\emptyset
+\]
+Let's consider an element $F$ as above, and we can evaluate it in $n=0$
+obtaing the relation
+\[
+\begin{cases}
+   F_0(0,\sigma , x)
+=
+c_2 
+\\
+F_0(1,\sigma , x)
+=
+l_2
+\end{cases}
+\]
+Moreover, since the map $F$
+commute with the degeneracy maps, 
+we have also the following identities
+\[
+\begin{cases}
+   d_1(F_1((0 \to 1), s_0(\sigma) , s_0(x)))
+   =
+   F_0(d_1((0 \to 1), s_0(\sigma) , s_0(x)))
+   =
+   F_0(0,\sigma , x)
+   =c_2
+\\
+ d_0(F_1((0 \to 1), s_0(\sigma) , s_0(x)))
+   =
+   F_0(d_0((0 \to 1), s_0(\sigma) , s_0(x)))
+   =
+   F_0(1,\sigma , x)
+   =l_0
+\end{cases}
+\]
+Now we are ready to get a contradiction.
+Indeed we have that $\theta:=F_1((0 \to 1), s_0(\sigma) , s_0(x))$ is
+a map $\Delta^1 \to \Delta^3$ and   should be monotone.
+But $\theta (0)=$
+\\
+\\
     That is the limit of the diagram
     \[
 \begin{tikzcd}
