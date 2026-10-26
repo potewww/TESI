@@ -1,3 +1,6 @@
+\textcolor{red}{Bisogna aggiungere degli esempi da 
+mettere accanto alla teoria (per ora è troppo astratto).}
+
 \subsection{$\infty$-category of spaces}
 \begin{rema}
     One can generalize the concept of
@@ -21,7 +24,11 @@ $\mathbf S :=N_{hc}(\mathbf{Kan})$
 and we will call it the 
 \textit{
 $\infty$-category of spaces}.
+
 \end{defi}
+\begin{rema}
+$\mathbf{Kan}$ è già piena (da vedere).
+\end{rema}
 \begin{prop}
     The simplicial set
     $\mathbf S$ is an
@@ -32,6 +39,38 @@ $\infty$-category of spaces}.
         Remark 1.2.16.2.
     \end{proof}
 \end{prop}
+\begin{defi}
+Let $C$ be a simplicial set.
+We can define the opposite simplicial set $C^{op}$
+as follows:
+\[
+\begin{matrix}
+    C^{op}_n:=C_n, & \text{as sets}
+    \\
+    C^{op}= C \circ rev^{op}, & \text{as morphisms}
+\end{matrix}
+\]
+where $rev$ is the following functor
+\[
+\begin{matrix}
+    rev: & \Delta & \to & \Delta
+    \\
+    & n & \to & n
+    \\
+    & (\alpha:[n]\to [m])& \mapsto  
+    &
+    \begin{pmatrix}
+        rev(\alpha):& [n] & \to & [m]
+        \\
+        & i & \mapsto & m -\alpha(n-i) 
+    \end{pmatrix}
+\end{matrix}
+\]
+\end{defi}
+\begin{rema}
+    For example, the degeneracy and face maps change in this way:
+    $d^{op}_i=d_{n-i}$ and $s^{op}_i=s_{n-i}$.
+\end{rema}
 Now we can give also the following
 definition
 \begin{defi}
@@ -46,7 +85,9 @@ We will refer to
 $\mathbf P(S)$ as the 
 \textit{$\infty$-category of 
 presheaves on $S$}.
+(Also $\mathcal P(S)$)
 \end{defi}
+\textcolor{red}{Perchè si chiama prefasci? metti analogia con caso CATEGORIE}
 \subsection{Ind objects}
 \begin{defi}
     We say that a
@@ -104,6 +145,23 @@ A \textit{filtered colimit}
 is one indexed by a filtered 
 $\infty$-category.
 \end{defi}
+An $\infty$-categroy $C$ is $\kappa$-filtered
+if $I$ is $\kappa$ small.
+\begin{defi}
+    Let $C$ be an $\infty$-category.
+    Let $S\subset C(0)$ 
+    and $T \subset S(0)$ 
+    satisfing the hypothesis in 
+    \href{https://kerodon.net/tag/01CD}{Corollary 4.1.2.12. LINK ESTERNO.}
+
+    There exists the
+    \textit{full subcategory spanned by $S$}
+    also called $C_{|S}$ or $C[S]$ 
+    and is an infinty ccateogry such that 
+    \[
+    C[S]_0=S, \quad C[S]_1=T
+     \]
+\end{defi}
 
 \begin{defi}
 Let $p \colon X \to S$ be a map of simplicial sets.
@@ -118,6 +176,9 @@ That is, for every commutative square
 \]
 there exists a dashed arrow $\Delta^n \to X$ making both triangles commute.
 \end{defi} 
+Indicheremo con $RFib(C)$ le fibrazioni destre $f$ della forma
+$f: \tilde C \to C$ per qualche
+infinito cat $\tilde C$.
 
 \begin{defi}
 Let $\mathcal{C}$ be a small 
@@ -150,6 +211,22 @@ as the $\infty$-category of
 \emph{Ind-objects} of 
 $\mathcal{C}$.
 \end{defi}
+\textcolor{red}{AGGIUNGI ESEMPI PER QUESTI OGGETTI}.
+\begin{rema}
+    Esiste un isomorfismo tra infinito categories
+    \[
+    RFib(C)
+    \overset{\phi}{\cong}
+    \mathcal P(C)
+    \]
+    QUindi, quando nella def sopra si dice $f$ 
+    che classificano
+    le right fibrations, si intede che si 
+    considerano elementi 
+    $f: C^{op} \to S$ tali che l'immagine tramite $\phi$
+    in $RFib(C)$ è una fibrazione destra della forma 
+    $\phi(f): \tilde C \to C$ con $\tilde C$ $\kappa$-filtered.
+\end{rema}
 
 \subsection{Compact generation}
 \begin{defi}
@@ -160,6 +237,7 @@ $C \cong \operatorname{Ind}_\kappa(C')$. (For $\kappa = \omega$ we also just
 say \emph{compactly generated}.) An $\infty$-category is \emph{presentable}
 if it is $\kappa$-compactly generated for some $\kappa$.
 \end{defi}
+\textcolor{red}{AGGIUNGI ESEMPI PER QUESTI OGGETTI}.
 \begin{prop}
     If $C \simeq \operatorname{Ind}_\kappa(C')$ is $\kappa$-compactly generated
 then there is a canonical choice for $C'$, namely $C^\kappa$. Indeed, show

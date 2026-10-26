@@ -39,6 +39,8 @@ Now, we can define the cone over a natural transfomation such $F$:
     is a homotopy equivalence.
     In that case, we say that $l$ is the \textit{limit} of $F$ and we write $l = \lim_I F$
 \end{defi}
+If $I$ is a $\omega$-small infinty category,
+we will say that $lim_IF$ is an $\omega$-small limit.
 \begin{rema}
 Thus, the definition of limit depends only
 from the functor $F:I \to C$.
@@ -289,6 +291,8 @@ s^n(l)
 for any $n \in \mathbb N$ and $(\sigma, x )\in (\Delta^m_n \times I_n)$.
 \end{rema}
 Let's see an example to understand the map:
+
+
 \begin{exam}
     We fix $I=\Delta^0$, $C=\Delta^3$ and $F:I \to C$.
     We also consider
@@ -376,7 +380,7 @@ c_2
 \\
 F_0(1,\sigma , x)
 =
-l_2
+l_0
 \end{cases}
 \]
 Moreover, since the map $F$
@@ -402,231 +406,261 @@ we have also the following identities
 Now we are ready to get a contradiction.
 Indeed we have that $\theta:=F_1((0 \to 1), s_0(\sigma) , s_0(x))$ is
 a map $\Delta^1 \to \Delta^3$ and   should be monotone.
-But $\theta (0)=$
-\\
-\\
-    That is the limit of the diagram
-    \[
-\begin{tikzcd}
-    & \mathrm{Fun}(\Delta^1, \operatorname{Fun}(\Delta^0, \Delta ^3))\arrow[d]
-    \\
-     \Delta^0  \arrow[r, "{(\underline{c_2},\underline{l_0})}"'] & \mathrm{Fun}(\partial \Delta^1, {\operatorname{Fun}(\Delta^0, \Delta ^3)})
-\end{tikzcd}
-\]
-Let's analyze the level zero of the diagram, that is
- \[
-\begin{tikzcd}
-    & \mathrm{Hom}_{sSet}(\Delta^1 \times \Delta^0, {\operatorname{Fun}(\Delta^0, \Delta ^3)})\arrow[d,"i_0"]
-    \\
-     \Delta^0(0)  \arrow[r, "{(\underline{c_2},\underline{l_0})_0}"'] & \mathrm{Hom}_{sSet}(\partial \Delta^1 \times \Delta^0, {\operatorname{Fun}(\Delta^0, \Delta ^3)})
-\end{tikzcd}
-\]
-We can use the isomorphism
+But\footnote{$\delta^1(0)=0$, $\delta^0(0)=1$ with $\delta:[0]\to 1$.} 
 \[
-\operatorname{Hom}_{sSet}(A \times B, Fun(C,D))
-\cong
-\operatorname{Hom}_{sSet}(A \times B \times C, D)
-\]
-and we can obtain an equivalent diagram
-\[
-\begin{tikzcd} & \mathrm{Fun}(\Delta^1   \times \Delta^0, 
-    \Delta^3)\arrow[d, "{i}"] \\ \Delta^0  \arrow[r, "{\Phi \circ (c_2, l_0)}"'] & \mathrm{Fun}(\partial \Delta^1\times \Delta^0 , \Delta^3) 
- \end{tikzcd}
-\]
-that a level zero became
-\[
-\begin{tikzcd}
-    & \mathrm{Hom}_{sSet}(\Delta^1 \times \Delta^0\times \Delta^0, \Delta ^3)\arrow[d,"i_0"]
-    \\
-     \Delta^0(0)  \arrow[r, "(\Phi \circ {(\underline{c_2},\underline{l_0})})_0"'] & \mathrm{Hom}_{sSet}(\partial \Delta^1 \times \Delta^0\times \Delta^0, { \Delta ^3})
-\end{tikzcd}
-\]
-    Thus we have That
-    \begin{align*}
-\operatorname{Map}_{\operatorname{Fun}(\Delta^0, \Delta^3)}(\underline{c_2}, \underline{l_0})(0) 
-&= \left\{ G \in \operatorname{Hom}_{sSet}(\Delta^1 \times \Delta^0 \times \Delta^0, \Delta^3) \,\Big|\, i_0(G) = \big(\Phi \circ (\underline{c_2}, \underline{l_0})_0\big)(*) \right\} \\
-&\cong \left\{ \sigma \in \operatorname{Hom}_{sSet}(\Delta^1, \Delta^3) \,\Big|\, d_1(\sigma) = c_2 \quad \text{e} \quad d_0(\sigma) = l_0 \right\} \\
-&= \left\{ \sigma \in \Delta^3_1 \,\Big|\, \sigma(0) = 2 \quad \text{e} \quad \sigma(1) = 0 \right\} \\
-&= \left\{ \sigma : [1] \to [3] \text{ monotona} \,\Big|\, \sigma(0) = 2, \, \sigma(1) = 0 \right\} \\
-&= \emptyset
-\end{align*}
-    For any $m\in \mathbb N$ we have that
-    $i_0(G)(m)$ is a map of the form
-    \[
-    \begin{matrix}
-    i_0(G)(m):& 
-    (\partial \Delta^1 \times \Delta ^0)(m) 
-    & \to  & {\operatorname{Fun}(\Delta^0, \Delta ^3)}(m)
-    \end{matrix}
-    \]
-    where
-    \[
-    (\partial \Delta^1 \times \Delta ^0)(m)
+\begin{cases}
+    \theta (0)=
+    (\theta (\delta^1(0)))
     =
-    \{
-        (0_m, * ), (1_m, *)
-    \}
-    \] 
-    with
-    \[
-    \begin{matrix}
-        * : & [m] & \to & [0]
-        \\
-        & x & \mapsto & 0
-    \end{matrix}
-    \]
-    and
-    \[
-    \begin{matrix}
-        {\operatorname{Fun}(\Delta^0, \Delta ^3)}(m)
-        =
-        \operatorname{Hom}_{sSet}(\Delta^0 \times \Delta^m, \Delta ^3)
-    \end{matrix}
-    \]
-    This means that,
-    \[
-    i_0(G)(m)(0_m,*) \text{ and }i_0(G)(m)(1_m,*)
-    \]
-    are simplicial set of the form
-    \[
-    \Delta^0 \times \Delta^m \to \Delta^3
-    \]
-    For any $m$, $G$ has to satisfy the condition
-    \[
-    i_0(G)(m)
-    =(\underline{c_2}, \underline{l_0})_0(*)(m)
-    \]
-    We have that\textcolor{red}{RICORDA IL FUN FUN}
-    \[
-    \begin{matrix}
-        (\underline{c_2}, \underline{l_0})_0(*)(m):&
-        (\partial \Delta^1 \times \Delta ^0)(m) & \to &
-        \operatorname{Fun}(\Delta^0, \Delta^3)(m)
-        =
-        \operatorname{Hom}_{sSet}(\Delta^0 \times \Delta^m, \Delta^3)
-        \\
-        & (0_m, *) & \mapsto & s_0^{m-1} 
-        (\cdots s_0(\underline{c_2}))=\underline{c_2^m}
-        \\
-        & (1_m, *) & \mapsto & s_0^{m-1} 
-        (\cdots s_0(\underline{l_0}))=\underline{l_0^m}
-    \end{matrix}
-    \]
-    where
-    \[
-\begin{matrix}
-\underline{c_2^m}(n): & (\Delta^0 \times \Delta^m)(n) & \longrightarrow & \Delta^3(n) \\
-& (*, f_2) & \longmapsto & \left( \begin{matrix} [n] & \to & [3] \\ x & \mapsto & 2 \end{matrix} \right)
-\end{matrix}
-\]
-   \[
-\begin{matrix}
-\underline{l_0^m}(n): & (\Delta^0 \times \Delta^m)(n) & \longrightarrow & \Delta^3(n) \\
-& (*, f_2) & \longmapsto & \left( \begin{matrix} [n] & \to & [3] \\ x & \mapsto & 0 \end{matrix} \right)
-\end{matrix}
-\]
-    Using a previous remark, we only have to pute the condition on the level $0$,
-    this means that
-    \begin{align*}
-    \operatorname{Map}_
-    {\operatorname{Fun}(\Delta^0, \Delta ^3)}
-    (\underline{c_2}, \underline{l_0})(0)
-    &=
-    \{
-        G \in \operatorname{Hom}_{sSet}
-        (\Delta^1 \times \Delta ^0, \Delta ^3)
-        \, | \, 
-        i_0(G)(0)
-        =(\underline{c_2}, 
-        \underline{l_0})(0)(*)
-    \}
+    (\theta \circ \delta^1)(0)
+    =
+    d_1(\theta (0))
+    =c_2(0)
+    =2
     \\
-    &=
-    \left\{
-        G \in \operatorname{Hom}_{sSet}
-        (\Delta^1 \times \Delta ^0, \Delta ^3)
-        \, \left| \, 
-        \begin{matrix}
-        i_0(G)(0)(0_0, *)
-        =
-        (\underline{c_2}, \underline{l_0})(0)(*)(0_0, *)
-        \\
-         i_0(G)(0)(1_0, *)
-        =(\underline{c_2}, \underline{l_0})(0)(*)(1_0, *)
-        \end{matrix}   
-        \right. 
-    \right\}
-     \\
-    &=
-    \left\{
-        G \in \operatorname{Hom}_{sSet}
-        (\Delta^1 \times \Delta ^0, \Delta ^3)
-        \, \left| \, 
-        \begin{matrix}
-        i_0(G)(0)(0_0, *)
-        =
-        c_2
-        \\
-         i_0(G)(0)(1_0, *)
-        =l_0
-        \end{matrix}   
-        \right. 
-    \right\}
-    \\&=
-    \{ G_{c_2, l_0}\}
-    \end{align*}
-    dove $G_{c_2, l_0}$ è l'unico elemento che soddisfa quelle condizioni.
-    Analogamente, otteniamo
-    \begin{align*}
-    \operatorname{Map}_
-    {\operatorname{Fun}(\Delta^0, \Delta ^3)}
-    (\underline{c_2}, \underline{F})(0)
-    &=
-    \{
-        G \in \operatorname{Hom}_{sSet}
-        (\Delta^1 \times \Delta ^0, \Delta ^3)
-        \, | \, 
-        i_0(G)(0)
-        =(\underline{c_2}, 
-        F)(0)(*)
-    \}
-    \\
-    &=
-    \left\{
-        G \in \operatorname{Hom}_{sSet}
-        (\Delta^1 \times \Delta ^0, \Delta ^3)
-        \, \left| \, 
-        \begin{matrix}
-        i_0(G)(0)(0_0, *)
-        =
-        (\underline{c_2}, F)(0)(*)(0_0, *)
-        \\
-         i_0(G)(0)(1_0, *)
-        =(\underline{c_2}, F)(0)(*)(1_0, *)
-        \end{matrix}   
-        \right. 
-    \right\}
-     \\
-    &=
-    \left\{
-        G \in \operatorname{Hom}_{sSet}
-        (\Delta^1 \times \Delta ^0, \Delta ^3)
-        \, \left| \, 
-        \begin{matrix}
-        i_0(G)(0)(0_0, *)
-        =
-        c_2
-        \\
-         i_0(G)(0)(1_0, *)
-        =l_0
-        \end{matrix}   
-        \right. 
-    \right\}
-    \\&=
-    \{ G_{c_2, l_0}\}
-    \end{align*}
+    \theta (1)=
+    (\theta (\delta^0(0)))
+    =
+    (\theta \circ \delta^0)(0)
+    =
+    d_0(\theta (0))
+    =l_0(0)=0
+\end{cases}
+\]
+That is a contradiction since they have to be monotinic maps (in general holds if $c_a$, $l_b$ and $b <a$).
+\\
+\medskip
+Now let's analyze
+\[
+\operatorname{Map}_{\operatorname{Fun}(\Delta^0,\Delta^3)}
+(\underline{c_0}, \underline{c_2})(m).
+\]
+Using the previous remark, we have that
+\[
+\operatorname{Map}_{\operatorname{Fun}(\Delta^0,\Delta^3)}
+(\underline{c_0}, \underline{c_2})(m)
+=
+\{
+    F \in  \mathrm{Hom}_{sSet}( \Delta^1 \times \Delta^m \times \Delta^0, \Delta^3)
+    \, | \, i^*_m(F)= (\underline{c_0}, \underline{c_2})^*_m(\star)
+\}
+\]
+which means that should hold the followings
+\[
+\begin{cases}
+   F_n(0,\sigma , x)
+=
+s^n(c_0) 
+\\
+F_n(1,\sigma , x)
+=
+s^n(c_2)
+\end{cases}
+\]
+for any $n \in \mathbb N$ and $(\sigma, x)\in \Delta^m_n\times\Delta^0_n$.
+We want to prove that
+\[
+\operatorname{Map}_{\operatorname{Fun}(\Delta^0,\Delta^3)}
+(\underline{c_0}, \underline{c_2})(m)=\{\star\}
+\]
+for any $m\in\mathbb N$.
+Since $\Delta^0_n$ is a point, we forget the variable $x$.
+Moreover, a $n$-simplex of $\Delta^1\times\Delta^m$ is a pair
+$(\alpha,\beta)$ of monotone maps $\alpha:[n]\to[1]$ and $\beta:[n]\to[m]$,
+and a $n$-simplex of $\Delta^3$ is a monotone map $[n]\to[3]$.
 
+\medskip
+\noindent\textbf{Uniqueness.}
+Let $F$ be as above. Evaluating in $n=0$ we obtain
+\[
+\begin{cases}
+   F_0(0,j)
+=
+c_0 
+\\
+F_0(1,j)
+=
+c_2
+\end{cases}
+\qquad \text{for any } j\in[m].
+\]
+Now let $(\alpha,\beta)\in(\Delta^1\times\Delta^m)_n$ and $x\in[n]$.
+Denote by $\varepsilon_x:[0]\to[n]$ the map $0\mapsto x$.
+Since $F$ commutes with the simplicial operators we have
+\[
+F_n(\alpha,\beta)(x)
+=
+\big(\varepsilon_x^*F_n(\alpha,\beta)\big)(0)
+=
+F_0(\varepsilon_x^*(\alpha,\beta))(0)
+=
+F_0(\alpha(x),\beta(x))(0)
+=
+\begin{cases}
+0 & \text{if } \alpha(x)=0
+\\
+2 & \text{if } \alpha(x)=1.
+\end{cases}
+\]
+Hence $F_n(\alpha,\beta)$ is completely determined by $\alpha$, and so
+$F$ is unique, if it exists.
+
+\medskip
+\noindent\textbf{Existence.}
+Define for any $n$ and $(\alpha,\beta)\in(\Delta^1\times\Delta^m)_n$
+\[
+F_n(\alpha,\beta):=2\alpha:[n]\to[3],
+\qquad x\mapsto 2\,\alpha(x).
+\]
+This is a monotone map, since $\alpha$ is monotone, so it is a $n$-simplex of $\Delta^3$.
+It commutes with the simplicial operators: for $\theta:[k]\to[n]$ we have
+\[
+\theta^*F_n(\alpha,\beta)=2\alpha\circ\theta
+=F_k(\alpha\circ\theta,\beta\circ\theta)=F_k(\theta^*(\alpha,\beta)).
+\]
+Finally, if $\alpha=c^0_n$ then $F_n(\alpha,\beta)=s^n(c_0)$,
+and if $\alpha=c^1_n$ then $F_n(\alpha,\beta)=s^n(c_2)$,
+so the boundary conditions hold.
+
+\medskip
+\noindent
+Therefore $\operatorname{Map}_{\operatorname{Fun}(\Delta^0,\Delta^3)}
+(\underline{c_0}, \underline{c_2})(m)$ is a singleton for any $m$, that is
+\[
+\operatorname{Map}_{\operatorname{Fun}(\Delta^0,\Delta^3)}
+(\underline{c_0}, \underline{c_2})=\Delta^0.
+\]
+Note that the only property used is $0\le 2$ (in general, the same argument shows that
+$\operatorname{Map}(\underline{c_a},\underline{c_b})=\Delta^0$ if $a\le b$,
+while it is empty if $b<a$ by the previous computation).
 \end{exam}
+
+
+
+
+\begin{rema}
+    We want to see the form of the map $\eta$.
+    \[
+\operatorname{Map}_{\operatorname{Fun}(I,C)}(\underline{c}, \underline{l})(m)
+=
+\{
+    G \in  \mathrm{Hom}_{sSet}( \Delta^1 \times \Delta^m \times I, C)
+    \, | \, i^*_m(G)= (\underline{c}, \underline{l})^*_m(\star)
+\}
+\]
+and
+\[
+\operatorname{Map}_{\operatorname{Fun}(I,C)}(\underline{c}, F)(m)
+=
+\{
+    G \in  \mathrm{Hom}_{sSet}( \Delta^1 \times \Delta^m \times I, C)
+    \, | \, i^*_m(G)= (\underline{c}, F)^*_m(\star)
+\}
+\]
+For the first set we have
+\[
+\begin{cases}
+   G_n(0,\sigma , x)
+=
+s^n(c) 
+\\
+G_n(1,\sigma , x)
+=
+s^n(l)
+\end{cases}
+\]
+and for the second
+\[
+\begin{cases}
+   G_n(0,\sigma , x)
+=
+s^n(c) 
+\\
+G_n(1,\sigma , x)
+=
+F_n(x)
+\end{cases}
+\]
+for any $n \in \mathbb N$ and $(\sigma, x )\in (\Delta^m_n \times I_n)$.
+We can consider a natural transfomation 
+$\eta: \underline{l} \to F$.
+By definition this means that
+$\eta \in Fun(I,C)_1=Hom_{sSet}(I \times \Delta^1 , C )$.
+Fixed $n$ we have
+\[
+\eta_n: I_n \times \Delta_n^1 \to C_n
+\] 
+and should hold
+\footnote{$c_n^i:[n]\to [1]$ is the costant function $y \mapsto i$.}
+\[
+\eta_n
+(x,c_n^0)=\underline{l}_n(x),
+\qquad 
+\eta_n
+(x,c_n^1)=F_n(x),
+\]
+Attenzione: la mappa $\eta^*$ non può essere definita con una formula puntuale
+del tipo $(i,\sigma,x)\mapsto \eta_n(\,\cdot\,,\,\cdot\,)$.
+Infatti $G_n(i,\sigma,x)$ è un elemento di $C_n$, mentre $\eta_n$ è definita su
+$I_n\times\Delta^1_n$, cioè prende in input un elemento di $I_n$ e non di $C_n$.
+Inoltre $\operatorname{Fun}(I,C)$ è un $\infty$-categoria (un semplice insieme)
+e non una categoria semplicialmente arricchita, quindi non esiste una
+post-composizione stretta: la composizione di $G\colon \underline{c}\to \underline{l}$
+con $\eta\colon \underline{l}\to F$ è definita solo a meno della scelta di un
+riempimento.
+
+\medskip
+\noindent\textbf{Costruzione.}
+Poniamo $K_m=\Delta^m\times I$ e
+$\Lambda^2_1=\Delta^{\{0,1\}}\cup\Delta^{\{1,2\}}\subset\Delta^2$.
+Dato $G\in\operatorname{Map}_{\operatorname{Fun}(I,C)}(\underline{c},\underline{l})(m)$
+definiamo
+\[
+H_G\colon \Lambda^2_1\times K_m\to C
+\]
+ponendo
+\[
+H_G|_{\Delta^{\{0,1\}}\times K_m}=G,
+\qquad
+H_G|_{\Delta^{\{1,2\}}\times K_m}(j,\sigma,x)=\eta(x,j).
+\]
+Le due definizioni sono compatibili sul vertice $1$, poiché
+$G(1,\sigma,x)=\underline{l}(x)=\eta(x,0)$.
+L'inclusione $\Lambda^2_1\times K_m\hookrightarrow\Delta^2\times K_m$ è
+un'anodina interna (\cite[2.3.2.4]{HTT}) e $C$ è una $\infty$-categoria,
+quindi esiste un'estensione
+$\widetilde H_G\colon \Delta^2\times K_m\to C$.
+Si pone
+\[
+\eta^*_m(G):=\widetilde H_G\circ(d^1\times \mathrm{id}_{K_m})
+\colon \Delta^1\times\Delta^m\times I\to C .
+\]
+Le condizioni al bordo sono verificate:
+\begin{itemize}
+    \item $\widetilde H_G$ vale $s^n(c)$ sul vertice $0$;
+    \item $\widetilde H_G$ vale $F_n(x)$ sul vertice $2$, perché $\eta(x,1)=F(x)$
+    non dipende da $\sigma$.
+\end{itemize}
+Quindi $\eta^*_m(G)\in\operatorname{Map}_{\operatorname{Fun}(I,C)}(\underline{c},F)(m)$.
+
+\medskip
+\noindent\textbf{Funtorialità in $m$.}
+Le scelte dei riempimenti vanno fatte in modo compatibile con gli operatori
+simpliciali. Sia $\mathcal M$ il semplice insieme il cui $m$-simplesso è dato dalle
+mappe $\Delta^2\times\Delta^m\times I\to C$ che sul vertice $0$ valgono
+$\underline{c}$ e la cui restrizione a $\Delta^{\{1,2\}}\times\Delta^m\times I$
+coincide con $\eta$ (indipendentemente da $\sigma$).
+La restrizione a $\Delta^{\{0,1\}}$ dà una fibrazione triviale
+\[
+\mathcal M\longrightarrow\operatorname{Map}_{\operatorname{Fun}(I,C)}(\underline{c},\underline{l}),
+\]
+che ammette quindi una sezione $s$. Allora
+\[
+\eta^*:=(d^1)^*\circ s
+\]
+è un'applicazione di semplici insiemi ben definita, e la sua classe di omotopia
+non dipende dalla sezione scelta.
+\end{rema}
 \begin{rema}
     One can prove that if 
     $I$ and $C$ are 
