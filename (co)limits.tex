@@ -1,3 +1,6 @@
+\subsection{Limits}
+
+
 As one does for the  ordinary cateogries, 
 one can define limits and colimits in the context of $\infty$-categories. 
 Let's fix some notations.
@@ -630,6 +633,11 @@ L'inclusione $\Lambda^2_1\times K_m\hookrightarrow\Delta^2\times K_m$ è
 un'anodina interna (\cite[2.3.2.4]{HTT}) e $C$ è una $\infty$-categoria,
 quindi esiste un'estensione
 $\widetilde H_G\colon \Delta^2\times K_m\to C$.
+(L'estensione non è unica,
+ma ogni altra sua estensione $H'$
+è omotopa a lei, il che vuol dire che 
+esiste una $f \in Fun(\Delta^2 \times K_m,C)_1$
+tale che su su un vertice fa $\tilde H_G$ e sull'altro $H'$.)
 Si pone
 \[
 \eta^*_m(G):=\widetilde H_G\circ(d^1\times \mathrm{id}_{K_m})
@@ -670,6 +678,8 @@ non dipende dalla sezione scelta.
 recovers the notion of a 
 limit in ordinary category theory.
 \end{rema}
+
+
 \subsection{Products}
 \begin{defi}
     Let $ I$ be a set.
@@ -691,9 +701,11 @@ limit in ordinary category theory.
     \]
     We will use $I$ both for the set and the functor.
 \end{defi}
+
 \begin{rema}
     Any discrete simplical set is an $\infty$-category. \textcolor{red}{Prova}
 \end{rema}
+
 \begin{lemm}
      If $I$ is a discrete $\infty$-category, then holds
      \[
@@ -753,6 +765,7 @@ limit in ordinary category theory.
         \textcolor{red}{Mostra che il diagramma commuta.}     
      \end{proof}
 \end{lemm}
+
 \begin{prop}
     If $I$ is a discrete $\infty$-category, then holds
     \[
@@ -772,6 +785,8 @@ limit in ordinary category theory.
         \textcolor{red}{ricorda di scrivere che isomrofismi inducono ismorfismi sugli spazi Map. Finisci la dim}
     \end{proof}
 \end{prop}
+
+
 \begin{defi}
     Let $I$ be
     a discrete $\infty$-category
@@ -783,6 +798,7 @@ limit in ordinary category theory.
     \operatorname{lim}F
     \]
 \end{defi}
+
 \begin{rema}
     Using the definition of limit
     and the previous results,
@@ -799,6 +815,9 @@ limit in ordinary category theory.
     \]
     questo è risultato in inf cat simile a quello per cat ordinarie.
 \end{rema}
+
+
+
 \subsection{A former example}
 \begin{exam}
     We want to understand the structure

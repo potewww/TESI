@@ -1,0 +1,125 @@
+
+\subsection{Ordanary cateogry}
+\begin{defi}
+Let $\mathcal{C}$ be an ordinary category and $X \in \mathcal{C}$ an object. The \emph{overcategory} $\mathcal{C}_{/X}$ is defined as follows: the objects of $\mathcal{C}_{/X}$ are morphisms $Y \to X$ in $\mathcal{C}$ having target $X$. Morphisms are given by commutative triangles
+\[
+\begin{tikzcd}
+Y \arrow[rr] \arrow[rd] & & Z \arrow[ld] \\
+& X &
+\end{tikzcd}
+\]
+and composition is defined in the obvious way.
+\end{defi}
+
+\begin{rema}
+    We can rephrase the previous definition in the
+    following way.
+    Given an object $X \in Ob(C)$, we can build a functor
+    $x:[0]\to C$ such that maps $0 \mapsto X$.
+    In this sense we can define also
+    \[
+    Hom_x(C' \star [0], C)
+    \]
+    as the functors $f:C' \star [0] \to C$
+    such that the restriction on $[0]$
+    is the functor $x$.\textcolor{red}{CHE VUOL DIRE IN QUESTO CASO RESTRIZIONE}
+    \\
+    \textcolor{red}{Deifnisci lo star per categorie ordinarie}
+\end{rema}
+
+\begin{prop}
+    For ay category $C$  and $C'$, and for any object $X$ in $C$,
+    holds
+    \[
+    Hom(C', C_{/X})
+    \cong
+       Hom_x(C' \star [0], C)
+    \]
+\end{prop}
+\subsection{The Construction}
+In order to give this definition of limit
+we have to generalize these previous
+definitions in the case of $\infty$-categories.
+
+
+\begin{defi}
+If $S$ and $S'$ are simplicial sets, then the simplicial set $S \star S'$ is defined as follows: for each nonempty finite linearly ordered set $J$, we set
+\[
+(S \star S')(J) = \coprod_{J = I \cup I'} S(I) \times S'(I'),
+\]
+where the union is taken over all decompositions of $J$ into disjoint subsets $I$ and $I'$, satisfying $i < i'$ for all $i \in I$, $i' \in I'$. Here we allow the possibility that either $I$ or $I'$ is empty, in which case we agree to the convention that $S(\emptyset) = S'(\emptyset) = *$.
+
+More concretely, we have
+\[
+(S \star S')_n = S_n \cup S'_n \cup \bigcup_{i+j=n-1} S_i \times S'_j.
+\]
+\end{defi}
+
+\begin{prop}[Joyal]
+If $S$ and $S'$ are $\infty$-categories, then $S \star S'$ is an $\infty$-category.
+\end{prop}
+
+\begin{proof}
+Let $p : \Lambda^n_i \to S \star S'$ be a map, with $0 < i < n$. If $p$ carries $\Lambda^n_i$ entirely into $S \subseteq S \star S'$ or into $S' \subseteq S \star S'$, then we deduce the existence of an extension of $p$ to $\Delta^n$ using the assumption that $S$ and $S'$ are $\infty$-categories. Otherwise, we may suppose that $p$ carries the vertices $\{0, \dots, j\}$ into $S$, and the vertices $\{j+1, \dots, n\}$ into $S'$. We may now restrict $p$ to obtain maps
+\[
+\Delta^{\{0,\dots,j\}} \to S,
+\qquad
+\Delta^{\{j+1,\dots,n\}} \to S',
+\]
+which together determine a map $\Delta^n \to S \star S'$ extending $p$.
+\end{proof}
+
+
+\begin{prop}
+Let $S$ and $K$ be simplicial sets, and $p : K \to S$ an arbitrary map. There exists a simplicial set $S_{/p}$ with the following universal property:
+\[
+\mathrm{Hom}_{\mathrm{Set}_\Delta}(Y, S_{/p}) = \mathrm{Hom}_p(Y \star K, S),
+\]
+where the subscript on the right hand side indicates that we consider only those morphisms $f : Y \star K \to S$ such that $f|_K = p$.
+\end{prop}
+
+
+\begin{proof}
+One defines $(S_{/p})_n$ to be $\mathrm{Hom}_p(\Delta^n \star K, S)$. The universal property holds by definition when $Y$ is a simplex. It holds in general because both sides are compatible with the formation of colimits in $Y$.
+\end{proof}
+
+We can deduce the form of the simplicial set $S_{/p}$.
+Indeed, if the property is universal,
+should also holds for $Y=\Delta^n$ for any $n\in \mathbb N$.
+Using the Yoneda lemma, this means that
+\[
+(S_{/p})_n
+\cong
+Hom_{Set_{\Delta}}(Y ,S_{/p})
+\cong
+Hom_p(\Delta^n \star K , S)
+\]
+
+\begin{rema}
+Let $p : K \to S$ be as in the previous proposition. If $S$ is an $\infty$-category, we will refer to $S_{/p}$ as an \emph{overcategory} of $S$ or as the \emph{$\infty$-category of objects of $S$ over $p$}. The following result guarantees that the operation of passing to overcategories is well-behaved:
+\end{rema}
+
+\begin{prop}
+Let $p : K \to \mathcal{C}$ be a map of simplicial sets and suppose that $\mathcal{C}$ is an $\infty$-category. Then $\mathcal{C}_{/p}$ is an $\infty$-category. Moreover, if $q : \mathcal{C} \to \mathcal{C}'$ is a categorical equivalence of $\infty$-categories, then the induced map $\mathcal{C}_{/p} \to \mathcal{C}'_{/qp}$ is a categorical equivalence as well.
+\end{prop}
+\begin{defi}
+    An object $x \in C_0$ is an initial (final) object for
+    an $\infty$-cat if for any $y \in C_0$
+    the mapping space
+    $Map_C(c,d)$ (risp $Map_C(d,c)$) is contraible.
+\end{defi}
+A space $M$ is contraible if the unique map
+$f:M \to \Delta^0$ is a weak homotpy equivalence between 
+simplicial sets, which means that
+the map induced by the geometric realization functor
+$|f|: |M| \to |\Delta^0|$
+is a weak homotopy equivalence
+in the topological sense.
+\begin{defi}
+    Let $C$ be an $\infty$-category and let
+    $p: K \to C$
+be an arbitrary map of simplicial sets. 
+A colimit for $p$ is an initial object of
+$C_{p/}$, and a limit for $p$ is a final object of 
+$C_{/p}$.
+\end{defi}
