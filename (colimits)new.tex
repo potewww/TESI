@@ -106,7 +106,7 @@ Let $p : K \to \mathcal{C}$ be a map of simplicial sets and suppose that $\mathc
     An object $x \in C_0$ is an initial (final) object for
     an $\infty$-cat if for any $y \in C_0$
     the mapping space
-    $Map_C(c,d)$ (risp $Map_C(d,c)$) is contraible.
+    $Map_C(x,y)$ (risp $Map_C(y,x)$) is contraible.
 \end{defi}
 A space $M$ is contraible if the unique map
 $f:M \to \Delta^0$ is a weak homotpy equivalence between 
@@ -130,33 +130,59 @@ in the case of
 $K_0=\{c_1, c_2\}$
 and
 $K_i=\{*\}$ for any $i >0$ (the $i$-simplices are alle degenreate).
-\begin{rema}[Computing the limit]
-    Following the definition,we consider an arbitrary
-    functor $p: K \to C$. We want to compute a limit
-    for $p$. Thus we have to find an initial object
-    for $C_{/p}$. First of all, let's understand the form
-    for the objects of $C_{/p}$, thus the elements
-    of ${(C_{/p})}_0$.
-    using the formula above, we have that
-    \[
-    {(C_{/p})}_0
-    =
-    Hom_p(\Delta^0 \star K, C)
-    \]
-    The $\star$-simplicial set is
+
+
+
+
+\subsection{A former example}
+Let's consider the $\infty$-category
+$C = \operatorname{N}(\mathcal C)$ where
+\[
+\begin{matrix}
+  \operatorname{Ob}(\mathcal C)=\{ c_1, c_2 , P\}
+  \\
+  \operatorname{Hom}(c_1,c_2)=\{\pi_1: P \to c_1 \}  
+  \\
+  \operatorname{Hom}(c_1,c_2)=\{\pi_2: P \to c_2 \}  
+\end{matrix}
+\]
+and identities.
+We also fix an $\infty$-category $K$ where
+$K_0=\{k_1, k_2\}$ and the higher simpleces
+contain only degenerate somplices.
+We consider a functor between $\infty$-category
+\[
+p: K \to C
+\]
+such that in the level zero we get a map 
+$p_0: $
+\[
+\begin{matrix}
+    p_0: & K_0 &  \to & C_0
+    \\
+    & k_i & \mapsto & c_i
+\end{matrix}
+\]
+We want to compute the limit for $p$. Following the definition,
+we have to find an initial object
+for $C_{/p}$. First of all, let's finde the objects
+of $C_{/p}$. Using the formula above we have
+\[
+(C_{/p})_0
+=
+Hom_p(\Delta^0 \star K, C)
+\]
+Thus, an element $f \in (C_{/p})_0$ is a map between simplicial
+set.
+Since we have that
+the $\star$-simplicial set is
     \[
     (\Delta^0 \star K )_n
     =
     \Delta_n^0 \cup K_n \cup
     \bigcup_{i+j=n-1}(\Delta_i^0 \times K_j)
-    =
-    \Delta_n^0 \cup K_n \cup
-    \bigcup_{j \leq n-1}K_j
-     =
-    \Delta_n^0  \cup
-    \bigcup_{j \leq n}K_j
     \]
-    Thus, an element $f\in {(C_{/p})}_0$
+    then $f$ is a
     is a nautral transformation
     \[
     f: \Delta^0 \star K \to C
@@ -164,48 +190,53 @@ $K_i=\{*\}$ for any $i >0$ (the $i$-simplices are alle degenreate).
     thus, for any $n\in \mathbb N$, it is a map
     \[
     f_n: 
-    \Delta_n^0  \cup
-    \bigcup_{j \leq n}K_j
+    \Delta_n^0 \cup K_n \cup
+    \bigcup_{i+j=n-1}(\Delta_i^0 \times K_j)
     \to
     C_n
     \]
-    such that
-    ${f_n}_{|K_n}=p_n$
-    \footnote{In generale ci sono più copie di $K$ 
-    dentro $\delta^0$ ... fissato
-    un n però abbiamo una copia canonica di $K_n$, 
-    data dalla copia che compare all'inizio della 
-    diefinizione di $\star$ e fuori dall'unione 
-    grande.}
-    .
-    Let now be $f\in (C_{/p})_0$ a final object for $C_{/p}$.
-    Thus we want that
-    $Map_{C_{/p}}(a,f)$ is contraible for any $a \in (C_{/p})_0$.
-We have that
-\[
-\mathrm{Map}_C(c,d)_n 
-=
-\left\{
-F\in\operatorname{Hom}_{\mathbf{sSet}}(\Delta^1\times\Delta^n,C)
-\, \middle| \,
-\begin{matrix}
-    F\circ(\delta^1\times\mathrm{id}_{\Delta^n})=c_n
-\\
-    F\circ(\delta^0\times\mathrm{id}_{\Delta^n})=d_n
-\end{matrix}
-\right\} 
-\]
-\[
-\mathrm{Map}_{C_{/p}}(a,f)_n 
-=
-\left\{
-F\in\operatorname{Hom}_{\mathbf{sSet}}(\Delta^1\times\Delta^n,C_{/p})
-\, \middle| \,
-\begin{matrix}
-    F\circ(\delta^1\times\mathrm{id}_{\Delta^n})=c_n
-\\
-    F\circ(\delta^0\times\mathrm{id}_{\Delta^n})=d_n
-\end{matrix}
-\right\}
-\]
-\end{rema}
+    Moreover, in each level, should holds the relation
+    \[
+    {f_n}_{|K_n}
+    =
+    p_n
+    \]
+    We define the map $f$, in the $0$-level and $1$-level 
+    as follows
+    \[
+    \begin{matrix}
+        f_0: & \Delta^0_0 \cup K_0=\{v, k_1, k_2\} &
+         \to & C_0=\{c_1, c_2 ,P\}
+         \\
+        & k_1 & \mapsto & c_1
+        \\
+        & k_2 & \mapsto & c_2
+        \\
+        & v & \mapsto & P
+    \end{matrix}
+    \]
+     \[
+    \begin{matrix}
+        f_1: & \Delta^0_1\cup K_1 \cup (\Delta^0_0 \times K_0)
+        =\{s_0(v), s_0(k_1), s_0(k_2), (v,k_1), (v,k_2)\} &
+         \to & C_1=\operatorname{N}(\mathcal C)
+         \\
+        & s_0(v) & \mapsto & \operatorname{Id}_P
+        \\
+        & s_0(k_1) & \mapsto & \operatorname{Id}_{c_1}
+        \\
+        & s_0(k_2) & \mapsto & \operatorname{Id}_{c_2}
+        \\
+        & (v,k_1) & \mapsto & \pi_1:P \to c_1
+         \\
+        & (v,k_2) & \mapsto & \pi_2:P \to c_2
+    \end{matrix}
+    \]
+    (on the upper levels, has to be defined).
+    We want to prove that $f$ is the limit for $p$, 
+    thus that it is a final objects for ${C_{/p}}$.
+    We have to prove that the space
+    \[
+    Map_{C_{/p}}(f,a)
+    \]
+    is contraible.
