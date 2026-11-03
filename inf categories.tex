@@ -1174,3 +1174,16 @@ We get the following proposition
 \end{theo}
 
 
+
+
+\subsection{Homotopy category}
+\begin{defi}
+    Let $C$ be an $\infty$-category. 
+    We can define the homotopy category $hC$ as the category
+    such that $\operatorname{Ob}(hC)=C_0$
+    and
+    $\operatorname{Hom}(x,y)=\{ f : x \to Y | f \in C_1\}/ \approx$
+    where two map $f,g$ are equivalent,
+    $f \approx g$, if there exists $\sigma \in C_2$
+    such that $d_0\sigma=f$ and $d_1\sigma=g$.
+\end{defi}

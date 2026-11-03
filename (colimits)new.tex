@@ -115,6 +115,12 @@ the map induced by the geometric realization functor
 $|f|: |M| \to |\Delta^0|$
 is a weak homotopy equivalence
 in the topological sense.
+We can see also another definition for final objects:
+\begin{defi}
+    An object $x \in C_0$
+    is \textit{final} for an $\infty$-category $C$ if
+    it is final in the category $hC$.
+\end{defi}
 \begin{defi}
     Let $C$ be an $\infty$-category and let
     $p: K \to C$
@@ -129,7 +135,8 @@ we recover the definition of product. Let's comput the limit
 in the case of
 $K_0=\{c_1, c_2\}$
 and
-$K_i=\{*\}$ for any $i >0$ (the $i$-simplices are alle degenreate).
+$K_i=\{*\}$ for any $i >0$ 
+(the $i$-simplices are alle degenreate).
 
 
 
@@ -237,6 +244,104 @@ the $\star$-simplicial set is
     thus that it is a final objects for ${C_{/p}}$.
     We have to prove that the space
     \[
-    Map_{C_{/p}}(f,a)
+    Map_{C_{/p}}(a,f)
     \]
     is contraible.
+Let $a \in (C_{/p})_0$ be an arbitrary cone, which is a morphism of simplicial sets $a: \Delta^0 \star K \to C$ such that $a|_K = p$. 
+    
+    The zero-simplices of $\Delta^0 \star K$ consist of the base $K_0 = \{k_1, k_2\}$ and the apex $v \in \Delta^0_0$. 
+    By definition of the slice category, the action of $a$ on $K_0$ is completely fixed by $p$, namely $a(k_1) = c_1$ and $a(k_2) = c_2$.
+
+    To determine the image of the apex $a(v) \in C_0 = \{c_1, c_2, P\}$, we observe that $a$ must also map the $1$-simplices $(v, k_1)$ and $(v, k_2)$ of $\Delta^0 \star K$ to morphisms in $\mathcal C$:
+    \[
+    a(v, k_1): a(v) \to c_1 \quad \text{and} \quad a(v, k_2): a(v) \to c_2
+    \]
+    We test the possible choices for $a(v) \in \operatorname{Ob}(\mathcal C)$:
+    \begin{itemize}
+        \item If $a(v) = c_1$, there is no morphism $c_1 \to c_2$ in $\mathcal C$.
+        \item If $a(v) = c_2$, there is no morphism $c_2 \to c_1$ in $\mathcal C$.
+        \item If $a(v) = P$, the only available arrows are $a(v, k_1) = \pi_1$ and $a(v, k_2) = \pi_2$.
+    \end{itemize}
+    Thus, $a(v)$ is uniquely forced to be $P$, which proves that $f$ is the unique $0$-simplex of $C_{/p}$, i.e., $(C_{/p})_0 = \{f\}$.
+    Thus, we have to prove that
+    \[
+    Map_{C_{/p}}(f,f)
+    \]
+    is contractible.
+    In this example, it is straightforward. 
+    Applying the geometric realization functor 
+    \[
+    |\cdot| : \mathbf{sSet} \longrightarrow \mathbf{Top}
+    \]
+    we can reason directly in the category of topological spaces.
+
+    We have already established that the slice $\infty$-category $C_{/p}$ has a unique $0$-simplex $f$, 
+    let's suppose for the moment that all its higher simplices for $n \ge 1$ are degenerate. Consequently, we have an isomorphism of simplicial sets:
+    \[
+    C_{/p} \cong \Delta^0
+    \]
+    Taking the geometric realization yields a homeomorphism of topological spaces:
+    \[
+    |C_{/p}| \cong |\Delta^0| = *
+    \]
+    where $*$ denotes the single-point topological space.
+
+    Since the underlying space of $C_{/p}$ is a singleton, any mapping space model $\operatorname{Map}_{C_{/p}}(f,f)$ associated to $C_{/p}$ is canonically isomorphic (as a simplicial set) to $\Delta^0$. Therefore, its geometric realization satisfies:
+    \[
+    |\operatorname{Map}_{C_{/p}}(f,f)| \cong *
+    \]
+    A one-point space is topologically contractible, as all its homotopy groups vanish ($\pi_0(*) = *$ and $\pi_k(*) = 0$ for all $k \ge 1$).
+
+    This proves that $f$ is a final object of $C_{/p}$, and thus $P$ (equipped with projections $\pi_1$ and $\pi_2$) is the limit of the diagram $p: K \to C$.
+    We only have to prove that all the $n$-simplices
+    for $n\geq 1$ are degenerate for $N(\mathcal C)_{/p}$.
+    We have the isomorphism 
+\[
+\operatorname{N}(\mathcal C)_{/p}\;\cong\;\operatorname{N}(\mathcal C_{/p_0}),
+\]
+where $p_0: I\to\mathcal C$ is the functor of ordinary categories with
+$\operatorname{N}(p_0)=p$. Indeed, $I$ is the discrete category on $\{k_1,k_2\}$,
+so $K=\operatorname{N}(I)$ (all simplices of positive dimension are degenerate),
+and $p_0(k_i)=c_i$. Here $\mathcal C_{/p_0}$ is the ordinary category of cones over $p_0$:
+\begin{itemize}
+  \item objects: triples $(X,\ g_1:X\to c_1,\ g_2:X\to c_2)$;
+  \item morphisms $(X,g_1,g_2)\to(X',g_1',g_2')$: arrows $u:X\to X'$ in
+  $\mathcal C$ with $g_i'\circ u=g_i$ for $i=1,2$.
+\end{itemize}
+We compute $\mathcal C_{/p_0}$.
+
+\medskip
+\noindent\textbf{Objects.}
+We need $X\in\operatorname{Ob}(\mathcal C)$ with $\operatorname{Hom}(X,c_1)\neq\emptyset$
+and $\operatorname{Hom}(X,c_2)\neq\emptyset$. Since the only non-identity arrows are
+$\pi_1:P\to c_1$ and $\pi_2:P\to c_2$,
+\[
+\operatorname{Hom}(X,c_1)\neq\emptyset\iff X\in\{c_1,P\},\qquad
+\operatorname{Hom}(X,c_2)\neq\emptyset\iff X\in\{c_2,P\}.
+\]
+Hence $X=P$, and $\operatorname{Hom}(P,c_i)=\{\pi_i\}$, so $g_i=\pi_i$.
+Thus $\mathcal C_{/p_0}$ has exactly one object, $(P,\pi_1,\pi_2)$.
+
+\medskip
+\noindent\textbf{Morphisms.}
+An endomorphism of $(P,\pi_1,\pi_2)$ is an arrow $u:P\to P$ with
+$\pi_i\circ u=\pi_i$. Since $\operatorname{Hom}(P,P)=\{\operatorname{Id}_P\}$,
+we get $u=\operatorname{Id}_P$, which indeed satisfies the condition.
+
+\medskip
+Therefore $\mathcal C_{/p_0}$ is the terminal category $[0]$ (one object, one morphism), and
+\[
+\operatorname{N}(\mathcal C)_{/p}\;\cong\;\operatorname{N}(\mathcal C_{/p_0})
+\;\cong\;\operatorname{N}([0])=\Delta^0 .
+\]
+In particular, all the $n$-simplices of $\operatorname{N}(\mathcal C)_{/p}$ with $n\ge1$
+are degenerate, which is what we had assumed. The unique vertex is $f$.
+\begin{rema}
+    In the previous example, we have only one cone over $p_0$ (only one element in $N(\mathcal C_{/p_0})$) and only one
+    element of $N(\mathcal C)_{/p}$.
+    Thus, a cone on $p_0$
+    is the same as a map form the join $\Delta^0 \star K \to N(\mathcal C)$
+    Moreover we have
+    $f_0(v)=P$, which means that
+    $\lim p=P= c_1\prod c_2$.
+\end{rema}
