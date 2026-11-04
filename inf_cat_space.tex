@@ -243,194 +243,80 @@ f \in C(1)
 \right\}\right.
 \]
 \end{rema}
-\begin{rema}
-We want to describe the $1$-simplices of $\mathrm{Map}_C(c,d)$.
-To do this, we compute the pullback in $\mathbf{Set}$ of the $1$-simplices
-for the given diagram:
-
+More in general we have the diagram
 \[
 \begin{tikzcd}
-    & \mathrm{Fun}(\Delta^1, C)_1 \arrow[d, "i_1"]
+    & \mathrm{Fun}(\Delta^1, C)_n \arrow[d, "i_n"]
 \\
-\Delta^0_1  \arrow[r, "{(c,d)_1}"'] & \mathrm{Fun}(\partial \Delta^1, C)_1
+\Delta^0_n  \arrow[r, "{(c,d)_n}"'] & \mathrm{Fun}(\partial \Delta^1, C)_n
 \end{tikzcd}
 \]
-
-Since $\Delta^0_1=\{ *_1 \}$,
-the set of $1$-simplices $\operatorname{Map}_C(c,d)_1$ is the subset $A$ of
-$\mathrm{Fun}(\Delta^1, C)_1$
-such that $A=i_1^{-1}\big( (c,d)_1(*_1) \big)$.
-
-First, we explicitly define $(c,d)_1(*_1)$.
+that becames
+\[
+\begin{tikzcd}
+    & \mathrm{Hom_{sSet}}(\Delta^1 \times \Delta^n, C) \arrow[d, "i_n"]
+\\
+\Delta^0_n  \arrow[r, "{(c,d)_n}"'] & \mathrm{Hom_{sSet}}(\partial \Delta^1 \times \Delta^n, C)_n
+\end{tikzcd}
+\]
+First, we explicitly define $(c,d)_n(*)$.
 As in the previous remark (Remark~\ref{rem:map-0-simplices}), the boundary
 $\partial \Delta^1$ has exactly two simplices in each dimension $m$,
 namely $0_m$ and $1_m$.
-The simplicial map $(c,d)_1(*_1)$ acts in dimension $m$ as follows:
+The simplicial map $(c,d)_n(*)$ acts in dimension $m$ as follows:
 \[
 \begin{matrix}
-(c,d)_1(*_1)_m : & (\partial \Delta^1)_m \times (\Delta^1)_m & \to & C_m \\
+(c,d)_n(*)_m : & (\partial \Delta^1)_m \times (\Delta^1)_m & \to & C_m \\
 & (0_m, \tau ) & \mapsto & s_{m-1}(\cdots (s_0(c))\cdots) \\
 & (1_m, \tau ) & \mapsto & s_{m-1}(\cdots (s_0(d))\cdots)
 \end{matrix}
 \]
-Note that $\partial\Delta^1\times\Delta^1\cong \Delta^1\sqcup\Delta^1$, so
-$(c,d)_1(*_1)$ is the pair of degenerate edges $(s_0(c),s_0(d))\in C_1\times C_1$.
 
-Next, consider a generic element
-$F \in \mathrm{Fun}(\Delta^1, C)_1$.
-By definition,
-$F$ is a simplicial map in
-$\mathrm{Hom}_{\mathbf{sSet}}(\Delta^1 \times \Delta^1, C)$.
-Let's understand the action of $i_1$ on $F$.
-For any $m \in \mathbb N$, we have
-\[
-\begin{matrix}
-i_1(F)_m:&
-(\partial \Delta^1 \times \Delta^1)_m&
-\to & C_m
-\\
-&(0_m, \tau ) & \mapsto & F_m(0_m, \tau )
-\\
-&(1_m, \tau ) & \mapsto & F_m(1_m, \tau )
-\end{matrix}
-\]
-To compute the pullback,
-we want to find all $F$'s
-such that satisfy the following:
-\[
-i_1(F)=(c,d)_1(*_1)
-\]
-Since $\partial \Delta^1\times\Delta^1\cong\Delta^1\sqcup\Delta^1$ has only two
-non-degenerate simplices, namely the edges
-\[
-a_0=\big((0,0),(0,1)\big)
-\qquad\text{and}\qquad
-a_1=\big((1,0),(1,1)\big),
-\]
-we only have to check the following condition
-\[
-i_1(F)_1=(c,d)_1(*_1)_1
-\]
-which means that
-\begin{align}
-\label{eq:map-space-cond-1}
-\begin{cases}
-    F(a_0)=s_0(c)
-\\
-    F(a_1)=s_0(d)
-\end{cases}
-\end{align}
-Thus, the pullback is
-\[
-A=
-\{
-F \in \operatorname{Hom}_{\mathbf{sSet}}
-(\Delta^1 \times \Delta^1,C) \, | \, \eqref{eq:map-space-cond-1} \text{ holds}
-\}
-\]
-Now, the simplicial set $\Delta^1\times\Delta^1$ has exactly two non-degenerate
-$2$-simplices, namely
-\[
-\begin{matrix}
-\theta :&[2] & \to & [1]\times[1]
-\\
-& 0  &\mapsto & (0,0)
-\\
-& 1 &\mapsto & (0,1)
-\\
-& 2 &\mapsto & (1,1)
-\end{matrix}
-\qquad
-\begin{matrix}
-\theta' :&[2] & \to & [1]\times[1]
-\\
-& 0  &\mapsto & (0,0)
-\\
-& 1 &\mapsto & (1,0)
-\\
-& 2 &\mapsto & (1,1)
-\end{matrix}
-\]
-and it is the union of the images of $\theta$ and $\theta'$, glued along the
-common edge $\delta=\big((0,0),(1,1)\big)$, i.e.\
-$\Delta^1\times\Delta^1\cong\Delta^2\sqcup_{\Delta^1}\Delta^2$.
-By the Yoneda lemma, we have the isomorphisms
-\[
-\operatorname{Hom}_{\mathbf{sSet}}(\Delta^1 \times \Delta^1,C)
-\cong
-\operatorname{Hom}_{\mathbf{sSet}}(\Delta^2,C)\times_{C_1}
-\operatorname{Hom}_{\mathbf{sSet}}(\Delta^2,C)
-\cong
-C_2\times_{C_1}C_2
-\]
-via $F\mapsto(\alpha,\beta):=(F(\theta),F(\theta'))$, where the fibre product is
-taken over $d_1\colon C_2\to C_1$ on both factors, i.e.\ $d_1\alpha=d_1\beta$.
-Moreover, the edges $a_0,a_1$ are faces of $\theta,\theta'$:
-\[
-a_0=d_2\theta,
-\qquad
-a_1=d_0\theta',
-\qquad
-\delta=d_1\theta=d_1\theta'.
-\]
-Hence $F(a_0)=d_2\alpha$ and $F(a_1)=d_0\beta$, so
-\eqref{eq:map-space-cond-1} becomes $d_2\alpha=s_0(c)$ and $d_0\beta=s_0(d)$.
-We conclude that
-\[
-A\cong
-\left\{
-(\alpha,\beta) \in C_2\times C_2
-\, \middle| \,
-\begin{matrix}
-    d_2(\alpha)=s_0(c)
-\\
-    d_0(\beta)=s_0(d)
-\\
-    d_1(\alpha)=d_1(\beta)
-\end{matrix}
-\right\}
-\]
-Finally, the faces of the $1$-simplex $(\alpha,\beta)$ of $\mathrm{Map}_C(c,d)$ are
-the restrictions of $F$ to $\Delta^1\times\{0\}$ and $\Delta^1\times\{1\}$,
-that is
-\[
-d_1(\alpha,\beta)=d_2\beta=:f,
-\qquad
-d_0(\alpha,\beta)=d_0\alpha=:g,
-\]
-which are morphisms $c\to d$ by the previous remark.
-So the $1$-simplices of $\mathrm{Map}_C(c,d)$ are the pairs of $2$-simplices
-$(\alpha,\beta)$ as above, from $f$ to $g$.
-\end{rema}
 \begin{rema}
-For every $n\ge 0$, the set of $n$-simplices of $\mathrm{Map}_C(c,d)$ is
+For every $n\ge 0$, we have that
 \[
-\mathrm{Map}_C(c,d)_n 
-=
-\left\{
-F\in\operatorname{Hom}_{\mathbf{sSet}}(\Delta^1\times\Delta^n,C)
-\, \middle| \,
-\begin{matrix}
-    F\circ(\delta^1\times\mathrm{id}_{\Delta^n})=c_n
-\\
-    F\circ(\delta^0\times\mathrm{id}_{\Delta^n})=d_n
-\end{matrix}
-\right\}
+Fun(\Delta^1, C)_1=Hom_{sSet}(\partial \Delta^1 \times \Delta^n, C).
 \]
+as we have done in the previous remark,
+$\mathrm{Map}_C(c,d)_n$ is
+the subset 
+$A_n$
+of
+$Fun(\Delta^1, C)_1$
+such that
+$\forall F \in A_n$
+holds
 \[
-\cong
-\left\{
-(\sigma_0,\dots,\sigma_n)\in (C_{n+1})^{n+1}
-\, \middle| \,
-\begin{matrix}
-    d_0(\sigma_0)=s_0^{\,n}(d)
-\\
-    d_{n+1}(\sigma_n)=s_0^{\,n}(c)
-\\
-    d_{k+1}(\sigma_k)=d_{k+1}(\sigma_{k+1}) \quad 0\le k<n
-\end{matrix}
-\right\}.
+i_n(F)=(c,d)_n(*)
 \]
+Thus, for any $m\geq0$ should holds
+\[
+i_n(F)(m)=(c,d)_n(*)(m)
+\]
+which means that for any $x\in \Delta^n_m$
+holds
+\[
+\begin{cases}
+    i_n(F)(m)(0,x)=s_0^{m-1}(\dots s_0(c))
+    \\
+    i_n(F)(m)(1,x)=s_0^{m-1}(\dots s_0(d))
+\end{cases}
+\]
+As before, are sufficient the condition for
+$m \leq n$. Thus, we have that
+\[
+Map_C(c,d)
+=\{
+F
+\in Hom_{sSet}(\partial \Delta^1 \times \Delta^n, C)
+\, | \, 
+\begin{matrix}
+    i_n(F)(m)(0,x)=s_0^{m-1}(\dots s_0(c))
+    \\
+    i_n(F)(m)(1,x)=s_0^{m-1}(\dots s_0(d))
+\end{matrix}
+\, \forall m \leq n \, \text{and} \, x \in \Delta^n_m
+\}\]
 \end{rema}
 \begin{rema}
     Recall that for a simplicial set $X$, $\pi_0(X)$ denotes its set of \textit{connected components}. It is defined as the quotient of the set of vertices $X_0$ by the equivalence relation generated by the $1$-simplices $X_1$ (two vertices are equivalent if there is an edge connecting them). 
