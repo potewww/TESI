@@ -1,7 +1,48 @@
 \begin{defi}
     A $cogroup object$ of D is an object $X \in D$ 
-    equipped with a comultiplication $X \to X \coprod X$ with the
+    equipped with a comultiplication (una mappa) $X \to X \coprod X$ with the
 following property: for every object $Y \in D$, the induced multiplication
 \[Hom_D(X,Y) \times Hom_D(X,Y) \cong HomD(X\coprod X,Y) \to HomD(X,Y)\]
 determines a group structure on the set $Hom_D(X,Y)$.
 \end{defi}
+Let's consider now an $\infty$-category
+$C$ and a map $\epsilon :X \to \emptyset$, where $\emptyset$ is the final object for $C$
+(cosa vuol dire finale? due mappe vengono dallo stesso due simplesso (grazie chatbot) dimostra con realizzazione geometrica.)
+.
+Thus we can define
+\[
+\Sigma (X)
+=
+\emptyset
+\coprod_{X} \emptyset
+\]
+\textcolor{blue}{dove questi sono prodotti tra oggetti di inf categorie quindi bisogna usare la costruzione sopra
+con $K$ infinito categoria che rappresenta la mappa $\epsilon$} (\textcolor{red}{da pensarci}).
+\\
+In this way, we can define a map
+\[
+\Sigma(X)
+\cong
+\emptyset
+\coprod_{X} X
+\coprod_{X} 
+\emptyset
+\to 
+\emptyset
+\coprod_{X} \emptyset
+\coprod_{X} 
+\emptyset
+\cong
+\Sigma (X) \coprod \Sigma(X)
+\]
+If we consider now the ordinary cateogry $\operatorname{h}C$, 
+we can prove that the object $\Sigma (X)$
+is a cogroupbject inside it. 
+Which means that,
+for any object $Y$, the map
+\[
+Hom_{hC}(\Sigma (X), Y) \times Hom_{hC}(\Sigma (X), Y)
+\to 
+Hom_{hC}(\Sigma (X), Y)
+\]
+determines a group structure (\textcolor{red}{why}).
