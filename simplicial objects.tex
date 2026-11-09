@@ -1,3 +1,4 @@
+\subsection{Simplicial objects, simplicial sets, horns and boundary}
 \begin{defi}[\textit{Category of combinatorial simplices}]
     For each $n \geq 0$, we let $[n]$ denote the linearly ordered set $\{0, \ldots, n\}$. We let $\boldsymbol{\Delta}$ denote the category of \textit{combinatorial simplices}: the objects of $\boldsymbol{\Delta}$ are the linearly ordered sets $[n]$, and morphisms in $\boldsymbol{\Delta}$ are given by (nonstrictly) order-preserving maps.
 \end{defi}
@@ -98,3 +99,327 @@ Let $j,n  \in \mathbb Z _{\geq 0}$ such that $j \leq n$. Let $\Lambda^n_j$ denot
 \begin{defi}
     The \textit{$k-$th vertex} for $\Delta^n$ is the element $p_k$ in $\Delta^n_0$. Moreover, its image in $K$ is the element $f(0)(p_k)$.
 \end{defi}
+\begin{defi}[Simplicial n-sphere]
+    Let $n\in \mathbb N$, $\partial \Delta^n$ defined for any $i \in \mathbb N$ as
+    \[
+    \begin{matrix}
+        \partial \Delta ^n (i):=\{ \sigma : [i] \to [n] \, | \, \sigma \text{ is not surjective and is monotone} \} 
+    \end{matrix}
+    \]
+\end{defi}
+
+\subsection{Degeneracy and codegenereacy maps}
+
+In $\Delta$ we can find a "natural" set of generating morphism. 
+Let fix $n \in \mathbb N _{\geq1}$, then we can define $n+1$ maps $d^i: [n-1]\to[n] $ with $i \in \{0 , \dots , n \}$ in the following way
+\[
+\begin{matrix}
+    d^i(k)=
+    \begin{cases}
+        k & \text{if } k <i
+        \\
+        k+1 & \text{if } k \geq i
+    \end{cases}
+\end{matrix}
+\]
+Moreover, fixed $n \in \mathbb N$ we can define $n+1$ maps $s^i: [n+1]\to[n] $ with $i \in \{0 , \dots , n \}$ in the following way
+\[
+\begin{matrix}
+    s^i(k)=
+    \begin{cases}
+        k & \text{if } k \leq i
+        \\
+        k-1 & \text{if } k > i
+    \end{cases}
+\end{matrix}
+\]
+\begin{defi}
+    The maps $d^i$ are called \textit{coface } maps and the maps $s^i$ are called \textit{codegeneracy } maps
+\end{defi}
+
+    Given a simplicial set $X$, $n \in \mathbb N$ and $i \in \{ 0 , \dots , n\}$ we can define
+    the maps
+    \[
+    \begin{matrix}
+        d_i:=X(d^i):&X(n)\to X(n-1)
+        \\
+    s_i:=X(s^i):&X(n)\to  X(n+1) &
+    \end{matrix}
+    \]
+\begin{defi}
+    The maps $d_i$ are called \textit{face} maps and the maps $s_i$ are called \textit{degeneracy} maps. Moreover, given a simplicial set $X$, we will say that a $n$-simplex $x\in X_n$ is \textit{degenerate} if there exists an $i \in \{0, \dots , n -1\}$ such that $s_i(y)=x$ for some $y \in X_{n-1}$.
+    We will write $d_{i,n}, d^{i,n}$ and $s_{i,n}, s^{i,n}$ if we want
+    to underline also the domain of the maps.
+\end{defi}
+Let's see now these maps in the case $X=\Delta^n$. Since $\Delta^n=\mathrm{Hom}_{\Delta}(-,[n])$ we have that:
+\[
+\begin{matrix}
+    \Delta^n([m])
+    =
+    \Delta^n_m
+    =
+    \mathrm{Hom}_{\Delta}([m],[n])
+    \\
+    \Delta^n(f:[m]\to[k])=(f^*:\mathrm{Hom}_{\Delta}([k],[n])
+    \to
+    \mathrm{Hom}_{\Delta}([m],[n])
+    )
+\end{matrix}
+\]
+Thus, we can compute explicitely also $d_i$ and $s_i$:
+\[
+\begin{matrix}
+    d_i:\Delta^n_k \to \Delta^n_{k-1} & \text{sends }([k]\overset{f}{\to}[n]) 
+    \mapsto 
+    d_i^*=([k-1]\overset{d^i}{\to}[k]
+    \overset{f}{\to}[n]
+    )
+    \\
+    s_i:\Delta^n_k \to \Delta^n_{k+1} & \text{sends }([k]\overset{f}{\to}[n]) 
+    \mapsto 
+    s_i^*=([k+1]\overset{s^i}{\to}[k]
+    \overset{f}{\to}[n]
+    )
+\end{matrix}
+\]
+\begin{prop}
+        The non-degenerate $k$-simplices of $\Delta^n$
+are precisely the injective maps $[k] \to [n]$ in $\Delta$.
+In particular, the simplicial set $\Delta^n$ has a unique non-degenerate $n$-simplex, which corresponds
+to the identity map at $[n]$. 
+\begin{proof}
+    Let $a\in \Delta^n_{k+1}$ a $(k+1)$-simplex ($a: [k+1] \to [n]$).
+    \\
+    $(\implies)$ By contronominality, let's suppose that $a$ is degenerative, then there exists a map $b:[k]\to [n]$ such that $s_i(b)=a$. Then we have that $a=([k+1] \overset{s_i}{\to }[k] \overset{b}{\to}[n])=(b \circ s_i)$. Since $s_i $ is not injective, thus also $a$ it is not. Thus we have proved that if $a$ is injective it is non degenerative.
+    \\
+    $(\impliedby)$Let's prove also this one by contronominality. If $a$ is a non injective map, then we have (\textcolor{red}{la mappa non dovrebbe essere difficile da costuire })
+\end{proof}
+\end{prop}
+\begin{prop}
+    Every morphism of $\Delta$ can be expressed as a
+composite of the coface and codegeneracy maps.
+Moreover, these maps satisfy the following relations:
+\begin{equation}
+\label{eq:cosimplicial_relations}
+\begin{aligned}
+    d^j d^i &= d^i d^{j-1}, \quad i < j \\
+    s^j s^i &= s^i s^{j+1}, \quad i \leq j \\
+    s^j d^i &= \begin{cases}
+        1, & i = j,\, j+1 \\
+        d^i s^{j-1}, & i < j \\
+        d^{i-1} s^j, & i > j+1.
+    \end{cases}
+\end{aligned}
+\end{equation} 
+\begin{proof}
+    \textcolor{red}{fai le verifiche}.
+\end{proof}
+\end{prop}
+Using the previous result, one can
+give also the following alternative definition for
+simplicial sets:
+\begin{defi}
+\label{def:simplicial_set}
+A \textit{simplicial set} $X$ is a collection of sets $X_n$ for each integer $n \geq 0$ together with functions $d_i \colon X_n \to X_{n-1}$ and $s_i \colon X_n \to X_{n+1}$ for all $0 \leq i \leq n$ and for each $n$ satisfying the following relations:
+\begin{equation}
+\label{eq:simplicial_relations}
+\begin{aligned}
+    d_i d_j &= d_{j-1} d_i, \quad i < j \\
+    s_i s_j &= s_{j+1} s_i, \quad i \leq j \\
+    d_i s_j &= \begin{cases}
+        1, & i = j,\, j+1 \\
+        s_{j-1} d_i, & i < j \\
+        s_j d_{i-1}, & i > j+1.
+    \end{cases}
+\end{aligned}
+\end{equation}
+\end{defi}
+It's easy to see that the fisrt definition implies the second.
+\begin{defi}
+A simplicial set $X$ has an associated \textit{category of elements} $\mathbf{el}\, X$, 
+in this case called the \textit{category} of simplices, obtained by applying the 
+Grothendieck construction to the functor $X \colon \boldsymbol{\Delta}^{\mathrm{op}} 
+\to \mathbf{Set}$. Objects of $\mathbf{el}\, X$ are simplices $x \in X_n$ for some $n$. 
+A morphism $x \in X_n \to y \in X_m$ is given by a map $f \colon [n] \to [m]$ in 
+$\boldsymbol{\Delta}$ such that $yf = x$. 
+\end{defi}
+\begin{exam}[Nerve of a category]
+Let $\mathcal{C}$ be any small category. Define the \textit{nerve} of $\mathcal{C}$ to be the simplicial set $N\mathcal{C}$ defined as follows:
+\begin{align*}
+    N\mathcal{C}_0 &= \operatorname{ob} \mathcal{C} \\
+    N\mathcal{C}_1 &= \operatorname{mor} \mathcal{C} \\
+    N\mathcal{C}_2 &= \{\text{pairs of composable arrows } \to\to \text{ in } \mathcal{C}\} \\
+    &\vdots \\
+    N\mathcal{C}_n &= \{\text{strings of } n \text{ composable arrows } \to\to \cdots \to \text{ in } \mathcal{C}\}.
+\end{align*}
+The degeneracy map $s_i \colon N\mathcal{C}_n \to N\mathcal{C}_{n+1}$ takes a string of $n$ composable arrows
+\[
+    c_0 \to c_1 \to \cdots \to c_i \to \cdots \to c_n
+\]
+and obtains $n+1$ composable arrows by inserting the identity at $c_i$ in the $i$-th spot. The face map $d_i \colon N\mathcal{C}_n \to N\mathcal{C}_{n-1}$ composes the $i$-th and $i+1$-th arrows if $0 < i < n$, and leaves out the first or last arrow for $i = 0$ or $n$ respectively. One can verify directly that these maps satisfy the relations from \S2. However, we decline to do so because this will become obvious once we redefine the nerve of a category in \S4.
+\end{exam}
+
+\subsection{Subset for simplicial sets and generated simplicial sets}
+\begin{defi}
+  A simplicial set $Y$ is a \textit{subset of a simplicial set} $X$ if there is a monomorphism $Y \to X$.
+\end{defi}
+\begin{prop}
+    A simplicial set $Y$ is a subset of a simplicial set $X$ if and only if $Y_n \subset X_n$ for any $n \in \mathbb N$ and if
+    \[
+    (Xf)|_{Y_n}
+    =
+    Yf
+    \]
+    \textcolor{red}{Secondo me l'enunciato così non è preciso. Dovremmo chiedere che $j_n:Y_n \rightarrow X_n$ è un iniezione e che valga  
+    $
+        X(f) \circ j_n =
+        j_m \circ Yf$
+    }
+    for any $f:[m]\to [n]$.
+    \begin{proof}
+        $(\implies)$ Let $\eta : Y \to X$ a monomorphism in the category of simplicial sets. Thus, for any other simplicial set $Z$ and maps $h_1,h_2: Z \to Y$ such that the diagram 
+        \[
+        \begin{tikzcd}
+            Y \arrow[r, "g"] & X
+            \\
+            Z\arrow[r, "h_2"] \arrow[u, "h_1"]& Y \arrow[u, "g"]
+        \end{tikzcd}
+        \]
+        commutes, we have that $h_1=h_2$. We want to prove that $g_n$ is a injective for each $n \in \mathbb N$.
+        In order to do this, let $y^n_1, y^n_2 \in Y_n$  be such that $g_n(y^n_1)=g_n(y^n_2)$. Now, let's consider $s^n_1,s^n_2: A \to Y_n$ the morhism in $\mathbf{Set}$ (hence, two functions) where $A=\{ * \}$ is an object in
+        $\mathbf{Set}$ (hence, a set) defined by 
+        \[
+        s_1^n(*)=y_1^n \quad s_2^n(*)=y_2^n
+       \]
+        Now we can define the simplicial set $Z$ as
+        \[
+        Z_n:=A, \, \text{per ogni }n\in \mathbb N
+        \]
+        where tha immage of a map $[k]\to [m]$ is the only map $A\to A$. Now we can define the following two natural transformations
+        \[
+        \begin{matrix}
+        h_1(n):& A  & \to & Y_n
+        \\
+        &
+        * & \mapsto & s^n_1(*)
+        \end{matrix}
+        \]
+        \[
+        \begin{matrix}
+        h_2(n):& A  & \to & Y_n
+        \\
+        &
+        * & \mapsto & s^n_2(*)
+        \end{matrix}
+        \]
+        By construction we have that the diagram
+        \[
+        \begin{tikzcd}
+            Y_n \arrow[r, "g_n"] & X_n
+            \\
+            Z_n\arrow[r, "h_2(n)"] \arrow[u, "h_1(n)"]& Y_n \arrow[u, "g_n"]
+        \end{tikzcd}
+        \]
+        commutes. Thus we have that $h_1(n)=h_2(n)$ for any $n$, that implies 
+        \[
+        y_1^n=s_1^n(*)
+        =
+        h_1(n)(*)
+        =
+        h_2(n)(*)
+        =s_2^n(*)
+        =
+        y_2^n
+        \]
+        Thus the maps $g_n$ are all injectives.
+        Now let consider $f:[m] \to [n]$, we have that $Yf : Y_n \to Y_m$ and that $Xf : X_n \to X_m$.
+        Now we consider $(Xf)|_{Y_n}$, that is the following composition of map
+        \[
+        Y_n \overset{g_n}{\to} X_n \overset{Xf}{\to} X_m
+        \]
+        since $g$ is a natural transformation we have
+        \[
+        Xf \circ g_n = g_m \circ Yf
+        \]
+        that implies
+        \[
+        (Xf)|_{Y_n}
+        =
+        g_m \circ Yf
+        \]
+        since $g_m$ is injective we have the claim.
+        \\
+        $(\leftarrow)$ In this case we only have to define the natural transformation $g$ to be
+        \[
+        \begin{matrix}
+            g_n:&Y_n & \to & X_n
+            \\
+            & y& \mapsto & y
+        \end{matrix}
+        \]
+        and we automatically have that $g$ is a monomorphism.
+    \end{proof}
+\end{prop}
+
+
+
+
+\begin{defi}
+    Let $X$ be a simplicial set and let 
+    $\{Y_n\}_{n \in \mathbb N}$ 
+    be a collection of subsets $Y_n\subset X_n$. 
+    Thus the simplicial set \textit{generated}
+by $\{Y_n\}_{n \in \mathbb N}$ is the simplicial set $S$ 
+such that for any $n \in \mathbb N$
+\[
+Y_n \subset S_n \subset X_n
+\]
+with the property that, for any other simplicial set $Z$ such that
+\[
+Y_n \subset Z_n \subset X_n
+\]
+holds $S_n \subset Z_n$.
+\end{defi}
+Using this deinition, we can give alternative
+definitions for the previous objects:
+\textcolor{red}{DA QUI FINO A FINE SEZIONE RISCRIVI COME PROPOSIZIONI E NON COME DEFINIZIONI}
+\begin{defi}
+ The $i$-th face $\partial_i\Delta^n$ of $\Delta^n$ is the simplicial subset generated by
+$d^i \in \Delta^n_{n-1}$. Equivalently,
+\[
+\partial_i\Delta^n \cong \Delta^{n-1} \xrightarrow{d^i} \Delta^n.
+\]
+\end{defi}
+\begin{defi} The \textit{simplicial $n$-sphere} $\partial\Delta^n$ is the simplicial subset of $\Delta^n$ given
+by the union of the faces $\partial_0\Delta^n, \ldots, \partial_n\Delta^n$. Equivalently, it is the simplicial subset
+generated by $\{d^0, \ldots, d^n\} \subset \Delta^n_{n-1}$. Alternatively, it is the colimit of the diagram
+consisting of the faces $\partial_i\Delta^n$ together with the morphisms that include each of the
+$(n-2)$-simplices that form \textit{their} boundary into both of the faces in which each one
+is contained.
+\end{defi}
+The sphere $\partial\Delta^n$ has the property that $(\partial\Delta^n)_k = \Delta^n_k$ for all $k < n$; all higher
+simplices of $\partial\Delta^n$ are degenerate. In otherwords, $\partial\Delta^n$ is the $(n-1)$-\textit{skeleton} of $\Delta^n$.
+
+More generally, a \textit{$n$-sphere} in $X$ is a map $\partial\Delta^n \to X$ of simplical sets.
+
+\begin{defi} The \textit{simplicial horn} $\Lambda^n_k$ is the union of all of the faces of $\Delta^n$ except
+for the $k$-th face; equivalently, it is the simplicial subset of $\Delta^n$ generated by the
+set $\{d^0, \ldots, d^{k-1}, d^{k+1}, \ldots, d^n\}$. Alternatively, it can be described as a colimit in
+$\mathbf{sSet}$, analogous to that for $\partial\Delta^n$ described above, except with the face $\partial_k\Delta^n$ left
+out of the colimiting diagram.
+\end{defi}
+
+The horn $\Lambda^n_k$ has the property that $(\Lambda^n_k)_j = \Delta^n_j$ for $j < n-1$ and $(\Lambda^n_k)_{n-1} =
+\Delta^n_{n-1}\setminus\{d^k\}$, with higher simplices again being degenerate.
+
+More generally, a horn in $X$ is a map $\Lambda^n_k \to X$ of simplicial sets.
+One cna prove that
+\[
+\partial \Delta ^n (m)
+=
+\{
+    \alpha \in \Delta ^n (m)
+    \, | \, 
+    \text{such that $\alpha$ is not surjective}
+\}  
+\]
