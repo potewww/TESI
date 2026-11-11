@@ -1,0 +1,136 @@
+\begin{defi}
+Let $J$ be a finite nonempty linearly ordered set. The simplicial category $\mathfrak{C}[\Delta^J]$ is defined as follows:
+\begin{itemize}
+\item The objects of $\mathfrak{C}[\Delta^J]$ are the elements of $J$.
+\item If $i, j \in J$, then
+\[
+\operatorname{Map}_{\mathfrak{C}[\Delta^J]}(i,j) = \begin{cases} \emptyset & \text{if } j < i \\ \mathrm{N}(P_{i,j}) & \text{if } i \le j. \end{cases}
+\]
+Here $P_{i,j}$ denotes the category of partially ordered set $\{I \subseteq J : (i, j \in I) \wedge (\forall k \in I)[i \le k \le j]\}$.
+\end{itemize}
+
+\begin{itemize}
+\item If $i_0 \le i_1 \le \dots \le i_n$, then the composition
+\[
+\operatorname{Map}_{\mathbf{C}[\Delta^J]}(i_0, i_1) \times \dots \times \operatorname{Map}_{\mathfrak{C}[\Delta^J]}(i_{n-1}, i_n) \to \operatorname{Map}_{\mathbf{C}[\Delta^J]}(i_0, i_n)
+\]
+is induced by the map of partially ordered sets
+\[
+P_{i_0, i_1} \times \dots \times P_{i_{n-1}, i_n} \to P_{i_0, i_n}
+\]
+\[
+(I_1, \dots, I_n) \mapsto I_1 \cup \dots \cup I_n.
+\]
+\end{itemize}
+\end{defi}
+\begin{defi}
+Let $\mathcal C$ be a simplicial category. The simplicial nerve
+$N(\mathcal C)$ is the simplicial set described by the formula
+$$
+Hom_{sSet}(\Delta^n,
+,N(\mathcal C)) = Hom_{Cat\Delta}(\mathfrak C[\Delta^n],\mathcal C).
+$$
+\end{defi}
+\begin{rema}
+    If we consider the linearly ordered set $[n]$, we have that
+    $\operatorname{Ob}(\mathfrak C [\Delta^1])=\{0,1 \}$
+    and the map are
+    \[
+    \begin{cases}
+        \operatorname{Map}_{\mathbf{C}[\Delta^J]}(0,0)=\Delta^0
+        \\
+        \operatorname{Map}_{\mathbf{C}[\Delta^J]}(0,1)=\Delta^0
+        \\
+        \operatorname{Map}_{\mathbf{C}[\Delta^J]}(1,1)=\Delta^0
+        \\
+                \operatorname{Map}_{\mathbf{C}[\Delta^J]}(1,0)=\emptyset
+    \end{cases}
+    \]
+\end{rema}
+\begin{prop}
+Thus, using the Yoneda Lemma we have that
+\[
+N(\mathcal{C})_1 \cong \mathrm{Hom}_{\mathbf{sSet}}(\Delta^1, N(\mathcal{C}))
+= \mathrm{Hom}_{\mathbf{Cat}_\Delta}(\mathfrak C[\Delta^1], \mathcal{C})
+\cong \coprod_{x, y \in \mathrm{Ob}(\mathcal{C})} \mathcal{C}(x, y)_0
+\]
+\begin{proof}
+    The first bijection follows from
+    the Yoneda Lemma.
+    We only have to prove the seconf bijection.
+    In order to define a map $F: \mathfrak C[\Delta^1] \to \mathcal C$ we have to give:
+    \begin{itemize}
+        \item the immage for $0$ and $1$ in $\operatorname{Ob}(\mathcal C)$, let's say $F(0)=x$ and $F(1)=y$.
+        \item once fixed the immage for $0$ and $1$, we have to define also the maps between simplicial set on each Hom space:
+       \begin{itemize}
+            \item $F_{0,0}:$ \textcolor{red}{finisci, dovrebbe essere solo un conto}
+        \end{itemize}
+    \end{itemize}
+\end{proof}
+\end{prop}
+
+\begin{defi}
+    The \emph{simplicial category} $\mathrm{Kan}$ is defined as follows.
+    \begin{itemize}
+        \item Objects: (small) Kan complexes.
+        \item Mapping spaces:
+        $\operatorname{Map}_{\mathrm{Kan}}(X,Y):=\operatorname{Fun}(X,Y)$.
+        \item Composition
+        $\operatorname{Fun}(Y,Z)\times\operatorname{Fun}(X,Y)\to\operatorname{Fun}(X,Z)$:
+        on $n$-simplices, $(\beta,\alpha)\mapsto\beta\ast\alpha$, where
+        \[
+            (\beta\ast\alpha)(x,t):=\beta\big(\alpha(x,t),\,t\big),
+        \]
+        i.e.\ $\beta\ast\alpha$ is the composite
+        $X\times\Delta^n\xrightarrow{(\alpha,\mathrm{pr})}Y\times\Delta^n\xrightarrow{\beta}Z$.
+        \item Identities: $\mathrm{id}_X\in\operatorname{Fun}(X,X)_0$ is the identity map
+        (its degenerate simplices are the projections $X\times\Delta^n\to X$).
+    \end{itemize}
+    In particular $\operatorname{Fun}(X,Y)_0=\operatorname{Hom}_{\mathrm{sSet}}(X,Y)$ and
+    $\operatorname{Fun}(X,Y)_1$ is the set of homotopies $X\times\Delta^1\to Y$.
+\end{defi}
+\begin{rema}[The nerve of $\mathrm{Kan}$ in low degrees]\label{rmk:NKan}
+    Set $\mathcal S:=\mathrm N(\mathrm{Kan})$. A simplicial functor
+    $F\colon\mathfrak C[\Delta^n]\to\mathrm{Kan}$ consists of Kan complexes
+    $X_0,\dots,X_n$ and simplicial maps
+    \[
+        F_{i,j}\colon\mathrm N(P_{i,j})\to\operatorname{Fun}(X_i,X_j)\qquad(i\le j),
+    \]
+    with $F_{i,i}=\mathrm{id}_{X_i}$ and
+    $F_{j,k}(T)\ast F_{i,j}(S)=F_{i,k}(S\cup T)$ (compatibility with composition).
+    \begin{itemize}
+        \item $n=0$: $\mathcal S_0=\operatorname{Ob}(\mathrm{Kan})$.
+        \item $n=1$: since $P_{0,1}=\{\{0,1\}\}$, $\mathrm N(P_{0,1})=\Delta^0$, so $F$
+        is a pair $X_0,X_1$ together with a vertex of $\operatorname{Fun}(X_0,X_1)$, i.e.\
+        a map $f\colon X_0\to X_1$. Hence the $1$-simplices of $\mathcal S$ from
+        $X$ to $Y$ are $\operatorname{Fun}(X,Y)_0=\operatorname{Hom}_{\mathrm{sSet}}(X,Y)$.
+        \item $n=2$: $F$ consists of maps $f_{01}\colon X_0\to X_1$,
+        $f_{12}\colon X_1\to X_2$, $f_{02}\colon X_0\to X_2$ and an edge of
+        $\operatorname{Fun}(X_0,X_2)$, since $P_{0,2}=\{\{0,2\}\subset\{0,1,2\}\}$ and
+        $\mathrm N(P_{0,2})=\Delta^1$. By compatibility, $\{0,2\}\mapsto f_{02}$ and
+        $\{0,1,2\}\mapsto f_{12}\circ f_{01}$, so the edge is a homotopy
+        $f_{02}\simeq f_{12}\circ f_{01}$ (a homotopy
+        $X_0\times\Delta^1\to X_2$). With this orientation of $P_{0,2}$ the edge
+        goes from $f_{02}$ to $f_{12}\circ f_{01}$.
+    \end{itemize}
+    Consequently, in $\mathrm h\mathcal S$ two maps $f,g\colon X\to Y$ are identified
+    iff they are connected by a homotopy, and
+    $\operatorname{Hom}_{\mathrm h\mathcal S}(X,Y)=\pi_0\operatorname{Fun}(X,Y)$.
+\end{rema}
+
+\begin{defi}[Homotopic $\infty$-category of spaces]
+    The catgory 
+    of 
+    \textit{homotopic $\infty$-category of spaces}
+    is the category $\mathcal H:=h\mathcal S$
+    that is
+    \begin{itemize}
+        \item $Ob(\mathcal H)=Ob(\mathcal S)=\mathcal S_0=Ob(Kan)$;
+        \item $ Hom _{\mathcal H}(X,Y)=Hom _{h\mathcal S}(X,Y)
+        =\{ f : X \to Y | f \in \mathcal S_1\}/ \approx
+        =\{ f : X \to Y | f \in \mathcal N(Kan)_1\}/ \approx
+        =Fun(X,Y)_0/\approx
+        =Hom_{sSet}(X,Y)/\approx
+        $
+        \end{itemize}
+\end{defi}

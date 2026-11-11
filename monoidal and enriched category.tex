@@ -161,12 +161,22 @@ It is clear that a $\mathcal C$-enriched category is also a category.
     \end{proof}
 \end{prop}
 
+\begin{defi}
+    A \textit{simplicial} category is a category which is
+    enriched over $sSet=Set_\Delta$.
+\end{defi}
+
 \begin{defi}[\textit{Topological category}]
     A \textit{topological category} is a category which is enriched
 over $\mathcal{CG}$, the category of compactly generated and weakly Hausdorﬀ topological spaces.
 The category of topological categories will be denoted by
 $\mathbf{Cat}_{\mathrm{top}}$.
 \end{defi}
+\begin{defi}
+    $Cat_\Delta$ is the category of the categories enriched over $sSet$.
+\end{defi}
+Thus, $X \in Ob(Cat_\Delta)$ means that $X$ is a category enriched over $sSet$.
+And $Y \in Hom_{Cat_\Delta}(X,Y)$ is a simplicial set.
 \begin{defi}[\textit{Functor between topological categories}]
 A \textit{functor $F$ between topological categories} is a functor such that the map 
 \[
