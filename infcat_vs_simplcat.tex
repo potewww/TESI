@@ -134,3 +134,56 @@ N(\mathcal{C})_1 \cong \mathrm{Hom}_{\mathbf{sSet}}(\Delta^1, N(\mathcal{C}))
         $
         \end{itemize}
 \end{defi}
+\begin{defi}
+    Let $\mathcal{C}$ be an $\infty$-category and $X,Y \in \mathcal{C}_0$.
+    The \emph{left mapping space} $\operatorname{Map}^L_{\mathcal{C}}(X,Y)$  is the simplicial set defined in each degree $n \ge 0$ by
+    \[
+        \operatorname{Map}^L_{\mathcal{C}}(X,Y)_n := \left\{ \sigma \in \mathcal{C}_{n+1} \;\middle|\; d_{n+1}(\sigma) = s_0^n(X) \text{ and } \sigma|_{\Delta^{\{n+1\}}} = Y \right\},
+    \]
+    where $s_0^n(X) \in \mathcal{C}_n$ denotes the degenerate $n$-simplex on $X$. Its face and degeneracy maps $d_i^{\mathrm{Map}}, s_i^{\mathrm{Map}}$ ($0 \le i \le n$) are induced by the face maps $d_i$ and degeneracy maps $s_i$ of $\mathcal{C}$, respectively.
+\end{defi}
+
+\begin{rema}
+    Unwinding the definition in low degrees:
+    \begin{itemize}
+        \item For $n=0$, $\operatorname{Map}^L_{\mathcal{C}}(X,Y)_0 = \{ f \in \mathcal{C}_1 \mid d_1(f) = X, \, d_0(f) = Y \}$ is exactly the set of morphisms from $X$ to $Y$ in $\mathcal{C}$.
+        \item For $n=1$, an element $\sigma \in \operatorname{Map}^L_{\mathcal{C}}(X,Y)_1$ is a $2$-simplex $\sigma \in \mathcal{C}_2$ with vertices $(X,X,Y)$ and $d_2(\sigma) = \mathrm{id}_X$. Its boundary in the mapping space consists of $d_1(\sigma)$ and $d_0(\sigma)$, meaning $\sigma$ witnesses a homotopy $d_1(\sigma) \simeq d_0(\sigma)$.
+        \item For $n=2$, an element $\tau \in \operatorname{Map}^L_{\mathcal{C}}(X,Y)_2$ is a $3$-simplex $\tau \in \mathcal{C}_3$ with vertices $(X,X,X,Y)$ whose last face $d_3(\tau) = s_0^2(X)$ is completely degenerate on $X$. Its remaining faces $d_0(\tau), d_1(\tau), d_2(\tau)$ form the boundary of a $2$-simplex in $\operatorname{Map}^L_{\mathcal{C}}(X,Y)$, witnessing a higher homotopy between homotopies.
+    \end{itemize}
+\end{rema}
+\begin{rema}
+    One can define also $\operatorname{Map}^R_{\mathcal{C}}(X,Y)$, and they
+    are equivalent ... thus we will write just $\operatorname{Map}_{\mathcal{C}}(X,Y)$.
+\end{rema}
+\begin{rema}
+    Let's suppose twe have $f:C \to C'$ a morphism in an $\infty$-category $\mathcal C $.
+    And an object $X \in \mathcal C_0$. We celarly have a map
+    \[
+    \begin{matrix}
+        ({\phi_X})_0: & \operatorname{Map}_{\mathcal{C}}(X,C)_0 & \to & \operatorname{Map}_{\mathcal{C}}(X,C')_0
+        \\
+        & \alpha & \mapsto & f \circ \alpha 
+    \end{matrix}
+    \]
+    In higher degrees $n > 0$, an element $\sigma \in \operatorname{Map}^L_{\mathcal{C}}(X,C)_n$ is an $(n+1)$-simplex ending at the vertex $C$. Post-composing with $f$ amounts to solving an inner horn-filling problem in $\mathcal{C}$ to find an $(n+2)$-simplex $\Sigma$ that contains $\sigma$ and $f$ as adjacent faces. The appropriate face $d_{n+1}(\Sigma)$ is an $(n+1)$-simplex bypassing $C$ and ending at $C'$, yielding an element in $\operatorname{Map}^L_{\mathcal{C}}(X,C')_n$.
+    Once can prove that $ \operatorname{Map}_{\mathcal{C}}(X,C)$ is an object in $\mathcal H$ (indeed, it is a Kan complex !! \textcolor{red}{PROVA!}).
+    This homotopy-coherent composition ensures that $f$ induces a well-defined morphism in the homotopy category of spaces $\mathcal{H}$:
+    \[
+        \phi_X: \operatorname{Map}_{\mathcal{C}}(X,C) \longrightarrow \operatorname{Map}_{\mathcal{C}}(X,C')
+    \]
+\end{rema}
+\begin{rema}
+    For every object $Z \in \mathcal{C}_0$, there exists a well-defined contravariant functor between ordinary categories:
+    \begin{align*}
+        \operatorname{Map}_{\mathcal{C}}(- , Z) : (\mathrm{h}\mathcal{C})^{\mathrm{op}} &\longrightarrow \mathcal{H} \\
+        X &\longmapsto \operatorname{Map}_{\mathcal{C}}(X , Z) \\
+        (\alpha : X \to Y) &\longmapsto \left( \alpha^* : \operatorname{Map}_{\mathcal{C}}(Y , Z) \to \operatorname{Map}_{\mathcal{C}}(X , Z) \right),
+    \end{align*}
+    where $\alpha^*$ is the homotopy class of maps induced by pre-composition with a representative of $\alpha$ (which is independent of the choice of representative up to homotopy, and hence defines a unique morphism in $\mathcal{H}$).
+
+    Moreover, a morphism $f : C \to C'$ in $\mathcal{C}$ induces a natural transformation of functors
+    \[
+        \phi : \operatorname{Map}_{\mathcal{C}}(-, C) \Longrightarrow \operatorname{Map}_{\mathcal{C}}(-, C'),
+    \]
+    whose component at each $X \in \mathrm{h}\mathcal{C}$ is the morphism $\phi_X = f_* : \operatorname{Map}_{\mathcal{C}}(X, C) \to \operatorname{Map}_{\mathcal{C}}(X, C')$ given by post-composition with $f$.
+\end{rema}
