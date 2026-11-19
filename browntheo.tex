@@ -87,3 +87,23 @@ equivalence $\phi_X : Map_C(X,C) \to Map_C(X,C')$.
     it suffices to use the hypothesy.
     \end{proof}
 \end{lemm}
+\begin{lemm}
+    Now suppose that $F$ is a functor satisfying conditions $(a)$ and $(b)$. We will prove the following:
+\begin{itemize}
+    \item[$(*')$] Let $X \in \mathcal{C}$ and let $\eta \in F(X)$. Then there exists a map $f : X \to X'$ in $\mathcal{C}$ and an object $\eta' \in F(X')$ lifting $\eta$ with the following property: for every index $\alpha \in A$, $\eta'$ induces a bijection $\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X') \to F(S_\alpha)$.
+\end{itemize}
+\begin{proof}
+    Let's define
+    \[
+    X_0:= 
+    X \coprod 
+    (\coprod _{\alpha \in A, \, \gamma \in F(S_\alpha )}S_\alpha)
+    \]
+    using the hypothesy (a) we have a bijection 
+    \[
+    F(X_0) \cong F(X)\prod (\prod_{\alpha \in A, \, \gamma \in F(S_\alpha )}F(S_\alpha) ) 
+    \]
+    Thus, using the bijection,
+    we have an element $\eta_0 \in F(X_0)$ lifting $\eta \in F(X_0)$.
+\end{proof}
+\end{lemm}
