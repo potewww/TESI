@@ -123,7 +123,7 @@ equivalence $\phi_X : Map_C(X,C) \to Map_C(X,C')$.
     more precisely:
     \[
     \begin{matrix}
-        A: &F(X_0) & \to & F(X)\prod (\prod_{\alpha \in A, \, \gamma \in F(S_\alpha )}F(S_\alpha) ) 
+        B_0: &F(X_0) & \to & F(X)\prod (\prod_{\alpha \in A, \, \gamma \in F(S_\alpha )}F(S_\alpha) ) 
         \\
         &x & \mapsto & 
         (F(i_X)(x) , (F(i_{\alpha, \gamma})(x))_{\alpha, \gamma})
@@ -134,13 +134,13 @@ equivalence $\phi_X : Map_C(X,C) \to Map_C(X,C')$.
     f_0:=i_X: X \to X_0
     \]
     and, using the bijection,
-    we have an element $\eta_0:=A^{-1}((\eta , (\gamma)_{\alpha, \gamma})) \in F(X_0)$ lifting $\eta \in F(X)$ (such that $F(i_X)(\eta_0)=\eta$).
+    we have an element $\eta_0:=B_0^{-1}((\eta , (\gamma)_{\alpha, \gamma})) \in F(X_0)$ lifting $\eta \in F(X)$ (such that $F(i_X)(\eta_0)=\eta$).
     Indeed, $\eta_0$
     is such that 
     \begin{align}\label{rel: A}
     (\eta , (\gamma)_{\alpha, \gamma})
     =
-    A(\eta_0)=(F(i_X)(\eta_0), (F(i_{\alpha, \gamma})(\eta_0))_{\alpha, \gamma})
+    B_0(\eta_0)=(F(i_X)(\eta_0), (F(i_{\alpha, \gamma})(\eta_0))_{\alpha, \gamma})
     \end{align}
     We can now consider the map 
     following induced by $F$ and $\eta_0$:
@@ -161,6 +161,80 @@ equivalence $\phi_X : Map_C(X,C) \to Map_C(X,C')$.
     =\gamma
     \]
     We only proved
-    the thesis for one element $X_0$ in $\mathcal C$....
+    the thesis for the element $X_0$ in $\mathcal C$. 
+    We want to build a sequence of objects $X_n$ in $\mathcal C$ 
+    and elements $\eta_n \in F(X_n)$ (with the lifting property for a map $f_n: X_n \to X_{n+1}$) 
+    such that the maps
+    \[
+    Q_n:\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n) \to F(S_\alpha)
+    \]
+    are surjective for every $n \geq 0$.
+  
+
+Suppose that we have already constructed $X_n$ and $\eta_n \in F(X_n)$, which induce for each $\alpha \in A$ the group homomorphism
+\[
+\begin{matrix}
+    Q_n: & \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n) & \to & F(S_\alpha) \\
+    & f & \mapsto & F(f)(\eta_n)
+\end{matrix}
+\]
+Let $K_\alpha := \ker(Q_n)$ be the kernel of $Q_n$ for each $\alpha \in A$. We define $X_{n+1}$ to fit into the following pushout diagram in $\mathcal{C}$:
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+    \coprod_{\alpha \in A, \, \gamma \in K_\alpha} S_\alpha \arrow[r, "\epsilon"] \arrow[d, "\varphi_n"'] & \emptyset \arrow[d, "j_n"] \\
+    X_n \arrow[r, "f_n"'] & X_{n+1}
+\end{tikzcd}
+\]
+where $\varphi_n$ is the morphism induced by the representatives $\gamma : S_\alpha \to X_n$ (so that $\varphi_n \circ i_{\alpha, \gamma} = \gamma$), and $\epsilon$ is given by the counit $\epsilon_{\alpha, \gamma} : S_\alpha \to \emptyset$ on each summand.
+
+Applying the contravariant functor $F$ to this pushout diagram, all arrows are reversed and, by hypothesis (a) (Mayer--Vietoris property), we obtain a pullback diagram of sets:
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+    F\Bigl(\coprod_{\alpha \in A, \, \gamma \in K_\alpha} S_\alpha\Bigr) & F(\emptyset) \arrow[l, "F(\epsilon)"'] \\
+    F(X_n) \arrow[u, "F(\varphi_n)"] & F(X_{n+1}) \arrow[l, "F(f_n)"] \arrow[u, "F(j_n)"']
+\end{tikzcd}
+\]
+By hypothesis (a), we have the canonical identifications $F(\emptyset) \cong \{*\}$ and 
+\[
+\Phi_n : F\Bigl(\coprod_{\alpha \in A, \, \gamma \in K_\alpha} S_\alpha\Bigr) \xrightarrow{\;\sim\;} \prod_{\alpha \in A, \, \gamma \in K_\alpha} F(S_\alpha), \qquad y \longmapsto \bigl(F(i_{\alpha, \gamma})(y)\bigr)_{\alpha, \gamma}.
+\]
+Setting $P_n := \prod_{\alpha \in A, \, \gamma \in K_\alpha} F(S_\alpha)$, the universal property of the pullback square above yields an explicit bijection
+\[
+\begin{matrix}
+    B_{n+1}: & F(X_{n+1}) & \to & F(X_n) \times_{P_n} F(\emptyset) \\
+    & x & \mapsto & \bigl(F(f_n)(x), \, F(j_n)(x)\bigr)
+\end{matrix}
+\]
+where the fiber product $F(X_n) \times_{P_n} F(\emptyset)$ consists of all pairs $(\xi, *) \in F(X_n) \times F(\emptyset)$ satisfying the compatibility condition $\Phi_n\bigl(F(\varphi_n)(\xi)\bigr) = \Phi_n\bigl(F(\epsilon)(*)\bigr)$ in $P_n$, namely
+\[
+\bigl(F(\gamma)(\xi)\bigr)_{\alpha, \gamma} = \bigl(F(\epsilon_{\alpha, \gamma})(*)\bigr)_{\alpha, \gamma}.
+\]
+Here, $*$ denotes the unique element of $F(\emptyset) \cong \{*\}$, and $F(\epsilon_{\alpha, \gamma})(*) = e_\alpha$ is the identity \textcolor{red}{prova} element of the group $F(S_\alpha)$.
+
+Now, consider the pair $(\eta_n, *) \in F(X_n) \times F(\emptyset)$. For every $\alpha \in A$ and every $\gamma \in K_\alpha = \ker(Q_n)$, we have
+\[
+F(\gamma)(\eta_n) = Q_n(\gamma) = e_\alpha = F(\epsilon_{\alpha, \gamma})(*).
+\]
+Hence $(\eta_n, *)$ belongs to $F(X_n) \times_{P_n} F(\emptyset)$, and using the bijection $B_{n+1}$, we define $\eta_{n+1} := B_{n+1}^{-1}\bigl((\eta_n, *)\bigr) \in F(X_{n+1})$ lifting $\eta_n \in F(X_n)$. Indeed, $\eta_{n+1}$ satisfies
+\begin{align}\label{rel: B}
+    (\eta_n, *) = B_{n+1}(\eta_{n+1}) = \bigl(F(f_n)(\eta_{n+1}), \, F(j_n)(\eta_{n+1})\bigr).
+\end{align}
+In particular, $F(f_n)(\eta_{n+1}) = \eta_n$, which ensures compatibility between $Q_n$ and $Q_{n+1}$: for every $g \in \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n)$, using \eqref{rel: B} we obtain
+\[
+Q_{n+1}(f_n \circ g) = F(f_n \circ g)(\eta_{n+1}) = F(g)\bigl(F(f_n)(\eta_{n+1})\bigr) = F(g)(\eta_n) = Q_n(g).
+\]
+In particular, this compatibility implies that the homomorphism
+\[
+\begin{matrix}
+    Q_{n+1}: & \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_{n+1}) & \to & F(S_\alpha) \\
+    & h & \mapsto & F(h)(\eta_{n+1})
+\end{matrix}
+\]
+remains surjective for every $\alpha \in A$. Indeed, proceeding by induction on $n$, the base case $n = 0$ holds since $Q_0$ is surjective. Assuming $Q_n$ is surjective, for any element $\delta \in F(S_\alpha)$ there exists a morphism $g \in \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n)$ such that $Q_n(g) = \delta$. Considering the composite morphism $h := f_n \circ g \in \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_{n+1})$, we obtain
+\[
+Q_{n+1}(f_n \circ g) = Q_n(g) = \delta,
+\]
+which proves that $Q_{n+1}$ is surjective as well.
+Now we have a diagram and we can consider $X':=\operatorname{colim}_n X_n$.....
 \end{proof}
 \end{lemm}

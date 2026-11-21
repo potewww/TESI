@@ -1,3 +1,4 @@
+\subsection{Versione 1}
 \begin{defi}
     A $cogroup object$ of D is an object $X \in D$ 
     equipped with a comultiplication (una mappa) $X \to X \coprod X$ with the
@@ -6,7 +7,7 @@ following property: for every object $Y \in D$, the induced multiplication
 determines a group structure on the set $Hom_D(X,Y)$.
 \end{defi}
 Let's consider now an $\infty$-category
-$C$ and a map $\epsilon :X \to \emptyset$, where $\emptyset$ is the final object for $C$
+$C$ and a map $\epsilon :X \to \emptyset$, where $\emptyset$ is the initial object for $C$
 (cosa vuol dire finale? due mappe vengono dallo stesso due simplesso (grazie chatbot) dimostra con realizzazione geometrica.)
 .
 Thus we can define
@@ -51,3 +52,79 @@ $\operatorname{Hom}_{hC}(\Sigma(X), Y) \cong \pi_1(Map_C(\Sigma (X),f))$ where $
 the composition $X \overset{\epsilon}{\to} \emptyset \to Y$.
 For a simplicial set $X$ and $a \in X_0$ we define $\pi_n(X, a):=\pi_n(|X|, |a|)$
 }.
+
+\subsection{Versione 2}
+\begin{defi}
+Let $\mathcal{D}$ be an ordinary category admitting finite coproducts and a zero object $\emptyset$ (which is both initial and terminal). A \emph{cogroup object} in $\mathcal{D}$ is an object $X \in \mathcal{D}$ equipped with:
+\begin{enumerate}
+    \item a \emph{comultiplication} $\mu : X \to X \amalg X$,
+    \item a \emph{counit} $\epsilon : X \to \emptyset$,
+    \item a \emph{coinversion} $\iota : X \to X$,
+\end{enumerate}
+such that, for every object $Y \in \mathcal{D}$, the induced maps on $\operatorname{Hom}_{\mathcal{D}}(X, Y)$:
+\begin{align*}
+    \operatorname{Hom}_{\mathcal{D}}(X, Y) \times \operatorname{Hom}_{\mathcal{D}}(X, Y) &\cong \operatorname{Hom}_{\mathcal{D}}(X \amalg X, Y) \xrightarrow{\mu^*} \operatorname{Hom}_{\mathcal{D}}(X, Y), \\
+    \{*\} \cong \operatorname{Hom}_{\mathcal{D}}(\emptyset, Y) &\xrightarrow{\epsilon^*} \operatorname{Hom}_{\mathcal{D}}(X, Y), \\
+    \operatorname{Hom}_{\mathcal{D}}(X, Y) &\xrightarrow{\iota^*} \operatorname{Hom}_{\mathcal{D}}(X, Y),
+\end{align*}
+define respectively a multiplication, a two-sided identity element, and an inverse operation making $\operatorname{Hom}_{\mathcal{D}}(X, Y)$ into a group (functorially in $Y$).
+\end{defi}
+
+\begin{rema}[Suspension in an $\infty$-category]
+Let $\mathcal{C}$ be a pointed $\infty$-category admitting finite colimits, and let $\emptyset \in \mathcal{C}$ denote a zero object (both initial and terminal). Note that in the $\infty$-categorical setting, being initial means that for every $Y \in \mathcal{C}$, the mapping space $\operatorname{Map}_{\mathcal{C}}(\emptyset, Y)$ is contractible (in particular, any two $0$-simplices in $\operatorname{Map}_{\mathcal{C}}(\emptyset, Y)$ are connected by a $1$-simplex, i.e., a homotopy, unique up to higher simplices).
+
+Given an object $X \in \mathcal{C}$, the essentially unique map $X \to \emptyset$ allows us to define the \emph{suspension} $\Sigma(X) \in \mathcal{C}$ as the homotopy pushout (colimit in $\mathcal{C}$ indexed by the span $K = \Lambda^2_0$):
+\[
+\begin{tikzcd}
+X \arrow[r] \arrow[d] & \emptyset \arrow[d] \\
+\emptyset \arrow[r] & \Sigma(X).
+\end{tikzcd}
+\]
+In other words, $\Sigma(X) \simeq \emptyset \amalg_X \emptyset$. Note that $\Sigma(X)$ is naturally pointed via the canonical map $\emptyset \to \Sigma(X)$.
+\end{rema}
+
+\begin{prop}
+For every object $X \in \mathcal{C}$, the suspension $\Sigma(X)$ inherits a canonical cogroup object structure in the homotopy category $\operatorname{h}\mathcal{C}$.
+\end{prop}
+
+\begin{proof}
+To exhibit the cogroup structure in $\operatorname{h}\mathcal{C}$, we construct the structural morphisms in $\mathcal{C}$ using the universal property of colimits:
+\begin{itemize}
+    \item \textbf{Comultiplication:} Collapsing the middle copy of $X$ in the iterated pushout $\emptyset \amalg_X X \amalg_X \emptyset \simeq \Sigma(X)$ via the terminal map $X \to \emptyset$ yields the pinch map:
+    \[
+    \mu : \Sigma(X) \simeq \emptyset \amalg_X X \amalg_X \emptyset \longrightarrow \emptyset \amalg_X \emptyset \amalg_X \emptyset \simeq \Sigma(X) \amalg \Sigma(X),
+    \]
+    where the last equivalence uses the fact that pushouts over $\emptyset$ coincide with binary coproducts in a pointed $\infty$-category.
+    
+    \item \textbf{Counit:} Since $\emptyset$ is terminal in $\mathcal{C}$, there is a canonical morphism $\epsilon : \Sigma(X) \to \emptyset$ induced by the identity maps $\operatorname{id}_\emptyset : \emptyset \to \emptyset$ on the two factors of the pushout.
+    
+    \item \textbf{Coinversion:} Swapping the two copies of $\emptyset$ in the pushout diagram defining $\Sigma(X) \simeq \emptyset \amalg_X \emptyset$ induces an automorphism $\iota : \Sigma(X) \xrightarrow{\sim} \Sigma(X)$.
+\end{itemize}
+
+To verify that $(\Sigma(X), \mu, \epsilon, \iota)$ satisfies the cogroup axioms in $\operatorname{h}\mathcal{C}$, let $Y \in \mathcal{C}$ be any object. By the universal property of the pushout defining $\Sigma(X)$, we have a homotopy pullback square of mapping spaces:
+\[
+\begin{tikzcd}
+\operatorname{Map}_{\mathcal{C}}(\Sigma(X), Y) \arrow[r] \arrow[d] & \operatorname{Map}_{\mathcal{C}}(\emptyset, Y) \arrow[d] \\
+\operatorname{Map}_{\mathcal{C}}(\emptyset, Y) \arrow[r] & \operatorname{Map}_{\mathcal{C}}(X, Y).
+\end{tikzcd}
+\]
+Since $\emptyset$ is initial, $\operatorname{Map}_{\mathcal{C}}(\emptyset, Y) \simeq *$ is contractible. Hence $\operatorname{Map}_{\mathcal{C}}(\Sigma(X), Y)$ is equivalent to the loop space $\Omega_f \operatorname{Map}_{\mathcal{C}}(X, Y)$ based at the canonical zero map $f : X \to \emptyset \to Y$. Passing to path components, we obtain a canonical bijection:
+\[
+\operatorname{Hom}_{\operatorname{h}\mathcal{C}}(\Sigma(X), Y) = \pi_0 \operatorname{Map}_{\mathcal{C}}(\Sigma(X), Y) \cong \pi_0 \Omega_f \operatorname{Map}_{\mathcal{C}}(X, Y) \cong \pi_1(\operatorname{Map}_{\mathcal{C}}(X, Y), f),
+\]
+where $\pi_1(K, a) := \pi_1(|K|, |a|)$ denotes the fundamental group of the geometric realization. Under this identification, the operations induced by $\mu$, $\epsilon$, and $\iota$ correspond precisely to concatenation of loops, the constant loop at $f$, and path reversal in $\pi_1(\operatorname{Map}_{\mathcal{C}}(X, Y), f)$, which strictly satisfy the group axioms.
+\end{proof}
+
+\begin{rema}[Group structure on $F(S_\alpha)$]
+Let $F : (\operatorname{h}\mathcal{C})^{\mathrm{op}} \to \operatorname{Set}$ be a functor that preserves finite products (i.e., sends finite coproducts in $\operatorname{h}\mathcal{C}$ to cartesian products of sets, so that $F(A \amalg B) \xrightarrow{\sim} F(A) \times F(B)$ and $F(\emptyset) \cong \{*\}$). If $S_\alpha \in \operatorname{h}\mathcal{C}$ is a cogroup object with structure maps $(\mu, \epsilon, \iota)$, then $F(S_\alpha)$ inherits a canonical group structure defined by:
+\begin{itemize}
+    \item \textbf{Multiplication:} $F(S_\alpha) \times F(S_\alpha) \xleftarrow{\sim} F(S_\alpha \amalg S_\alpha) \xrightarrow{F(\mu)} F(S_\alpha)$,
+    \item \textbf{Identity element:} $\{*\} \cong F(\emptyset) \xrightarrow{F(\epsilon)} F(S_\alpha)$,
+    \item \textbf{Inverse:} $F(S_\alpha) \xrightarrow{F(\iota)} F(S_\alpha)$.
+\end{itemize}
+By functoriality of $F$, the cogroup identities for $(\mu, \epsilon, \iota)$ translate directly into the group axioms for $F(S_\alpha)$. Moreover, for any $X \in \operatorname{h}\mathcal{C}$ and any element $\eta \in F(X)$, the induced evaluation map
+\[
+\operatorname{Hom}_{\operatorname{h}\mathcal{C}}(S_\alpha, X) \longrightarrow F(S_\alpha), \qquad [g : S_\alpha \to X] \longmapsto F(g)(\eta)
+\]
+is automatically a group homomorphism, by the naturality of $F$ applied to the structure maps of $S_\alpha$.
+\end{rema}
