@@ -93,148 +93,326 @@ equivalence $\phi_X : Map_C(X,C) \to Map_C(X,C')$.
 
 
 \begin{lemm}
-    Now suppose that $F$ is a functor satisfying conditions $(a)$ and $(b)$. We will prove the following:
+Now suppose that $F$ is a functor satisfying conditions $(a)$ and $(b)$. We will prove the following:
 \begin{itemize}
-    \item[$(*')$] 
-    Let $X \in \mathcal{C}$ 
-    and let $\eta \in F(X)$.
-    Then there exists a map
-    $f : X \to X'$ in 
-    $\mathcal{C}$ and an 
-    object $\eta' \in F(X')$ 
-    lifting $\eta$ with the 
-    following property: 
-    for every index 
-    $\alpha \in A$, $\eta'$ 
-    induces a bijection 
+    \item[$(*')$]
+    Let $X \in \mathcal{C}$ and let $\eta \in F(X)$.
+    Then there exists a map $f : X \to X'$ in $\mathcal{C}$ and an
+    object $\eta' \in F(X')$ lifting $\eta$ with the following property:
+    for every index $\alpha \in A$, $\eta'$ induces a bijection
     $\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X') \to F(S_\alpha)$.
 \end{itemize}
 \begin{proof}
-    Let's define
-    \[
-    X_0:= 
-    X \coprod 
-    (\coprod _{\alpha \in A, \, \gamma \in F(S_\alpha )}S_\alpha)
-    \]
-    using the hypothesy (a) we have a bijection 
-    \[
-    F(X_0) \cong F(X)\prod (\prod_{\alpha \in A, \, \gamma \in F(S_\alpha )}F(S_\alpha) ) 
-    \]
-    more precisely:
-    \[
-    \begin{matrix}
-        B_0: &F(X_0) & \to & F(X)\prod (\prod_{\alpha \in A, \, \gamma \in F(S_\alpha )}F(S_\alpha) ) 
-        \\
-        &x & \mapsto & 
-        (F(i_X)(x) , (F(i_{\alpha, \gamma})(x))_{\alpha, \gamma})
-    \end{matrix}
-    \]
-    Now, we have the inclusion map
-    \[
-    f_0:=i_X: X \to X_0
-    \]
-    and, using the bijection,
-    we have an element $\eta_0:=B_0^{-1}((\eta , (\gamma)_{\alpha, \gamma})) \in F(X_0)$ lifting $\eta \in F(X)$ (such that $F(i_X)(\eta_0)=\eta$).
-    Indeed, $\eta_0$
-    is such that 
-    \begin{align}\label{rel: A}
-    (\eta , (\gamma)_{\alpha, \gamma})
-    =
-    B_0(\eta_0)=(F(i_X)(\eta_0), (F(i_{\alpha, \gamma})(\eta_0))_{\alpha, \gamma})
-    \end{align}
-    We can now consider the map 
-    following induced by $F$ and $\eta_0$:
-    \[
-    \begin{matrix}
-        Q_0:&\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_0) & \to & F(S_\alpha)
-        \\
-        &f & \mapsto & F(f)(\eta_0)
-    \end{matrix}
-    \]
-    The map $Q_0$ is a surjection.
-    Indeed, let $\gamma \in F(S_\alpha)$,
-    then, using \ref{rel: A} we have
-    \[
-    Q_0(i_{\alpha, \gamma})
-    =
-    F(i_{\alpha, \gamma})(\eta_0)
-    =\gamma
-    \]
-    We only proved
-    the thesis for the element $X_0$ in $\mathcal C$. 
-    We want to build a sequence of objects $X_n$ in $\mathcal C$ 
-    and elements $\eta_n \in F(X_n)$ (with the lifting property for a map $f_n: X_n \to X_{n+1}$) 
-    such that the maps
-    \[
-    Q_n:\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n) \to F(S_\alpha)
-    \]
-    are surjective for every $n \geq 0$.
-  
+All equalities between maps in $\mathcal{C}$ are understood in $\mathrm{h}\mathcal{C}$, where $F$ lives.
 
-Suppose that we have already constructed $X_n$ and $\eta_n \in F(X_n)$, which induce for each $\alpha \in A$ the group homomorphism
+\medskip
+\noindent\textbf{Construction of $X_0$ and $\eta_0$.}
+Let
+\[
+X_0:= X \coprod \Bigl(\coprod_{\alpha \in A, \, \gamma \in F(S_\alpha)}S_\alpha\Bigr).
+\]
+By hypothesis (a) the map
 \[
 \begin{matrix}
-    Q_n: & \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n) & \to & F(S_\alpha) \\
-    & f & \mapsto & F(f)(\eta_n)
+    B_0: & F(X_0) & \to & F(X)\times \Bigl(\prod_{\alpha \in A, \, \gamma \in F(S_\alpha)}F(S_\alpha)\Bigr) \\
+    & x & \mapsto & \bigl(F(i_X)(x),\, (F(i_{\alpha, \gamma})(x))_{\alpha, \gamma}\bigr)
 \end{matrix}
 \]
-Let $K_\alpha := \ker(Q_n)$ be the kernel of $Q_n$ for each $\alpha \in A$. We define $X_{n+1}$ to fit into the following pushout diagram in $\mathcal{C}$:
+is a bijection. Let $f_0 := i_X : X \to X_0$ be the inclusion and set
+$\eta_0:=B_0^{-1}\bigl((\eta , (\gamma)_{\alpha, \gamma})\bigr) \in F(X_0)$. Then
+\begin{align}\label{rel: A}
+(\eta , (\gamma)_{\alpha, \gamma})
+= B_0(\eta_0)=\bigl(F(i_X)(\eta_0), (F(i_{\alpha, \gamma})(\eta_0))_{\alpha, \gamma}\bigr),
+\end{align}
+so in particular $F(i_X)(\eta_0)=\eta$, i.e.\ $\eta_0$ lifts $\eta$.
+Consider the map induced by $F$ and $\eta_0$:
+\[
+\begin{matrix}
+    Q_0:&\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_0) & \to & F(S_\alpha)\\
+    &h & \mapsto & F(h)(\eta_0)
+\end{matrix}
+\]
+The map $Q_0$ is surjective. Indeed, let $\gamma \in F(S_\alpha)$; by \eqref{rel: A},
+\[
+Q_0(i_{\alpha, \gamma}) = F(i_{\alpha, \gamma})(\eta_0) = \gamma .
+\]
+
+\medskip
+\noindent\textbf{The inductive construction.}
+So far we have the thesis only for $X_0$. We build a sequence of objects $X_n$ in $\mathcal C$,
+maps $f_n: X_n \to X_{n+1}$ and elements $\eta_n \in F(X_n)$ with $F(f_n)(\eta_{n+1})=\eta_n$,
+such that the maps
+\[
+Q_n:\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n) \to F(S_\alpha), \qquad h\mapsto F(h)(\eta_n),
+\]
+are surjective for every $n \geq 0$.
+
+Suppose we have constructed $X_n$ and $\eta_n \in F(X_n)$. For each $\alpha \in A$ the map $Q_n$ is a group homomorphism, and we let
+$K_\alpha := \ker(Q_n)\subseteq \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n)$.
+Write
+\[
+W_n:=\coprod_{\alpha \in A, \, \gamma \in K_\alpha} S_\alpha ,
+\]
+with canonical inclusions $i_{\alpha,\gamma}: S_\alpha\to W_n$.
+We define $X_{n+1}$ to fit into the following pushout diagram in $\mathcal{C}$:
 \[
 \begin{tikzcd}[column sep=large, row sep=large]
-    \coprod_{\alpha \in A, \, \gamma \in K_\alpha} S_\alpha \arrow[r, "\epsilon"] \arrow[d, "\varphi_n"'] & \emptyset \arrow[d, "j_n"] \\
+    W_n \arrow[r, "\epsilon"] \arrow[d, "\varphi_n"'] & \emptyset \arrow[d, "k_n"] \\
     X_n \arrow[r, "f_n"'] & X_{n+1}
 \end{tikzcd}
 \]
-where $\varphi_n$ is the morphism induced by the representatives $\gamma : S_\alpha \to X_n$ (so that $\varphi_n \circ i_{\alpha, \gamma} = \gamma$), and $\epsilon$ is given by the counit $\epsilon_{\alpha, \gamma} : S_\alpha \to \emptyset$ on each summand.
+where $\varphi_n$ is the morphism induced by the representatives $\gamma : S_\alpha \to X_n$
+(so that $\varphi_n \circ i_{\alpha, \gamma} = \gamma$), and $\epsilon$ is given on each summand
+by the map $\epsilon_{\alpha, \gamma} : S_\alpha \to \emptyset$, so that $\epsilon\circ i_{\alpha,\gamma}=\epsilon_{\alpha,\gamma}$.
 
-Applying the contravariant functor $F$ to this pushout diagram, all arrows are reversed and, by hypothesis (a) (Mayer--Vietoris property), we obtain a pullback diagram of sets:
+\medskip
+\noindent\textbf{Step A: the Mayer--Vietoris map.}
+Applying the contravariant functor $F$ to the pushout diagram all arrows are reversed, and by functoriality we get a commutative square of sets
 \[
 \begin{tikzcd}[column sep=large, row sep=large]
-    F\Bigl(\coprod_{\alpha \in A, \, \gamma \in K_\alpha} S_\alpha\Bigr) & F(\emptyset) \arrow[l, "F(\epsilon)"'] \\
-    F(X_n) \arrow[u, "F(\varphi_n)"] & F(X_{n+1}) \arrow[l, "F(f_n)"] \arrow[u, "F(j_n)"']
+    F(W_n) & F(\emptyset) \arrow[l, "F(\epsilon)"'] \\
+    F(X_n) \arrow[u, "F(\varphi_n)"] & F(X_{n+1}) \arrow[l, "F(f_n)"] \arrow[u, "F(k_n)"']
 \end{tikzcd}
 \]
-By hypothesis (a), we have the canonical identifications $F(\emptyset) \cong \{*\}$ and 
+The fiber product of $F(X_n)\xrightarrow{F(\varphi_n)}F(W_n)\xleftarrow{F(\epsilon)}F(\emptyset)$ is
 \[
-\Phi_n : F\Bigl(\coprod_{\alpha \in A, \, \gamma \in K_\alpha} S_\alpha\Bigr) \xrightarrow{\;\sim\;} \prod_{\alpha \in A, \, \gamma \in K_\alpha} F(S_\alpha), \qquad y \longmapsto \bigl(F(i_{\alpha, \gamma})(y)\bigr)_{\alpha, \gamma}.
+F(X_n) \times_{F(W_n)} F(\emptyset)
+=\bigl\{(\xi, \zeta)\in F(X_n)\times F(\emptyset)\ :\ F(\varphi_n)(\xi)=F(\epsilon)(\zeta)\bigr\}.
 \]
-Setting $P_n := \prod_{\alpha \in A, \, \gamma \in K_\alpha} F(S_\alpha)$, the universal property of the pullback square above yields an explicit bijection
+By the commutativity of the square, the map
 \[
 \begin{matrix}
-    B_{n+1}: & F(X_{n+1}) & \to & F(X_n) \times_{P_n} F(\emptyset) \\
-    & x & \mapsto & \bigl(F(f_n)(x), \, F(j_n)(x)\bigr)
+    B_{n+1}: & F(X_{n+1}) & \to & F(X_n) \times_{F(W_n)} F(\emptyset) \\
+    & x & \mapsto & \bigl(F(f_n)(x), \, F(k_n)(x)\bigr)
 \end{matrix}
 \]
-where the fiber product $F(X_n) \times_{P_n} F(\emptyset)$ consists of all pairs $(\xi, *) \in F(X_n) \times F(\emptyset)$ satisfying the compatibility condition $\Phi_n\bigl(F(\varphi_n)(\xi)\bigr) = \Phi_n\bigl(F(\epsilon)(*)\bigr)$ in $P_n$, namely
-\[
-\bigl(F(\gamma)(\xi)\bigr)_{\alpha, \gamma} = \bigl(F(\epsilon_{\alpha, \gamma})(*)\bigr)_{\alpha, \gamma}.
-\]
-Here, $*$ denotes the unique element of $F(\emptyset) \cong \{*\}$, and $F(\epsilon_{\alpha, \gamma})(*) = e_\alpha$ is the identity \textcolor{red}{prova} element of the group $F(S_\alpha)$.
+is well defined, and by hypothesis (b), applied to the pushout above, it is \emph{surjective}.
+(It is not claimed to be injective: this is why $\eta_{n+1}$ below is a choice.)
 
-Now, consider the pair $(\eta_n, *) \in F(X_n) \times F(\emptyset)$. For every $\alpha \in A$ and every $\gamma \in K_\alpha = \ker(Q_n)$, we have
+\medskip
+\noindent\textbf{Step B: description of the fiber product.}
+By (a) (empty coproduct) we have $F(\emptyset)=\{*\}$, and by (a) the map
 \[
-F(\gamma)(\eta_n) = Q_n(\gamma) = e_\alpha = F(\epsilon_{\alpha, \gamma})(*).
+\Phi_n : F(W_n) \xrightarrow{\;\sim\;} \prod_{\alpha \in A, \, \gamma \in K_\alpha} F(S_\alpha), \qquad y \longmapsto \bigl(F(i_{\alpha, \gamma})(y)\bigr)_{\alpha, \gamma},
 \]
-Hence $(\eta_n, *)$ belongs to $F(X_n) \times_{P_n} F(\emptyset)$, and using the bijection $B_{n+1}$, we define $\eta_{n+1} := B_{n+1}^{-1}\bigl((\eta_n, *)\bigr) \in F(X_{n+1})$ lifting $\eta_n \in F(X_n)$. Indeed, $\eta_{n+1}$ satisfies
+is a bijection. Since $\Phi_n$ is injective, two elements $y,y'\in F(W_n)$ are equal if and only if
+$F(i_{\alpha,\gamma})(y)=F(i_{\alpha,\gamma})(y')$ for all $(\alpha,\gamma)$.
+For $\xi\in F(X_n)$, using functoriality, $\varphi_n\circ i_{\alpha,\gamma}=\gamma$ and $\epsilon\circ i_{\alpha,\gamma}=\epsilon_{\alpha,\gamma}$,
+\[
+F(i_{\alpha,\gamma})\bigl(F(\varphi_n)(\xi)\bigr)=F(\varphi_n\circ i_{\alpha,\gamma})(\xi)=F(\gamma)(\xi),
+\qquad
+F(i_{\alpha,\gamma})\bigl(F(\epsilon)(*)\bigr)=F(\epsilon_{\alpha,\gamma})(*)=e_\alpha ,
+\]
+where $e_\alpha$ is the identity element of the group $F(S_\alpha)$ (the image of $*\in F(\emptyset)$ under $F(\epsilon_{\alpha,\gamma})$). Hence
+\begin{equation}\label{rel: fpn}
+(\xi,*)\in F(X_n) \times_{F(W_n)} F(\emptyset)
+\iff
+F(\gamma)(\xi)=e_\alpha \quad\text{for every } \alpha\in A,\ \gamma\in K_\alpha .
+\end{equation}
+
+\medskip
+\noindent\textbf{Step C: construction of $\eta_{n+1}$.}
+Consider $(\eta_n,*)\in F(X_n)\times F(\emptyset)$. For every $\alpha\in A$ and $\gamma\in K_\alpha=\ker(Q_n)$ we have
+\[
+F(\gamma)(\eta_n)=Q_n(\gamma)=e_\alpha .
+\]
+By \eqref{rel: fpn}, $(\eta_n,*)$ belongs to $F(X_n) \times_{F(W_n)} F(\emptyset)$. Since $B_{n+1}$ is surjective, we can \emph{choose} an element $\eta_{n+1}\in F(X_{n+1})$ such that
 \begin{align}\label{rel: B}
-    (\eta_n, *) = B_{n+1}(\eta_{n+1}) = \bigl(F(f_n)(\eta_{n+1}), \, F(j_n)(\eta_{n+1})\bigr).
+    B_{n+1}(\eta_{n+1})=(\eta_n, *), \quad\text{i.e.}\quad \bigl(F(f_n)(\eta_{n+1}), \, F(k_n)(\eta_{n+1})\bigr)=(\eta_n,*).
 \end{align}
-In particular, $F(f_n)(\eta_{n+1}) = \eta_n$, which ensures compatibility between $Q_n$ and $Q_{n+1}$: for every $g \in \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n)$, using \eqref{rel: B} we obtain
+In particular
+\begin{equation}\label{rel: Bf}
+F(f_n)(\eta_{n+1})=\eta_n ,
+\end{equation}
+so $\eta_{n+1}$ lifts $\eta_n$. (The choice is not unique in general; any choice works, and we fix one for each $n$.)
+
+\medskip
+\noindent\textbf{Step D: compatibility of $Q_n$ and $Q_{n+1}$.}
+Let
+\[
+Q_{n+1}: \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_{n+1}) \to F(S_\alpha), \qquad h \mapsto F(h)(\eta_{n+1}).
+\]
+For every $g \in \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n)$, by contravariance $F(f_n\circ g)=F(g)\circ F(f_n)$, hence by \eqref{rel: Bf}
 \[
 Q_{n+1}(f_n \circ g) = F(f_n \circ g)(\eta_{n+1}) = F(g)\bigl(F(f_n)(\eta_{n+1})\bigr) = F(g)(\eta_n) = Q_n(g).
 \]
-In particular, this compatibility implies that the homomorphism
+Therefore $Q_{n+1}\circ (f_n)_*=Q_n$, where $(f_n)_*:\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n)\to \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_{n+1})$ is composition with $f_n$.
+
+\medskip
+\noindent\textbf{Step E: surjectivity of $Q_{n}$ for all $n$.}
+We argue by induction on $n$. The case $n=0$ is the surjectivity of $Q_0$ proved above. Assume $Q_n$ is surjective and let $\delta\in F(S_\alpha)$. Then there is $g\in \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n)$ with $Q_n(g)=\delta$, and by Step D
+\[
+Q_{n+1}(f_n\circ g)=Q_n(g)=\delta .
+\]
+So $Q_{n+1}$ is surjective.
+
+\bigskip
+\noindent\textbf{The colimit.}
+We now have the sequence
+\[
+X_0 \xrightarrow{f_0} X_1 \xrightarrow{f_1} X_2 \xrightarrow{f_2} \cdots
+\]
+and we let $X':=\operatorname{colim}_n X_n$ be its colimit in $\mathcal{C}$, with structure maps $j_n : X_n \to X'$ satisfying
+\begin{equation}\label{rel: j}
+j_{n+1}\circ f_n = j_n \qquad \text{in } \mathrm{h}\mathcal{C}\quad\text{for every } n\geq 0.
+\end{equation}
+We also set $f:=j_0\circ i_X : X \to X'$.
+
+\medskip
+\noindent\textbf{Step 0: $X'$ is a pushout.}
+We show that $X'$ sits in a pushout square, so that hypothesis (b) applies.
+
+Let
+\[
+Y:=\coprod_{n\geq 0}X_n, \qquad \iota_n : X_n \to Y \ \text{ the canonical inclusions}.
+\]
+Let $s:Y\to Y$ be the map determined (by the universal property of the coproduct) by
+\begin{equation}\label{rel: s}
+s\circ\iota_n=\iota_{n+1}\circ f_n \qquad \text{for every } n\geq 0,
+\end{equation}
+that is, such that the following squares commute:
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+    X_n \arrow[r, "f_n"] \arrow[d, "\iota_n"'] & X_{n+1} \arrow[d, "\iota_{n+1}"] \\
+    Y \arrow[r, "s"'] & Y
+\end{tikzcd}
+\]
+Let $\kappa_1,\kappa_2 : Y\to Y\coprod Y$ be the two canonical inclusions, and let
+$\nabla,\ (\mathrm{id},s) : Y\coprod Y\to Y$ be the maps determined by
+\[
+\nabla\circ\kappa_1=\nabla\circ\kappa_2=\mathrm{id},
+\qquad
+(\mathrm{id},s)\circ\kappa_1=\mathrm{id},\quad (\mathrm{id},s)\circ\kappa_2=s .
+\]
+Finally, let $p:Y\to X'$ be the map determined by
+\begin{equation}\label{rel: p}
+p\circ\iota_n=j_n \qquad\text{for every } n\geq 0.
+\end{equation}
+
+\smallskip
+\noindent\emph{(i) The square commutes.}
+By \eqref{rel: p}, \eqref{rel: s} and \eqref{rel: j}, for every $n\geq 0$,
+\[
+p\circ s\circ\iota_n
+= p\circ\iota_{n+1}\circ f_n
+= j_{n+1}\circ f_n
+= j_n
+= p\circ\iota_n ,
+\]
+so, by the universal property of the coproduct $Y$,
+\begin{equation}\label{rel: ps}
+p\circ s = p \qquad \text{in } \mathrm{h}\mathcal{C}.
+\end{equation}
+Hence
+\[
+p\circ(\mathrm{id},s)\circ\kappa_1 = p = p\circ\nabla\circ\kappa_1,
+\qquad
+p\circ(\mathrm{id},s)\circ\kappa_2 = p\circ s = p = p\circ\nabla\circ\kappa_2 ,
+\]
+and by the universal property of $Y\coprod Y$ we get $p\circ(\mathrm{id},s)=p\circ\nabla$, i.e.\ the square
+\begin{equation}\label{rel: tel}
+\begin{tikzcd}[column sep=large, row sep=large]
+    Y \coprod Y \arrow[r, "{(\mathrm{id},\, s)}"] \arrow[d, "\nabla"'] & Y \arrow[d, "p"] \\
+    Y \arrow[r, "p"'] & X'
+\end{tikzcd}
+\end{equation}
+commutes in $\mathrm{h}\mathcal{C}$.
+
+\smallskip
+\noindent\emph{(ii) The square is a pushout.}
+Let $Z\in\mathcal{C}$. By the universal property of the pushout, a map out of the pushout of $Y \xleftarrow{\nabla} Y\coprod Y \xrightarrow{(\mathrm{id},s)} Y$ to $Z$ is a pair of maps $a,b: Y\to Z$ with $a\circ\nabla=b\circ(\mathrm{id},s)$. Composing with $\kappa_1$ and $\kappa_2$ this condition reads $a=b$ and $a=b\circ s$, so it is the same as a single map $g:Y\to Z$ with $g\circ s=g$. By the universal property of the coproduct, such a $g$ is the same as a family of maps $g_n:X_n\to Z$ (with $g_n=g\circ\iota_n$), and by \eqref{rel: s} the condition $g\circ s=g$ reads
+\[
+g_{n+1}\circ f_n = g\circ s\circ\iota_n = g\circ\iota_n = g_n \qquad\text{for every } n\geq 0 .
+\]
+This is exactly a family of maps compatible with the $f_n$, which by the universal property of the colimit is the same as a map $X'\to Z$. Hence $X'$, together with $p$, has the universal property of the pushout of \eqref{rel: tel}, and \eqref{rel: tel} is a pushout square in $\mathcal{C}$. (In other words, the sequential colimit is the coequalizer of $\mathrm{id}$ and $s$ on $Y$, written as a pushout.)
+
+\medskip
+\noindent\textbf{Step 1: the Mayer--Vietoris map $B'$.}
+Applying the contravariant functor $F$ to \eqref{rel: tel} all arrows are reversed, and we get a commutative square of sets
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+    F(X') \arrow[r, "F(p)"] \arrow[d, "F(p)"'] & F(Y) \arrow[d, "{F((\mathrm{id},s))}"] \\
+    F(Y) \arrow[r, "F(\nabla)"'] & F(Y \coprod Y)
+\end{tikzcd}
+\]
+By hypothesis (b), applied to the pushout square \eqref{rel: tel}, the induced map to the fiber product is surjective:
 \[
 \begin{matrix}
-    Q_{n+1}: & \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_{n+1}) & \to & F(S_\alpha) \\
-    & h & \mapsto & F(h)(\eta_{n+1})
+    B': & F(X') & \to & F(Y) \times_{F(Y \coprod Y)} F(Y) \\
+    & x & \mapsto & (F(p)(x), F(p)(x))
 \end{matrix}
 \]
-remains surjective for every $\alpha \in A$. Indeed, proceeding by induction on $n$, the base case $n = 0$ holds since $Q_0$ is surjective. Assuming $Q_n$ is surjective, for any element $\delta \in F(S_\alpha)$ there exists a morphism $g \in \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_n)$ such that $Q_n(g) = \delta$. Considering the composite morphism $h := f_n \circ g \in \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X_{n+1})$, we obtain
+Here the fiber product consists of the pairs $(y,y')\in F(Y)\times F(Y)$ such that
+\begin{equation}\label{rel: fp}
+F(\nabla)(y)=F((\mathrm{id},s))(y').
+\end{equation}
+(The first $y$ is the element of the bottom-left copy of $F(Y)$, the second $y'$ the element of the top-right one.)
+
+\medskip
+\noindent\textbf{Step 2: the identifications given by additivity.}
+By hypothesis (a) the maps
 \[
-Q_{n+1}(f_n \circ g) = Q_n(g) = \delta,
+\Phi_Y : F(Y) \xrightarrow{\;\sim\;} \prod_{n\geq 0} F(X_n), \quad y\mapsto \bigl(F(\iota_n)(y)\bigr)_n,
+\qquad
+\Psi : F(Y \coprod Y) \xrightarrow{\;\sim\;} F(Y)\times F(Y), \quad z\mapsto \bigl(F(\kappa_1)(z), F(\kappa_2)(z)\bigr)
 \]
-which proves that $Q_{n+1}$ is surjective as well.
-Now we have a diagram and we can consider $X':=\operatorname{colim}_n X_n$.....
+are bijections. We compute the two maps appearing in \eqref{rel: fp} through $\Psi$. For $y,y'\in F(Y)$, by functoriality,
+\begin{align*}
+\Psi\bigl(F(\nabla)(y)\bigr) &= \bigl(F(\nabla\circ\kappa_1)(y),\, F(\nabla\circ\kappa_2)(y)\bigr) = (y,\, y),\\
+\Psi\bigl(F((\mathrm{id},s))(y')\bigr) &= \bigl(F((\mathrm{id},s)\circ\kappa_1)(y'),\, F((\mathrm{id},s)\circ\kappa_2)(y')\bigr) = \bigl(y',\, F(s)(y')\bigr).
+\end{align*}
+Moreover, for $y'\in F(Y)$ and every $n\geq 0$, by \eqref{rel: s} and contravariance,
+\[
+F(\iota_n)\bigl(F(s)(y')\bigr)=F(s\circ\iota_n)(y') = F(\iota_{n+1}\circ f_n)(y') = F(f_n)\bigl(F(\iota_{n+1})(y')\bigr).
+\]
+Hence, writing $\Phi_Y(y')=(x_n)_n$, we get
+\begin{equation}\label{rel: Fs}
+\Phi_Y\bigl(F(s)(y')\bigr) = \bigl(F(f_n)(x_{n+1})\bigr)_{n\geq 0}.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 3: description of the fiber product.}
+Since $\Psi$ is injective, condition \eqref{rel: fp} is equivalent to
+\[
+(y,y)=\bigl(y',F(s)(y')\bigr),
+\]
+that is, $y=y'$ and $y=F(s)(y)$. Writing $\Phi_Y(y)=(x_n)_n$ and using \eqref{rel: Fs} and the injectivity of $\Phi_Y$, this is equivalent to
+\begin{align}\label{rel: C}
+x_n = F(f_n)(x_{n+1}) \qquad \text{for every } n\geq 0.
+\end{align}
+So $(y,y')$ lies in the fiber product if and only if $y=y'$ and $\Phi_Y(y)=(x_n)_n$ satisfies \eqref{rel: C}.
+
+\medskip
+\noindent\textbf{Step 4: construction of $\eta'$.}
+Let $y:=\Phi_Y^{-1}\bigl((\eta_n)_{n\geq 0}\bigr)\in F(Y)$, i.e.\ the unique element with $F(\iota_n)(y)=\eta_n$ for all $n$.
+By \eqref{rel: Bf} we have $F(f_n)(\eta_{n+1})=\eta_n$ for every $n$, so $(\eta_n)_n$ satisfies \eqref{rel: C}. By Step 3, the pair $(y,y)$ belongs to the fiber product.
+By the surjectivity of $B'$ there exists $\eta'\in F(X')$ with $B'(\eta')=(y,y)$, that is
+\[
+F(p)(\eta')=y .
+\]
+Applying $F(\iota_n)$ to both sides, for every $n\geq 0$ we obtain
+\begin{align}\label{rel: D}
+F(j_n)(\eta') = F(\iota_n)\bigl(F(p)(\eta')\bigr) = F(\iota_n)(y) = \eta_n ,
+\end{align}
+where we used $F(j_n)=F(p\circ\iota_n)=F(\iota_n)\circ F(p)$.
+
+\medskip
+\noindent\textbf{Step 5: $\eta'$ lifts $\eta$.}
+Since $f=j_0\circ i_X$, we have $F(f)=F(i_X)\circ F(j_0)$. Using \eqref{rel: D} with $n=0$ and \eqref{rel: A},
+\[
+F(f)(\eta')=F(i_X)\bigl(F(j_0)(\eta')\bigr)=F(i_X)(\eta_0)=\eta .
+\]
+So $\eta'\in F(X')$ lifts $\eta\in F(X)$ along $f: X\to X'$.
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+    X \arrow[r, "i_X"] \arrow[rr, bend left=30, "f"] & X_0 \arrow[r, "j_0"] & X'
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=large, row sep=large]
+    F(X') \arrow[r, "F(j_0)"] \arrow[rr, bend left=30, "F(f)"] & F(X_0) \arrow[r, "F(i_X)"] & F(X)
+\end{tikzcd}
+\]
+
+% TODO: surjectivity and injectivity of Q' : Hom(S_alpha, X') -> F(S_alpha), h |-> F(h)(eta').
 \end{proof}
 \end{lemm}
