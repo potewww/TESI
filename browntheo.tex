@@ -203,7 +203,19 @@ F(i_{\alpha,\gamma})\bigl(F(\varphi_n)(\xi)\bigr)=F(\varphi_n\circ i_{\alpha,\ga
 \qquad
 F(i_{\alpha,\gamma})\bigl(F(\epsilon)(*)\bigr)=F(\epsilon_{\alpha,\gamma})(*)=e_\alpha ,
 \]
-where $e_\alpha$ is the identity element of the group $F(S_\alpha)$ (the image of $*\in F(\emptyset)$ under $F(\epsilon_{\alpha,\gamma})$). Hence
+where $e_\alpha$ is the identity element of the group $F(S_\alpha)$ (the image of $*\in F(\emptyset)$ under $F(\epsilon_{\alpha,\gamma})$).
+Hence\footnote{\emph{Proof of \eqref{rel: fpn}.}
+By definition, $(\xi,*)$ lies in the fiber product if and only if
+$F(\varphi_n)(\xi)=F(\epsilon)(*)$ in $F(W_n)$.
+Since $\Phi_n$ is injective, this holds if and only if
+$\Phi_n\bigl(F(\varphi_n)(\xi)\bigr)=\Phi_n\bigl(F(\epsilon)(*)\bigr)$ in $\prod_{\alpha,\gamma}F(S_\alpha)$,
+that is, if and only if for every $\alpha\in A$ and $\gamma\in K_\alpha$
+\[
+F(i_{\alpha,\gamma})\bigl(F(\varphi_n)(\xi)\bigr)=F(i_{\alpha,\gamma})\bigl(F(\epsilon)(*)\bigr).
+\]
+By contravariance, $F(i_{\alpha,\gamma})\circ F(\varphi_n)=F(\varphi_n\circ i_{\alpha,\gamma})=F(\gamma)$, so the left-hand side equals $F(\gamma)(\xi)$.
+Similarly $F(i_{\alpha,\gamma})\circ F(\epsilon)=F(\epsilon\circ i_{\alpha,\gamma})=F(\epsilon_{\alpha,\gamma})$, so the right-hand side equals $F(\epsilon_{\alpha,\gamma})(*)=e_\alpha$.
+Hence the condition is equivalent to $F(\gamma)(\xi)=e_\alpha$ for every $\alpha\in A$ and $\gamma\in K_\alpha$, which is \eqref{rel: fpn}.}
 \begin{equation}\label{rel: fpn}
 (\xi,*)\in F(X_n) \times_{F(W_n)} F(\emptyset)
 \iff
@@ -353,7 +365,8 @@ F(\nabla)(y)=F((\mathrm{id},s))(y').
 By hypothesis (a) the maps
 \[
 \Phi_Y : F(Y) \xrightarrow{\;\sim\;} \prod_{n\geq 0} F(X_n), \quad y\mapsto \bigl(F(\iota_n)(y)\bigr)_n,
-\qquad
+\]
+\[
 \Psi : F(Y \coprod Y) \xrightarrow{\;\sim\;} F(Y)\times F(Y), \quad z\mapsto \bigl(F(\kappa_1)(z), F(\kappa_2)(z)\bigr)
 \]
 are bijections. We compute the two maps appearing in \eqref{rel: fp} through $\Psi$. For $y,y'\in F(Y)$, by functoriality,
@@ -361,11 +374,13 @@ are bijections. We compute the two maps appearing in \eqref{rel: fp} through $\P
 \Psi\bigl(F(\nabla)(y)\bigr) &= \bigl(F(\nabla\circ\kappa_1)(y),\, F(\nabla\circ\kappa_2)(y)\bigr) = (y,\, y),\\
 \Psi\bigl(F((\mathrm{id},s))(y')\bigr) &= \bigl(F((\mathrm{id},s)\circ\kappa_1)(y'),\, F((\mathrm{id},s)\circ\kappa_2)(y')\bigr) = \bigl(y',\, F(s)(y')\bigr).
 \end{align*}
-Moreover, for $y'\in F(Y)$ and every $n\geq 0$, by \eqref{rel: s} and contravariance,
+Moreover, let $y'\in F(Y)$ and write $\Phi_Y(y')=(x_n)_n$, i.e.\ $x_m=F(\iota_m)(y')$ for every $m\geq 0$.
+By definition of $\Phi_Y$, the $n$-th component of $\Phi_Y\bigl(F(s)(y')\bigr)$ is $F(\iota_n)\bigl(F(s)(y')\bigr)$.
+By contravariance, $F(\iota_n)\circ F(s)=F(s\circ\iota_n)$ and $F(\iota_{n+1}\circ f_n)=F(f_n)\circ F(\iota_{n+1})$, so by \eqref{rel: s}
 \[
-F(\iota_n)\bigl(F(s)(y')\bigr)=F(s\circ\iota_n)(y') = F(\iota_{n+1}\circ f_n)(y') = F(f_n)\bigl(F(\iota_{n+1})(y')\bigr).
+F(\iota_n)\bigl(F(s)(y')\bigr)=F(s\circ\iota_n)(y') = F(\iota_{n+1}\circ f_n)(y') = F(f_n)\bigl(F(\iota_{n+1})(y')\bigr)=F(f_n)(x_{n+1}).
 \]
-Hence, writing $\Phi_Y(y')=(x_n)_n$, we get
+Since this holds for every $n\geq 0$, we get
 \begin{equation}\label{rel: Fs}
 \Phi_Y\bigl(F(s)(y')\bigr) = \bigl(F(f_n)(x_{n+1})\bigr)_{n\geq 0}.
 \end{equation}
@@ -413,6 +428,86 @@ So $\eta'\in F(X')$ lifts $\eta\in F(X)$ along $f: X\to X'$.
 \end{tikzcd}
 \]
 
-% TODO: surjectivity and injectivity of Q' : Hom(S_alpha, X') -> F(S_alpha), h |-> F(h)(eta').
+\medskip
+\noindent\textbf{Step 6: $\eta'$ has the required property.}
+We claim that $\eta'$ satisfies the condition in $(*')$. Fix an index $\alpha\in A$ and consider
+\[
+\begin{matrix}
+    \psi: & \operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X') & \to & F(S_\alpha)\\
+    & h & \mapsto & F(h)(\eta').
+\end{matrix}
+\]
+We must show that $\psi$ is bijective.
+
+\smallskip
+\noindent\emph{(i) $\psi$ is a group homomorphism.}
+By assumption $(i)$, $S_\alpha$ is a cogroup object in $\mathrm{h}\mathcal{C}$, with comultiplication $\mu: S_\alpha\to S_\alpha\coprod S_\alpha$. The group structure on $\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, Z)$ is given by
+\[
+h_1+h_2:=(h_1,h_2)\circ\mu ,
+\]
+where $(h_1,h_2):S_\alpha\coprod S_\alpha\to Z$ is the map with $(h_1,h_2)\circ\kappa_r=h_r$ ($r=1,2$), and the group structure on $F(S_\alpha)$ is the one induced by $\mu$ via the bijection of (a), $\Psi_\alpha:F(S_\alpha\coprod S_\alpha)\xrightarrow{\sim}F(S_\alpha)\times F(S_\alpha)$, namely
+\[
+a\cdot b:=F(\mu)\bigl(\Psi_\alpha^{-1}(a,b)\bigr).
+\]
+Let $h_1,h_2\in\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X')$ and set $z:=F((h_1,h_2))(\eta')\in F(S_\alpha\coprod S_\alpha)$. Then
+\[
+\Psi_\alpha(z)=\bigl(F(\kappa_1)(z),F(\kappa_2)(z)\bigr)
+=\bigl(F((h_1,h_2)\circ\kappa_1)(\eta'),\,F((h_1,h_2)\circ\kappa_2)(\eta')\bigr)=\bigl(\psi(h_1),\psi(h_2)\bigr),
+\]
+hence, by contravariance,
+\[
+\psi(h_1+h_2)=F\bigl((h_1,h_2)\circ\mu\bigr)(\eta')=F(\mu)\bigl(F((h_1,h_2))(\eta')\bigr)=F(\mu)(z)=\psi(h_1)\cdot\psi(h_2).
+\]
+So $\psi$ is a group homomorphism. (The same computation shows that each $Q_n$ is a homomorphism.)
+
+\smallskip
+\noindent\emph{(ii) $\psi$ is surjective.}
+Let $\delta\in F(S_\alpha)$. Since $Q_0$ is surjective, there is $g\in\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha,X_0)$ with $Q_0(g)=F(g)(\eta_0)=\delta$. Using \eqref{rel: D} with $n=0$ and contravariance,
+\[
+\psi(j_0\circ g)=F(j_0\circ g)(\eta')=F(g)\bigl(F(j_0)(\eta')\bigr)=F(g)(\eta_0)=Q_0(g)=\delta .
+\]
+Hence $\psi$ is surjective (it factors $Q_0$ through $(j_0)_*$).
+
+\smallskip
+\noindent\emph{(iii) $\psi$ is injective.}
+Since $\psi$ is a group homomorphism, it suffices to show that $\ker(\psi)$ is trivial. Let $g\in\ker(\psi)$, i.e.\ $g:S_\alpha\to X'$ with $F(g)(\eta')=e_\alpha$.
+
+\emph{Step 6.1: $g$ factors through some $X_n$.}
+By assumption $(ii)$, $S_\alpha$ is compact, and $X'=\operatorname{colim}_n X_n$ is a sequential colimit. Hence there are $n\geq0$ and $\bar g:S_\alpha\to X_n$ such that
+\begin{equation}\label{rel: fact}
+g=j_n\circ\bar g \qquad\text{in } \mathrm{h}\mathcal{C}.
+\end{equation}
+
+\emph{Step 6.2: $\bar g$ lies in the kernel of $Q_n$.}
+By \eqref{rel: D}, \eqref{rel: fact} and contravariance,
+\[
+Q_n(\bar g)=F(\bar g)(\eta_n)=F(\bar g)\bigl(F(j_n)(\eta')\bigr)=F(j_n\circ\bar g)(\eta')=F(g)(\eta')=e_\alpha .
+\]
+So $\bar g\in K_\alpha=\ker(Q_n)$, i.e.\ $(\alpha,\bar g)$ is an index of the coproduct $W_n$.
+
+\emph{Step 6.3: $f_n\circ\bar g$ is null.}
+By the construction of $X_{n+1}$ (the pushout square defining it), with $\gamma=\bar g$,
+\[
+f_n\circ\bar g
+= f_n\circ\varphi_n\circ i_{\alpha,\bar g}
+= k_n\circ\epsilon\circ i_{\alpha,\bar g}
+= k_n\circ\epsilon_{\alpha,\bar g},
+\]
+where we used $\varphi_n\circ i_{\alpha,\bar g}=\bar g$, the commutativity of the square, and $\epsilon\circ i_{\alpha,\bar g}=\epsilon_{\alpha,\bar g}$. Thus $f_n\circ\bar g$ factors as
+\[
+S_\alpha\xrightarrow{\ \epsilon_{\alpha,\bar g}\ }\emptyset\xrightarrow{\ k_n\ }X_{n+1},
+\]
+through the zero object $\emptyset$, hence it is the zero (unit) element of the group $\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha,X_{n+1})$.
+
+\emph{Step 6.4: conclusion.}
+By \eqref{rel: j}, \eqref{rel: fact} and Step 6.3,
+\[
+g=j_n\circ\bar g=j_{n+1}\circ f_n\circ\bar g=j_{n+1}\circ 0=0 ,
+\]
+the unit element of $\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha,X')$. Hence $\ker(\psi)$ is trivial and $\psi$ is injective.
+
+\smallskip
+By (ii) and (iii), $\psi:\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha,X')\to F(S_\alpha)$ is bijective for every $\alpha\in A$. Together with Step 5 ($\eta'$ lifts $\eta$ along $f:X\to X'$), this proves $(*')$.
+
 \end{proof}
 \end{lemm}
