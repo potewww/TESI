@@ -39,16 +39,195 @@ Then a functor $F : \mathrm{h}\mathcal{C}^{\mathrm{op}} \to \mathrm{Set}$ is rep
     $\{S_\alpha\}$ if necessary, we may assume that this collection is stable
     under the formation of suspensions.
 
-    We first prove the following:
-    \begin{enumerate}[label={$(*)$}, leftmargin=3em, itemsep=0pt]
+    We prove the following in the following lemmas:
+    \begin{itemize}[label={$(*)$}, leftmargin=3em, itemsep=0pt]
         \item Let $f \colon C \to C'$ be a morphism in $C$ such that the
         induced map
         $Hom_{hC}(S_\alpha, C) \to Hom_{hC}(S_\alpha, C')$
         is an isomorphism, for every index $\alpha$. Then $f$ is an
         equivalence in $C$.
-    \end{enumerate}
+    
+    \item[$(*')$]
+    Let $X \in \mathcal{C}$ and let $\eta \in F(X)$.
+    Then there exists a map $f : X \to X'$ in $\mathcal{C}$ and an
+    object $\eta' \in F(X')$ lifting $\eta$ with the following property:
+    for every index $\alpha \in A$, $\eta'$ induces a bijection
+    $\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X') \to F(S_\alpha)$.
+\end{itemize}
+We can apply $(*')$ with $X=\emptyset$ and for
+$* \in F(\emptyset) =\{*  \}$ there exists
+$f:\emptyset \to X'$ and an $\eta' \in X'$
+lifiting $*$  such that the Map
+\[
+\begin{matrix}
+    Q_{\eta'}:&
+\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X') &  \to & F(S_\alpha)
+\\
+&h & \mapsto & F(h)(\eta')
+\end{matrix}
+\]
+is a bijection for each $\alpha$.
+We want to prove that $F$ is represented by the couple $(X', \eta')$,
+which means that
+\[
+\begin{matrix}
+    \theta: &\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(Y,X') & \to & F(Y)
+    \\
+    & h & \mapsto & F(h)(\eta')
+\end{matrix}
+\]
+is a bijection for any $Y \in Ob(\operatorname{Hom}_{\mathrm{h}\mathcal{C}})$.
+\noindent \textit{Surjectivity.} Let $\eta'' \in F(Y)$. Denote by
+$i_{X'} \colon X' \to X' \amalg Y$ and $i_Y \colon Y \to X' \amalg Y$ the
+canonical inclusions of the coproduct. By assumption (b), the canonical map
+\[
+  F(X' \amalg Y) \xrightarrow{\;(F(i_{X'}),\,F(i_Y))\;} F(X') \times F(Y)
+\]
+is a bijection, so the pair $(\eta', \eta'')$ determines a (unique) element of
+$F(X' \amalg Y)$, which we still denote by $(\eta', \eta'')$.\footnote{We can do
+this since $(\eta', \eta'') \in F(X') \times F(Y) \simeq F(X' \amalg Y)$.}
 
-    % ... dimostrazione di (*) ...
+We apply $(*')$ to the object $X' \amalg Y$ and to the element $(\eta', \eta'')$.
+We obtain a morphism
+\[
+  u \colon X' \amalg Y \to Z \quad \text{in } h\mathcal{C}
+\]
+and an element $\overline{\eta} \in F(Z)$ lifting $(\eta', \eta'')$, that is,
+\[
+  F(u)(\overline{\eta}) = (\eta', \eta'') \in F(X' \amalg Y),
+\]
+such that, for every index $\alpha$, the map
+\[
+  \mathrm{Hom}_{h\mathcal{C}}(S_\alpha, Z) \to F(S_\alpha), \qquad
+  h \mapsto F(h)(\overline{\eta}),
+\]
+is a bijection.
+
+Define $g := u \circ i_{X'} \colon X' \to Z$ and $k := u \circ i_Y \colon Y \to Z$.
+Since $F(i_{X'}) \circ F(u) = F(u \circ i_{X'}) = F(g)$ and
+$F(i_Y) \circ F(u) = F(k)$, the lifting condition says exactly that
+\[
+  F(g)(\overline{\eta}) = \eta' \in F(X'), \qquad
+  F(k)(\overline{\eta}) = \eta'' \in F(Y).
+\]
+
+Fix an index $\alpha$. Consider the diagram
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+  \mathrm{Map}_{h\mathcal{C}}(S_\alpha, X') \arrow[rr, "g \circ -"] \arrow[dr, "{f \mapsto F(f)(\eta')}"'] & &
+  \mathrm{Map}_{h\mathcal{C}}(S_\alpha, Z) \arrow[dl, "{h \mapsto F(h)(\overline{\eta})}"] \\
+  & F(S_\alpha) &
+\end{tikzcd}
+\]
+It commutes. Indeed, let $f \colon S_\alpha \to X'$ be a morphism in
+$h\mathcal{C}$. Along the top and then the right-hand arrow, $f$ is sent to
+$F(g \circ f)(\overline{\eta})$, while along the left-hand arrow it is sent to
+$F(f)(\eta')$. Since $F$ is contravariant, $F(g \circ f) = F(f) \circ F(g)$, so
+\[
+  F(g \circ f)(\overline{\eta})
+  = F(f)\bigl(F(g)(\overline{\eta})\bigr)
+  = F(f)(\eta').
+\]
+
+The left-hand arrow is bijective by the choice of $\eta'$, and the right-hand
+arrow is bijective by $(*')$. By the two-out-of-three property, the horizontal
+arrow $g \circ -$ is a bijection for every $\alpha$. Invoking $(*)$, we deduce
+that $g \colon X' \to Z$ is an equivalence, i.e.\ an isomorphism in
+$h\mathcal{C}$. Let $g^{-1} \colon Z \to X'$ be its inverse and set
+\[
+  s := g^{-1} \circ k \colon Y \to X'.
+\]
+Since $F(g)$ is a bijection with $F(g)(\overline{\eta}) = \eta'$, we have
+$F(g^{-1})(\eta') = \overline{\eta}$, hence
+\[
+  \theta(s)=F(s)(\eta') = F(k)\bigl(F(g^{-1})(\eta')\bigr) = F(k)(\overline{\eta}) = \eta''.
+\]
+Thus $s$ is a preimage of $\eta''$ under $\theta$, and $\theta$ is surjective.
+\\
+\textit{Injective}.
+\noindent \textit{Injectivity.} Let $f, g \colon Y \to X'$ be morphisms in
+$h\mathcal{C}$ with $\theta(f) = \theta(g)$, that is,
+\[
+  F(f)(\eta') = F(g)(\eta') =: \zeta \in F(Y).
+\]
+We must show that $f = g$ in $\mathrm{Hom}_{h\mathcal{C}}(Y, X')$.
+
+Let $\nabla = (\mathrm{id}_Y, \mathrm{id}_Y) \colon Y \amalg Y \to Y$ be the fold map
+and form the pushout diagram
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+  Y \amalg Y \arrow[r, "{(f,g)}"] \arrow[d, "\nabla"'] \arrow[dr, phantom, "\lrcorner", very near end] & X' \arrow[d, "p"] \\
+  Y \arrow[r, "q"'] & Z
+\end{tikzcd}
+\]
+with $p \colon X' \to Z$ and $q \colon Y \to Z$. Commutativity of the square gives
+\[
+  p \circ f = q = p \circ g \quad \text{in } h\mathcal{C}.
+\]
+
+\noindent \textit{Lifting $\eta'$ to $Z$.} Let $i_1, i_2 \colon Y \to Y \amalg Y$ be the
+canonical inclusions. By assumption (b), $F(Y \amalg Y) \simeq F(Y) \times F(Y)$ via
+$(F(i_1), F(i_2))$, and under this identification
+\[
+  F\bigl((f,g)\bigr)(\eta') = \bigl(F(f)(\eta'),\, F(g)(\eta')\bigr) = (\zeta, \zeta)
+  = F(\nabla)(\zeta).
+\]
+So the pair $(\eta', \zeta) \in F(X') \times F(Y)$ is compatible over $F(Y \amalg Y)$.
+Since $F$ carries pushout squares to weak pullbacks (assumption (b)), there is an element
+$\overline{\eta} \in F(Z)$ with
+\[
+  F(p)(\overline{\eta}) = \eta' \in F(X'), \qquad F(q)(\overline{\eta}) = \zeta \in F(Y).
+\]
+
+\noindent \textit{Applying $(*')$.} Apply $(*')$ to the object $Z$ and the element
+$\overline{\eta}$. We obtain a morphism $r \colon Z \to Z'$ in $h\mathcal{C}$ and an
+element $\overline{\eta}' \in F(Z')$ lifting $\overline{\eta}$, i.e.
+\[
+  F(r)(\overline{\eta}') = \overline{\eta} \in F(Z),
+\]
+such that, for every index $\alpha$, the map
+\[
+  \mathrm{Hom}_{h\mathcal{C}}(S_\alpha, Z') \to F(S_\alpha), \qquad
+  \psi \mapsto F(\psi)(\overline{\eta}'),
+\]
+is a bijection. Set
+\[
+  h := r \circ p \colon X' \to Z'.
+\]
+Then
+\[
+  F(h)(\overline{\eta}') = F(p)\bigl(F(r)(\overline{\eta}')\bigr)
+  = F(p)(\overline{\eta}) = \eta'.
+\]
+
+\noindent \textit{The map $h$ is an equivalence.} Fix an index $\alpha$ and consider
+the diagram
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+  \mathrm{Map}_{h\mathcal{C}}(S_\alpha, X') \arrow[rr, "h \circ -"] \arrow[dr, "{\varphi \mapsto F(\varphi)(\eta')}"'] & &
+  \mathrm{Map}_{h\mathcal{C}}(S_\alpha, Z') \arrow[dl, "{\psi \mapsto F(\psi)(\overline{\eta}')}"] \\
+  & F(S_\alpha) &
+\end{tikzcd}
+\]
+It commutes: for $\varphi \colon S_\alpha \to X'$, by contravariance of $F$,
+\[
+  F(h \circ \varphi)(\overline{\eta}')
+  = F(\varphi)\bigl(F(h)(\overline{\eta}')\bigr)
+  = F(\varphi)(\eta').
+\]
+The left-hand arrow is bijective by the choice of $\eta'$, and the right-hand arrow
+is bijective by $(*')$. By the two-out-of-three property, $h \circ -$ is a bijection
+for every $\alpha$, and therefore $(*)$ guarantees that $h \colon X' \to Z'$ is an
+equivalence in $\mathcal{C}$. In particular, $h$ is an isomorphism in $h\mathcal{C}$.
+
+\noindent \textit{Conclusion.} Using $p \circ f = q = p \circ g$, we get
+\[
+  h \circ f = r \circ p \circ f = r \circ q = r \circ p \circ g = h \circ g
+  \quad \text{in } h\mathcal{C}.
+\]
+Since $h$ is an isomorphism in $h\mathcal{C}$, it is in particular a monomorphism, so
+$f = g$, i.e.\ $f$ and $g$ are homotopic and represent the same element of
+$\mathrm{Hom}_{h\mathcal{C}}(Y, X')$. Hence $\theta$ is injective. \qed
 \end{proof}
 QUESTI sono lemmi che sono mostrati dentro la dimostrazione.
 \begin{lemm}
@@ -102,6 +281,7 @@ Now suppose that $F$ is a functor satisfying conditions $(a)$ and $(b)$. We will
     for every index $\alpha \in A$, $\eta'$ induces a bijection
     $\operatorname{Hom}_{\mathrm{h}\mathcal{C}}(S_\alpha, X') \to F(S_\alpha)$.
 \end{itemize}
+
 \begin{proof}
 All equalities between maps in $\mathcal{C}$ are understood in $\mathrm{h}\mathcal{C}$, where $F$ lives.
 
