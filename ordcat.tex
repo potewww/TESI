@@ -1,0 +1,546 @@
+% Prerequisites from ordinary category theory (English version).
+% Required packages: amsmath, amssymb, amsthm (for proof), tikz-cd.
+% Required environments: defi, prop, rema, exam, lemma (and proof).
+% Conventions: \prod, \coprod are used for (co)products in an arbitrary
+% category; \times, \sqcup (and \prod, \bigsqcup for families) are used in
+% \mathbf{Set} and other categories where these operations are known.
+
+\subsection{Categories and functors}
+
+\subsubsection{Categories}
+
+\begin{defi}
+A \emph{category} $\mathcal{C}$ consists of the following data:
+\begin{itemize}
+  \item a class $\mathrm{Ob}(\mathcal{C})$ of \emph{objects};
+  \item for every pair of objects $X,Y$ a set $\mathrm{Hom}_{\mathcal{C}}(X,Y)$ of \emph{morphisms} from $X$ to $Y$; we write $f\colon X\to Y$ for $f\in\mathrm{Hom}_{\mathcal{C}}(X,Y)$;
+  \item for every triple of objects $X,Y,Z$ a \emph{composition}
+  \[
+    \mathrm{Hom}_{\mathcal{C}}(Y,Z)\times \mathrm{Hom}_{\mathcal{C}}(X,Y)\to \mathrm{Hom}_{\mathcal{C}}(X,Z),\qquad (g,f)\mapsto g\circ f;
+  \]
+  \item for every object $X$ an \emph{identity} morphism $\mathrm{id}_X\colon X\to X$;
+\end{itemize}
+subject to the axioms of associativity, $h\circ(g\circ f)=(h\circ g)\circ f$, and unitality, $f\circ \mathrm{id}_X=f=\mathrm{id}_Y\circ f$ for every $f\colon X\to Y$.
+\end{defi}
+
+A category is called \emph{small} if $\mathrm{Ob}(\mathcal{C})$ is a set. In what follows, whenever we write ``diagram'' we always mean a functor from a small category.
+
+\begin{defi}
+A morphism $f\colon X\to Y$ is an \emph{isomorphism} if there exists $g\colon Y\to X$ with $g\circ f=\mathrm{id}_X$ and $f\circ g=\mathrm{id}_Y$. Such a $g$, if it exists, is unique, and is denoted $f^{-1}$. The \emph{opposite category} $\mathcal{C}^{\mathrm{op}}$ has the same objects as $\mathcal{C}$, $\mathrm{Hom}_{\mathcal{C}^{\mathrm{op}}}(X,Y)=\mathrm{Hom}_{\mathcal{C}}(Y,X)$, and composition $f\circ^{\mathrm{op}} g=g\circ f$.
+\end{defi}
+
+\begin{exam}
+The following are categories: $\mathbf{Set}$ (sets and functions), $\mathbf{Top}$ (topological spaces and continuous maps), $\mathbf{Grp}$ (groups and homomorphisms). A partially ordered set $(P,\le)$ is a category with one object for each element and a unique morphism $p\to q$ if $p\le q$, and none otherwise. A monoid is a category with a single object. A set $S$ is a \emph{discrete} category if the only morphisms are the identities.
+\end{exam}
+
+\subsubsection{Functors}
+
+\begin{defi}
+Let $\mathcal{C},\mathcal{D}$ be categories. A \emph{functor} $F\colon\mathcal{C}\to\mathcal{D}$ assigns to each object $X$ of $\mathcal{C}$ an object $F(X)$ of $\mathcal{D}$ and to each morphism $f\colon X\to Y$ a morphism $F(f)\colon F(X)\to F(Y)$, in such a way that
+\[
+  F(g\circ f)=F(g)\circ F(f),\qquad F(\mathrm{id}_X)=\mathrm{id}_{F(X)}.
+\]
+A \emph{contravariant} functor from $\mathcal{C}$ to $\mathcal{D}$ is a functor $\mathcal{C}^{\mathrm{op}}\to\mathcal{D}$.
+\end{defi}
+
+\begin{exam}
+\begin{enumerate}
+  \item For every category $\mathcal{C}$ there is the identity functor $\mathrm{id}_{\mathcal{C}}$, and functors compose.
+  \item The forgetful functor $\mathbf{Grp}\to\mathbf{Set}$.
+  \item For every object $X$ of $\mathcal{C}$ the functor $\mathrm{Hom}_{\mathcal{C}}(X,-)\colon\mathcal{C}\to\mathbf{Set}$, sending $Y$ to $\mathrm{Hom}_{\mathcal{C}}(X,Y)$ and $g\colon Y\to Y'$ to $g\circ -$. Similarly $\mathrm{Hom}_{\mathcal{C}}(-,X)\colon\mathcal{C}^{\mathrm{op}}\to\mathbf{Set}$ is contravariant.
+  \item A functor between partially ordered sets, viewed as categories, is an order-preserving map.
+\end{enumerate}
+\end{exam}
+
+A functor sends isomorphisms to isomorphisms, since it preserves composition and identities.
+
+\subsubsection{Natural transformations}
+
+\begin{defi}
+Let $F,G\colon\mathcal{C}\to\mathcal{D}$ be functors. A \emph{natural transformation} $\alpha\colon F\Rightarrow G$ is a family of morphisms $\alpha_X\colon F(X)\to G(X)$ of $\mathcal{D}$, one for each object $X$ of $\mathcal{C}$, such that for every $f\colon X\to Y$ in $\mathcal{C}$ the diagram
+\[
+\begin{tikzcd}
+F(X) \arrow[r, "F(f)"] \arrow[d, "\alpha_X"'] & F(Y) \arrow[d, "\alpha_Y"] \\
+G(X) \arrow[r, "G(f)"'] & G(Y)
+\end{tikzcd}
+\]
+commutes, that is, $\alpha_Y\circ F(f)=G(f)\circ\alpha_X$. This condition is called \emph{naturality}. If every $\alpha_X$ is an isomorphism, $\alpha$ is called a \emph{natural isomorphism}, and $\alpha^{-1}=(\alpha_X^{-1})_X$ is again natural.
+\end{defi}
+
+Natural transformations compose componentwise: $(\beta\circ\alpha)_X=\beta_X\circ\alpha_X$. If $\mathcal{C}$ is small, the functors $\mathcal{C}\to\mathcal{D}$ and natural transformations form the \emph{functor category} $\mathrm{Fun}(\mathcal{C},\mathcal{D})$.
+
+\begin{rema}
+Saying that a family of bijections is ``natural in $X$'' means, in this language, that it is a natural transformation (and hence, since each component is invertible, a natural isomorphism) between two functors in the variable $X$. We will use this repeatedly for the universal properties below.
+\end{rema}
+
+\subsection{Products, coproducts, pullbacks and pushouts}
+
+\subsubsection{Products}
+
+\begin{defi}
+Let $(A_i)_{i\in I}$ be a family of objects of $\mathcal{C}$ indexed by a set $I$. A \emph{product} of the $A_i$ is an object $\prod_{i\in I}A_i$ together with morphisms $p_i\colon\prod_{j\in I}A_j\to A_i$ (the \emph{projections}) satisfying the following universal property: for every object $X$ and every family of morphisms $f_i\colon X\to A_i$ there is a unique morphism $h\colon X\to\prod_{j\in I}A_j$ such that $p_i\circ h=f_i$ for all $i\in I$.
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+X \arrow[r, dashed, "{\exists!\,h}"] \arrow[dr, "f_i"'] & \prod_{j\in I}A_j \arrow[d, "p_i"] \\
+ & A_i
+\end{tikzcd}
+\]
+We write $h=(f_i)_{i\in I}$. For $I=\{1,2\}$ we speak of the product of two objects and of the pair $(f_1,f_2)$.
+\end{defi}
+
+\begin{prop}
+The product, if it exists, is unique up to a unique isomorphism compatible with the projections.
+\end{prop}
+
+\begin{proof}
+Let $(P,p_i)$ and $(P',p_i')$ be two products. By the universal property of $P'$ applied to $(P,p_i)$ there is a unique $h\colon P\to P'$ with $p_i'h=p_i$ for all $i$; symmetrically there is a unique $h'\colon P'\to P$ with $p_ih'=p_i'$. Then $h'h\colon P\to P$ satisfies $p_i(h'h)=p_i$ for all $i$, and so does $\mathrm{id}_P$; by the uniqueness in the universal property of $P$ we get $h'h=\mathrm{id}_P$. In the same way $hh'=\mathrm{id}_{P'}$.
+\end{proof}
+
+\begin{prop}[Naturality]\label{prop:product-natural}
+The universal property is equivalent to the bijection
+\[
+  \mathrm{Hom}_{\mathcal{C}}\Bigl(X,\prod_{i\in I}A_i\Bigr)\;\xrightarrow{\ \sim\ }\;\prod_{i\in I}\mathrm{Hom}_{\mathcal{C}}(X,A_i),\qquad h\longmapsto(p_i\circ h)_{i\in I},
+\]
+and this bijection is natural in $X$: for every $k\colon X'\to X$ the square
+\[
+\begin{tikzcd}[column sep=huge]
+\mathrm{Hom}\bigl(X,\prod_i A_i\bigr) \arrow[r, "\sim"] \arrow[d, "-\circ k"'] & \prod_i\mathrm{Hom}(X,A_i) \arrow[d, "\prod_i(-\circ k)"] \\
+\mathrm{Hom}\bigl(X',\prod_i A_i\bigr) \arrow[r, "\sim"'] & \prod_i\mathrm{Hom}(X',A_i)
+\end{tikzcd}
+\]
+commutes. (The products on the right are products of sets.)
+\end{prop}
+
+\begin{proof}
+That the map is bijective is exactly the statement of existence (surjectivity) and uniqueness (injectivity) of $h$. For naturality, starting from $h$ and going along the top side and then down one obtains $(p_ihk)_i$, which is also the image of $hk$ along the left side and then across the bottom, by associativity of composition.
+\end{proof}
+
+\begin{defi}
+Let $(A_i)_{i\in I}$, $(B_i)_{i\in I}$ be families whose products exist, and let $f_i\colon A_i\to B_i$ be morphisms. The morphism $\prod_if_i\colon\prod_iA_i\to\prod_iB_i$ is the unique one such that $q_i\circ\prod_jf_j=f_i\circ p_i$ for all $i$ (where $p_i,q_i$ are the projections), that is, $\prod_if_i=(f_ip_i)_i$. If $\mathcal{C}$ has all products indexed by $I$, uniqueness in the universal property shows that this makes $\prod_{i\in I}\colon\mathcal{C}^I\to\mathcal{C}$ a functor.
+\end{defi}
+
+\begin{exam}
+In $\mathbf{Set}$ the product is the cartesian product, with the usual projections; for two sets it is $A\times B$. In $\mathbf{Top}$ it is the product with the product topology, in $\mathbf{Grp}$ the direct product. In a partially ordered set the product of $p$ and $q$ is the infimum $p\wedge q$, if it exists.
+\end{exam}
+
+\subsubsection{Coproducts}
+
+The notion of coproduct is obtained from that of product by reversing all arrows, that is, by passing to $\mathcal{C}^{\mathrm{op}}$.
+
+\begin{defi}
+A \emph{coproduct} of a family $(A_i)_{i\in I}$ is an object $\coprod_{i\in I}A_i$ with morphisms $\iota_i\colon A_i\to\coprod_{j\in I}A_j$ (the \emph{inclusions}) such that, for every object $X$ and every family $f_i\colon A_i\to X$, there is a unique $h\colon\coprod_{j}A_j\to X$ with $h\circ\iota_i=f_i$ for all $i$.
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+A_i \arrow[r, "\iota_i"] \arrow[dr, "f_i"'] & \coprod_{j\in I}A_j \arrow[d, dashed, "{\exists!\,h}"] \\
+ & X
+\end{tikzcd}
+\]
+\end{defi}
+
+As for products, the coproduct is unique up to a unique isomorphism, and the universal property is equivalent to a bijection
+\[
+  \mathrm{Hom}_{\mathcal{C}}\Bigl(\coprod_{i\in I}A_i,X\Bigr)\;\xrightarrow{\ \sim\ }\;\prod_{i\in I}\mathrm{Hom}_{\mathcal{C}}(A_i,X),\qquad h\longmapsto(h\iota_i)_{i\in I},
+\]
+natural in $X$ (with respect to postcomposition with $k\colon X\to X'$, that is, with $k\circ-$).
+
+\begin{exam}
+In $\mathbf{Set}$ the coproduct is the disjoint union, $A\sqcup B$ for two sets and $\bigsqcup_iA_i$ for a family; in $\mathbf{Top}$ it is the disjoint union with the sum topology, in $\mathbf{Grp}$ the free product. In a partially ordered set it is the supremum $p\vee q$.
+\end{exam}
+
+\subsubsection{Pullbacks and pushouts}
+
+\begin{defi}
+Let $f\colon A\to C$ and $g\colon B\to C$ be morphisms with the same codomain. A \emph{pullback} (or \emph{fibre product}) of $f$ and $g$ is an object $A\times_C B$ with morphisms $p\colon A\times_C B\to A$ and $q\colon A\times_C B\to B$ such that $f p=g q$, satisfying the following universal property: for every object $X$ and every pair $u\colon X\to A$, $v\colon X\to B$ with $fu=gv$ there is a unique $h\colon X\to A\times_C B$ with $ph=u$ and $qh=v$.
+\[
+\begin{tikzcd}
+X \arrow[drr, bend left, "v"] \arrow[ddr, bend right, "u"'] \arrow[dr, dashed, "{\exists!\,h}"] & & \\
+ & A\times_C B \arrow[r, "q"] \arrow[d, "p"'] \arrow[dr, phantom, "\lrcorner", very near start] & B \arrow[d, "g"] \\
+ & A \arrow[r, "f"'] & C
+\end{tikzcd}
+\]
+A commutative square with this property is called \emph{cartesian}.
+\end{defi}
+
+As above, the pullback is unique up to a unique isomorphism. The universal property is equivalent to a bijection, natural in $X$,
+\[
+  \mathrm{Hom}_{\mathcal{C}}(X,A\times_C B)\;\xrightarrow{\ \sim\ }\;\mathrm{Hom}_{\mathcal{C}}(X,A)\times_{\mathrm{Hom}_{\mathcal{C}}(X,C)}\mathrm{Hom}_{\mathcal{C}}(X,B),
+\]
+where on the right is the pullback of $f\circ-$ and $g\circ-$ in $\mathbf{Set}$, that is, the set of pairs $(u,v)$ with $fu=gv$.
+
+\begin{defi}
+Dually, given $f\colon C\to A$ and $g\colon C\to B$, a \emph{pushout} is an object $A\sqcup_C B$ with $i\colon A\to A\sqcup_C B$, $j\colon B\to A\sqcup_C B$ such that $if=jg$, and such that for every $u\colon A\to X$, $v\colon B\to X$ with $uf=vg$ there is a unique $h\colon A\sqcup_C B\to X$ with $hi=u$ and $hj=v$.
+\[
+\begin{tikzcd}
+C \arrow[r, "g"] \arrow[d, "f"'] & B \arrow[d, "j"] \arrow[ddr, bend left, "v"] & \\
+A \arrow[r, "i"'] \arrow[drr, bend right, "u"'] & A\sqcup_C B \arrow[dr, dashed, "{\exists!\,h}"] \arrow[ul, phantom, "\ulcorner", very near start] & \\
+ & & X
+\end{tikzcd}
+\]
+\end{defi}
+
+\begin{exam}
+In $\mathbf{Set}$ one has $A\times_C B=\{(a,b)\in A\times B\mid f(a)=g(b)\}$ with the projections, and $A\sqcup_C B=(A\sqcup B)/\!\sim$, where $\sim$ is the smallest equivalence relation with $f(c)\sim g(c)$ for every $c\in C$ (identifying $A$ and $B$ with their images in $A\sqcup B$). If $f$ is the inclusion of a subset, then $A\times_C B=g^{-1}(A)$.
+\end{exam}
+
+\subsection{Limits and colimits}
+
+The previous cases are instances of a single construction.
+
+\subsubsection{Limits}
+
+\begin{defi}
+Let $\mathcal{I}$ be a small category. A \emph{diagram} of shape $\mathcal{I}$ in $\mathcal{C}$ is a functor $F\colon\mathcal{I}\to\mathcal{C}$. A \emph{cone} over $F$ is an object $N$ of $\mathcal{C}$ together with morphisms $\nu_i\colon N\to F(i)$, one for each object $i\in\mathcal{I}$, such that for every $u\colon i\to j$ in $\mathcal{I}$ the triangle
+\[
+\begin{tikzcd}[column sep=small]
+ & N \arrow[dl, "\nu_i"'] \arrow[dr, "\nu_j"] & \\
+F(i) \arrow[rr, "F(u)"'] & & F(j)
+\end{tikzcd}
+\]
+commutes, that is, $F(u)\circ\nu_i=\nu_j$. A \emph{limit} of $F$ is a cone $(L,\lambda)$ over $F$ which is \emph{universal}: for every cone $(N,\nu)$ over $F$ there is a unique morphism $h\colon N\to L$ such that $\lambda_i\circ h=\nu_i$ for all $i\in\mathcal{I}$.
+\[
+\begin{tikzcd}
+ & N \arrow[dl, "\nu_i"'] \arrow[dr, "\nu_j"] \arrow[d, dashed, "{\exists!\,h}"] & \\
+F(i) \arrow[rr, "F(u)"', bend right=20] & L \arrow[l, "\lambda_i"] \arrow[r, "\lambda_j"'] & F(j)
+\end{tikzcd}
+\]
+One writes $L=\lim F=\lim_{i\in\mathcal{I}}F(i)$, and the $\lambda_i$ are called \emph{projections}.
+\end{defi}
+
+\subsubsection{Limits as terminal objects}
+
+\begin{defi}
+An object $T$ of a category $\mathcal{D}$ is \emph{terminal} if for every object $d$ of $\mathcal{D}$ there is exactly one morphism $d\to T$. Dually, $S$ is \emph{initial} if for every object $d$ there is exactly one morphism $S\to d$.
+\end{defi}
+
+\begin{lemm}\label{lemma:terminal-unique}
+Two terminal objects $T,T'$ of $\mathcal{D}$ are isomorphic by a unique isomorphism. The same holds for initial objects.
+\end{lemm}
+
+\begin{proof}
+Let $a\colon T\to T'$ and $b\colon T'\to T$ be the unique morphisms. Then $ba\colon T\to T$ and $\mathrm{id}_T$ are both morphisms $T\to T$, and there is only one, so $ba=\mathrm{id}_T$; similarly $ab=\mathrm{id}_{T'}$. Uniqueness of the isomorphism is uniqueness of the morphism $T\to T'$. For initial objects apply this to $\mathcal{D}^{\mathrm{op}}$.
+\end{proof}
+
+\begin{defi}
+The \emph{category of cones} $\mathrm{Cone}(F)$ over a diagram $F\colon\mathcal{I}\to\mathcal{C}$ has as objects the cones $(N,\nu)$ over $F$, and as morphisms $(N,\nu)\to(N',\nu')$ the morphisms $h\colon N\to N'$ of $\mathcal{C}$ such that $\nu_i'\circ h=\nu_i$ for all $i\in\mathcal{I}$,
+\[
+\begin{tikzcd}
+N \arrow[rr, "h"] \arrow[dr, "\nu_i"'] & & N' \arrow[dl, "\nu_i'"] \\
+ & F(i) &
+\end{tikzcd}
+\]
+with composition and identities those of $\mathcal{C}$ (a composite of such morphisms is again one: $\nu_i''h'h=\nu_i'h=\nu_i$).
+\end{defi}
+
+\begin{prop}\label{prop:limit-terminal}
+A cone $(L,\lambda)$ over $F$ is a limit of $F$ if and only if it is a terminal object of $\mathrm{Cone}(F)$.
+\end{prop}
+
+\begin{proof}
+A morphism $(N,\nu)\to(L,\lambda)$ in $\mathrm{Cone}(F)$ is by definition a morphism $h\colon N\to L$ with $\lambda_i\circ h=\nu_i$ for all $i$. Hence the existence and uniqueness of $h$ for every cone $(N,\nu)$, which is the universal property of the limit, say precisely that there is exactly one morphism from each object of $\mathrm{Cone}(F)$ to $(L,\lambda)$.
+\end{proof}
+
+\begin{prop}[Uniqueness]
+The limit of $F$, if it exists, is unique up to a unique isomorphism compatible with the projections.
+\end{prop}
+
+\begin{proof}
+By Proposition~\ref{prop:limit-terminal} limits are terminal objects of $\mathrm{Cone}(F)$, and by Lemma~\ref{lemma:terminal-unique} these are unique up to a unique isomorphism in $\mathrm{Cone}(F)$, that is, up to a unique isomorphism $h$ of $\mathcal{C}$ with $\lambda_i'\circ h=\lambda_i$.
+\end{proof}
+
+\subsubsection{Examples of limits}
+
+\begin{exam}
+\begin{enumerate}
+  \item If $\mathcal{I}$ is a discrete category, there are no conditions on a cone, and the limit of $F$ is the product $\prod_{i\in\mathcal{I}}F(i)$. For $\mathcal{I}=\varnothing$ a cone is just an object, so $\mathrm{Cone}(F)=\mathcal{C}$ and the limit is a terminal object of $\mathcal{C}$.
+  \item Let $\mathcal{I}=\{1\to 3\leftarrow 2\}$ and $F$ the diagram $A\xrightarrow{f}C\xleftarrow{g}B$. A cone $(\nu_1,\nu_2,\nu_3)$ is determined by $(\nu_1,\nu_2)$, since $\nu_3=f\nu_1=g\nu_2$, and $(\nu_1,\nu_2)$ amounts to a pair $(u,v)$ with $fu=gv$. Hence the limit of $F$ is the pullback $A\times_C B$.
+  \item Let $\mathcal{I}=\{1\rightrightarrows 2\}$ and $F$ the diagram $A\overset{f}{\underset{g}{\rightrightarrows}}B$. The limit is called the \emph{equaliser} of $f$ and $g$; in $\mathbf{Set}$ it is $\{a\in A\mid f(a)=g(a)\}$.
+\end{enumerate}
+\end{exam}
+
+\begin{prop}[Limits in $\mathbf{Set}$]\label{prop:limits-set}
+Every diagram $G\colon\mathcal{I}\to\mathbf{Set}$ has a limit
+\[
+  \lim G=\Bigl\{(x_i)_{i\in\mathrm{Ob}(\mathcal{I})}\in\prod_{i}G(i)\ \Bigm|\ G(u)(x_i)=x_j\ \text{for every }u\colon i\to j\Bigr\},
+\]
+with projections $\lambda_i((x_k)_k)=x_i$.
+\end{prop}
+
+\begin{proof}
+The $\lambda_i$ form a cone by construction. If $(N,\nu)$ is a cone over $G$, the only function $h\colon N\to\prod_i G(i)$ with $\lambda_ih=\nu_i$ is $h(n)=(\nu_i(n))_i$, and the cone condition says that $h(n)$ lies in $\lim G$. Uniqueness is clear because an element of $\prod_iG(i)$ is determined by its components.
+\end{proof}
+
+\subsubsection{Cones as natural transformations}
+
+For every object $N$ of $\mathcal{C}$ the \emph{constant diagram} $\Delta N\colon\mathcal{I}\to\mathcal{C}$ sends every object to $N$ and every morphism to $\mathrm{id}_N$. Setting $\Delta(k)_i=k$ for $k\colon N\to N'$, one obtains a functor $\Delta\colon\mathcal{C}\to\mathrm{Fun}(\mathcal{I},\mathcal{C})$.
+
+\begin{rema}
+A cone over $F$ with vertex $N$ is the same thing as a natural transformation $\nu\colon\Delta N\Rightarrow F$. Indeed, the naturality square of $\nu$ for $u\colon i\to j$ has top side $\Delta N(u)=\mathrm{id}_N$, and says $F(u)\circ\nu_i=\nu_j\circ\mathrm{id}_N=\nu_j$, which is the commutativity of the triangle above. In these terms the universal property of the limit reads $\lambda\circ\Delta h=\nu$.
+\end{rema}
+
+\begin{prop}[Limit as a natural bijection]\label{prop:limit-natural}
+A cone $\lambda\colon\Delta L\Rightarrow F$ is a limit if and only if the map
+\[
+  \mathrm{Hom}_{\mathcal{C}}(N,L)\;\longrightarrow\;\mathrm{Hom}_{\mathrm{Fun}(\mathcal{I},\mathcal{C})}(\Delta N,F),\qquad h\longmapsto\lambda\circ\Delta h,
+\]
+is a bijection for every $N$. In this case the bijection is natural in $N$: for every $k\colon N'\to N$ one has $\lambda\circ\Delta(hk)=(\lambda\circ\Delta h)\circ\Delta k$.
+\end{prop}
+
+\begin{proof}
+The elements of the second set are the cones with vertex $N$ over $F$. Surjectivity of the map is the existence of $h$ and injectivity is its uniqueness. Naturality follows from the fact that $\Delta$ is a functor, so $\Delta(hk)=\Delta h\circ\Delta k$.
+\end{proof}
+
+\subsubsection{Functoriality of limits}
+
+\begin{prop}\label{prop:lim-functor}
+Let $\mathcal{C}$ be a category in which every diagram of shape $\mathcal{I}$ has a limit. Then $\lim$ is a functor $\mathrm{Fun}(\mathcal{I},\mathcal{C})\to\mathcal{C}$: every natural transformation $\alpha\colon F\Rightarrow G$ induces a unique $\lim\alpha\colon\lim F\to\lim G$ such that for every $i$
+\[
+\begin{tikzcd}[column sep=large]
+\lim F \arrow[r, "\lim\alpha"] \arrow[d, "\lambda^F_i"'] & \lim G \arrow[d, "\lambda^G_i"] \\
+F(i) \arrow[r, "\alpha_i"'] & G(i)
+\end{tikzcd}
+\]
+commutes. Moreover $\lim(\beta\circ\alpha)=\lim\beta\circ\lim\alpha$ and $\lim\mathrm{id}_F=\mathrm{id}_{\lim F}$, and $\lim$ is a right adjoint of $\Delta$: for every $N$ and $F$ there is a bijection
+\[
+  \mathrm{Hom}_{\mathcal{C}}(N,\lim F)\;\cong\;\mathrm{Hom}_{\mathrm{Fun}(\mathcal{I},\mathcal{C})}(\Delta N,F)
+\]
+natural in $N$ and in $F$.
+\end{prop}
+
+\begin{proof}
+The family $(\alpha_i\circ\lambda^F_i)_i$ is a cone over $G$ with vertex $\lim F$: for $u\colon i\to j$, by naturality of $\alpha$ and since $\lambda^F$ is a cone,
+\[
+  G(u)\circ\alpha_i\circ\lambda^F_i=\alpha_j\circ F(u)\circ\lambda^F_i=\alpha_j\circ\lambda^F_j.
+\]
+The universal property of $\lim G$ gives the unique $\lim\alpha$ with $\lambda^G_i\circ\lim\alpha=\alpha_i\circ\lambda^F_i$. Functoriality: $\lim\beta\circ\lim\alpha$ satisfies the condition characterising $\lim(\beta\circ\alpha)$, and the same holds for $\mathrm{id}$, by uniqueness. Naturality in $N$ is Proposition~\ref{prop:limit-natural}; naturality in $F$ is the defining relation of $\lim\alpha$: for $\alpha\colon F\Rightarrow G$ and $h\colon N\to\lim F$ one has $\lambda^G\circ\Delta(\lim\alpha\circ h)=\alpha\circ(\lambda^F\circ\Delta h)$.
+\end{proof}
+
+\begin{prop}[$\mathrm{Hom}$ preserves limits]\label{prop:hom-limits}
+If $(L,\lambda)$ is a limit of $F\colon\mathcal{I}\to\mathcal{C}$, then for every object $X$ the map
+\[
+  \mathrm{Hom}_{\mathcal{C}}(X,L)\longrightarrow\lim_{i\in\mathcal{I}}\mathrm{Hom}_{\mathcal{C}}(X,F(i)),\qquad h\longmapsto(\lambda_i\circ h)_i,
+\]
+is a bijection natural in $X$ and in $F$; the limit on the right is computed in $\mathbf{Set}$. In other words, the functor $\mathrm{Hom}_{\mathcal{C}}(X,-)$ preserves limits.
+\end{prop}
+
+\begin{proof}
+By Proposition~\ref{prop:limits-set}, an element of the right-hand side is a family $(\nu_i)_i$ with $\nu_i\in\mathrm{Hom}(X,F(i))$ and $F(u)\circ\nu_i=\nu_j$ for every $u\colon i\to j$, that is, a cone with vertex $X$ over $F$. The claim is Proposition~\ref{prop:limit-natural}. Naturality in $X$ is compatibility with precomposition; naturality in $F$ follows from Proposition~\ref{prop:lim-functor}.
+\end{proof}
+
+Proposition~\ref{prop:product-natural} and the corresponding naturality statement for pullbacks are special cases of Proposition~\ref{prop:hom-limits}.
+
+\subsubsection{Colimits}
+
+Colimits are obtained from limits by reversing all arrows.
+
+\begin{defi}
+Let $F\colon\mathcal{I}\to\mathcal{C}$ be a diagram. A \emph{cocone} under $F$ is an object $N$ together with morphisms $\nu_i\colon F(i)\to N$, one for each $i\in\mathcal{I}$, such that for every $u\colon i\to j$ the triangle
+\[
+\begin{tikzcd}[column sep=small]
+F(i) \arrow[rr, "F(u)"] \arrow[dr, "\nu_i"'] & & F(j) \arrow[dl, "\nu_j"] \\
+ & N &
+\end{tikzcd}
+\]
+commutes, that is, $\nu_j\circ F(u)=\nu_i$. A \emph{colimit} of $F$ is a cocone $(L,\mu)$ which is \emph{universal}: for every cocone $(N,\nu)$ there is a unique $h\colon L\to N$ with $h\circ\mu_i=\nu_i$ for every $i$.
+\[
+\begin{tikzcd}
+F(i) \arrow[dr, "\mu_i"'] \arrow[ddr, bend right=25, "\nu_i"'] \arrow[rr, "F(u)"] & & F(j) \arrow[dl, "\mu_j"] \arrow[ddl, bend left=25, "\nu_j"] \\
+ & L \arrow[d, dashed, "{\exists!\,h}"] & \\
+ & N &
+\end{tikzcd}
+\]
+One writes $L=\operatorname{colim}F=\operatorname{colim}_{i\in\mathcal{I}}F(i)$, and the $\mu_i$ are called \emph{inclusions}.
+\end{defi}
+
+\begin{defi}
+The \emph{category of cocones} $\mathrm{Cocone}(F)$ has as objects the cocones $(N,\nu)$ under $F$, and as morphisms $(N,\nu)\to(N',\nu')$ the morphisms $h\colon N\to N'$ with $h\circ\nu_i=\nu_i'$ for all $i$.
+\end{defi}
+
+\begin{prop}\label{prop:colimit-initial}
+A cocone $(L,\mu)$ under $F$ is a colimit of $F$ if and only if it is an initial object of $\mathrm{Cocone}(F)$. In particular the colimit, if it exists, is unique up to a unique isomorphism compatible with the inclusions.
+\end{prop}
+
+\begin{proof}
+A morphism $(L,\mu)\to(N,\nu)$ in $\mathrm{Cocone}(F)$ is a morphism $h\colon L\to N$ with $h\circ\mu_i=\nu_i$ for all $i$. So the universal property of the colimit says exactly that there is one and only one morphism from $(L,\mu)$ to each cocone. Uniqueness follows from Lemma~\ref{lemma:terminal-unique}.
+\end{proof}
+
+Equivalently, a colimit of $F$ is a limit of the diagram $F^{\mathrm{op}}\colon\mathcal{I}^{\mathrm{op}}\to\mathcal{C}^{\mathrm{op}}$ viewed in $\mathcal{C}^{\mathrm{op}}$, since $\mathrm{Cocone}(F)=\mathrm{Cone}(F^{\mathrm{op}})^{\mathrm{op}}$. As for limits, a cocone with vertex $N$ is a natural transformation $\nu\colon F\Rightarrow\Delta N$. By duality one obtains, without repeating the proofs, the following results.
+
+\begin{prop}[Duality]
+\begin{enumerate}
+  \item The map $\mathrm{Hom}_{\mathcal{C}}(L,N)\to\mathrm{Hom}_{\mathrm{Fun}(\mathcal{I},\mathcal{C})}(F,\Delta N)$, $h\mapsto\Delta h\circ\mu$, is a bijection natural in $N$ if and only if $(L,\mu)$ is a colimit.
+  \item If every diagram of shape $\mathcal{I}$ has a colimit, $\operatorname{colim}\colon\mathrm{Fun}(\mathcal{I},\mathcal{C})\to\mathcal{C}$ is a functor, with $\operatorname{colim}\alpha\circ\mu^F_i=\mu^G_i\circ\alpha_i$ for every $\alpha\colon F\Rightarrow G$, and it is a left adjoint of $\Delta$.
+  \item $\mathrm{Hom}_{\mathcal{C}}(\operatorname{colim}F,X)\cong\lim_{i\in\mathcal{I}^{\mathrm{op}}}\mathrm{Hom}_{\mathcal{C}}(F(i),X)$, naturally in $X$ and in $F$: $\mathrm{Hom}_{\mathcal{C}}(-,X)$ turns colimits into limits.
+\end{enumerate}
+\end{prop}
+
+\begin{exam}
+\begin{enumerate}
+  \item For $\mathcal{I}$ discrete the colimit is the coproduct $\coprod_{i\in\mathcal{I}}F(i)$; for $\mathcal{I}=\varnothing$ it is an initial object of $\mathcal{C}$.
+  \item For $\mathcal{I}=\{1\leftarrow 3\to 2\}$ and $F$ the diagram $A\xleftarrow{f}C\xrightarrow{g}B$ the colimit is the pushout $A\sqcup_C B$.
+  \item For $\mathcal{I}=\{1\rightrightarrows 2\}$ the colimit is the \emph{coequaliser}; in $\mathbf{Set}$ it is $B/\!\sim$, where $\sim$ is the smallest equivalence relation with $f(a)\sim g(a)$ for every $a\in A$.
+  \item In $\mathbf{Set}$ every diagram $G\colon\mathcal{I}\to\mathbf{Set}$ has a colimit
+  \[
+    \operatorname{colim}G=\Bigl(\bigsqcup_{i}G(i)\Bigr)\Big/\!\sim,
+  \]
+  where $\sim$ is the smallest equivalence relation with $x\sim G(u)(x)$ for every $u\colon i\to j$ and $x\in G(i)$.
+\end{enumerate}
+\end{exam}
+
+\subsubsection{Completeness and an example}
+
+A category is called \emph{complete} (resp.\ \emph{cocomplete}) if every diagram of small shape has a limit (resp.\ colimit). The category $\mathbf{Set}$ is complete and cocomplete by the two constructions above.
+
+\begin{rema}
+For a small category $\mathcal{C}$, limits and colimits in the category of presheaves $\mathrm{Fun}(\mathcal{C}^{\mathrm{op}},\mathbf{Set})$ are computed objectwise: $(\lim F)(c)=\lim_i F(i)(c)$ and $(\operatorname{colim}F)(c)=\operatorname{colim}_i F(i)(c)$. This applies in particular to the category $\mathbf{sSet}=\mathrm{Fun}(\Delta^{\mathrm{op}},\mathbf{Set})$ of simplicial sets.
+\end{rema}
+
+\begin{exam}
+In $\mathbf{sSet}$ the horn $\Lambda^2_0\subseteq\Delta^2$, the union of the two faces $d^1\Delta^1$ and $d^2\Delta^1$ of $\Delta^2$ containing the vertex $0$, is the pushout
+\[
+\begin{tikzcd}
+\Delta^0 \arrow[r, "d^1"] \arrow[d, "d^1"'] & \Delta^1 \arrow[d] \\
+\Delta^1 \arrow[r] & \Lambda^2_0
+\end{tikzcd}
+\]
+where $d^1\colon\Delta^0\to\Delta^1$ is the inclusion of the vertex $0$. By the previous remark, the pushout is computed degreewise as in the example in $\mathbf{Set}$.
+\end{exam}
+
+
+% Monoidal and enriched categories.
+% Required packages: amsmath, amssymb, tikz-cd.
+% Required environments: defi, rema.
+
+\subsection{Monoidal and enriched categories}
+
+\subsubsection{Monoidal categories}
+
+\begin{defi}
+A \emph{monoidal category} is a category $\mathcal{C}$ equipped with a functor $\otimes\colon\mathcal{C}\times\mathcal{C}\to\mathcal{C}$, a \emph{unit object} $\mathbf{1}$ of $\mathcal{C}$, and natural isomorphisms
+\[
+  \eta_{A,B,C}\colon (A\otimes B)\otimes C\xrightarrow{\ \sim\ }A\otimes(B\otimes C),\qquad
+  \alpha_A\colon \mathbf{1}\otimes A\xrightarrow{\ \sim\ }A,\qquad
+  \beta_A\colon A\otimes\mathbf{1}\xrightarrow{\ \sim\ }A,
+\]
+such that the following conditions hold.
+\begin{itemize}
+  \item \emph{Naturality.} The isomorphism $\eta_{A,B,C}$ depends functorially on the triple $(A,B,C)$; in other words, $\eta$ is a natural isomorphism between the functors
+  \[
+    \mathcal{C}\times\mathcal{C}\times\mathcal{C}\to\mathcal{C},\qquad (A,B,C)\mapsto(A\otimes B)\otimes C,\qquad (A,B,C)\mapsto A\otimes(B\otimes C).
+  \]
+  Similarly $\alpha_A$ and $\beta_A$ depend functorially on $A$, that is, they are natural isomorphisms $\mathbf{1}\otimes(-)\Rightarrow\mathrm{id}_{\mathcal{C}}$ and $(-)\otimes\mathbf{1}\Rightarrow\mathrm{id}_{\mathcal{C}}$.
+
+  \item \emph{Pentagon axiom} (Mac Lane). For every quadruple $(A,B,C,D)$ of objects of $\mathcal{C}$ the diagram
+  \[
+  \begin{tikzcd}[column sep=small, row sep=large]
+      & ((A\otimes B)\otimes C)\otimes D
+          \arrow[dl, "\eta_{A,B,C}\otimes\mathrm{id}_D"']
+          \arrow[dr, "\eta_{A\otimes B,C,D}"] & \\
+      (A\otimes(B\otimes C))\otimes D
+          \arrow[d, "\eta_{A,B\otimes C,D}"'] & &
+      (A\otimes B)\otimes(C\otimes D)
+          \arrow[d, "\eta_{A,B,C\otimes D}"] \\
+      A\otimes((B\otimes C)\otimes D)
+          \arrow[rr, "\mathrm{id}_A\otimes\eta_{B,C,D}"'] & &
+      A\otimes(B\otimes(C\otimes D))
+  \end{tikzcd}
+  \]
+  commutes.
+
+  \item \emph{Triangle axiom.} For every pair $(A,B)$ of objects of $\mathcal{C}$ the diagram
+  \[
+  \begin{tikzcd}[column sep=large, row sep=large]
+      (A\otimes\mathbf{1})\otimes B
+          \arrow[rr, "\eta_{A,\mathbf{1},B}"]
+          \arrow[dr, "\beta_A\otimes\mathrm{id}_B"'] & &
+      A\otimes(\mathbf{1}\otimes B)
+          \arrow[dl, "\mathrm{id}_A\otimes\alpha_B"] \\
+      & A\otimes B &
+  \end{tikzcd}
+  \]
+  commutes.
+\end{itemize}
+\end{defi}
+
+\begin{rema}
+Mac Lane's coherence theorem asserts that the commutativity of the pentagon and of the triangle implies the commutativity of \emph{all} diagrams that can be written using only the isomorphisms $\eta_{A,B,C}$, $\alpha_A$ and $\beta_A$. More precisely, every monoidal category is monoidally equivalent to a \emph{strict} monoidal category, that is, a monoidal category in which $\otimes$ is literally associative, $\mathbf{1}$ is literally a unit for $\otimes$, and the isomorphisms $\eta_{A,B,C}$, $\alpha_A$, $\beta_A$ are identities. For this reason one usually omits parentheses and the isomorphisms $\eta,\alpha,\beta$ from the notation.
+\end{rema}
+
+\subsubsection{Enriched categories}
+
+\begin{defi}
+Let $(\mathcal{C},\otimes,\mathbf{1})$ be a monoidal category. A \emph{$\mathcal{C}$-enriched category} $\mathcal{D}$ consists of the following data:
+\begin{enumerate}
+  \item a collection of objects;
+
+  \item for every pair of objects $X,Y\in\mathcal{D}$, a \emph{mapping object} $\mathrm{Map}_{\mathcal{D}}(X,Y)$ of $\mathcal{C}$;
+
+  \item for every triple of objects $X,Y,Z\in\mathcal{D}$, a \emph{composition} morphism of $\mathcal{C}$
+  \[
+    \circ\colon\mathrm{Map}_{\mathcal{D}}(Y,Z)\otimes\mathrm{Map}_{\mathcal{D}}(X,Y)\to\mathrm{Map}_{\mathcal{D}}(X,Z);
+  \]
+
+  \item for every object $X\in\mathcal{D}$, a \emph{unit} morphism $e_X\colon\mathbf{1}\to\mathrm{Map}_{\mathcal{D}}(X,X)$;
+\end{enumerate}
+subject to the following axioms.
+\begin{itemize}
+  \item \emph{Associativity.} For all objects $W,X,Y,Z\in\mathcal{D}$, writing $M(U,V)=\mathrm{Map}_{\mathcal{D}}(U,V)$, the diagram
+  \[
+  \begin{tikzcd}[column sep=huge, row sep=large]
+      (M(Y,Z)\otimes M(X,Y))\otimes M(W,X) \arrow[r, "\eta"] \arrow[d, "\circ\,\otimes\,\mathrm{id}"'] &
+      M(Y,Z)\otimes(M(X,Y)\otimes M(W,X)) \arrow[d, "\mathrm{id}\,\otimes\,\circ"] \\
+      M(X,Z)\otimes M(W,X) \arrow[dr, "\circ"'] & M(Y,Z)\otimes M(W,Y) \arrow[d, "\circ"] \\
+      & M(W,Z)
+  \end{tikzcd}
+  \]
+  commutes, where $\eta$ is the associativity isomorphism of $\mathcal{C}$.
+
+  \item \emph{Unitality.} For all objects $X,Y\in\mathcal{D}$ the diagrams
+  \[
+  \begin{tikzcd}[column sep=large]
+      \mathbf{1}\otimes M(Y,X) \arrow[r, "e_X\otimes\mathrm{id}"] \arrow[dr, "\alpha"'] &
+      M(X,X)\otimes M(Y,X) \arrow[d, "\circ"] \\
+      & M(Y,X)
+  \end{tikzcd}
+  \qquad
+  \begin{tikzcd}[column sep=large]
+      M(X,Y)\otimes\mathbf{1} \arrow[r, "\mathrm{id}\otimes e_X"] \arrow[dr, "\beta"'] &
+      M(X,Y)\otimes M(X,X) \arrow[d, "\circ"] \\
+      & M(X,Y)
+  \end{tikzcd}
+  \]
+  commute.
+\end{itemize}
+When $\mathcal{C}$ is strict the isomorphisms $\eta,\alpha,\beta$ are identities and these diagrams reduce to the usual ones.
+\end{defi}
+
+\begin{rema}
+A $\mathcal{C}$-enriched category $\mathcal{D}$ has an \emph{underlying category} with the same objects and with $\mathrm{Hom}(X,Y)=\mathrm{Hom}_{\mathcal{C}}(\mathbf{1},\mathrm{Map}_{\mathcal{D}}(X,Y))$. The composition of $f\colon\mathbf{1}\to\mathrm{Map}_{\mathcal{D}}(X,Y)$ and $g\colon\mathbf{1}\to\mathrm{Map}_{\mathcal{D}}(Y,Z)$ is the composite
+\[
+  \mathbf{1}\xrightarrow{\ \alpha_{\mathbf{1}}^{-1}\ }\mathbf{1}\otimes\mathbf{1}\xrightarrow{\ g\otimes f\ }\mathrm{Map}_{\mathcal{D}}(Y,Z)\otimes\mathrm{Map}_{\mathcal{D}}(X,Y)\xrightarrow{\ \circ\ }\mathrm{Map}_{\mathcal{D}}(X,Z),
+\]
+and the identity of $X$ is $e_X$. In this sense a $\mathcal{C}$-enriched category is in particular a category. A category in the ordinary sense is a $\mathbf{Set}$-enriched category, with $\otimes=\times$ and $\mathbf{1}$ a one-point set.
+\end{rema}
+
+\begin{defi}
+Let $\mathcal{D},\mathcal{E}$ be $\mathcal{C}$-enriched categories. A \emph{$\mathcal{C}$-enriched functor} $F\colon\mathcal{D}\to\mathcal{E}$ consists of a map $X\mapsto F(X)$ on objects and, for every pair of objects $X,Y\in\mathcal{D}$, a morphism of $\mathcal{C}$
+\[
+  F_{X,Y}\colon\mathrm{Map}_{\mathcal{D}}(X,Y)\to\mathrm{Map}_{\mathcal{E}}(F(X),F(Y)),
+\]
+compatible with composition and units, that is, such that the diagrams
+\[
+\begin{tikzcd}[column sep=huge]
+\mathrm{Map}_{\mathcal{D}}(Y,Z)\otimes\mathrm{Map}_{\mathcal{D}}(X,Y) \arrow[r, "\circ"] \arrow[d, "F_{Y,Z}\otimes F_{X,Y}"'] & \mathrm{Map}_{\mathcal{D}}(X,Z) \arrow[d, "F_{X,Z}"] \\
+\mathrm{Map}_{\mathcal{E}}(F(Y),F(Z))\otimes\mathrm{Map}_{\mathcal{E}}(F(X),F(Y)) \arrow[r, "\circ"'] & \mathrm{Map}_{\mathcal{E}}(F(X),F(Z))
+\end{tikzcd}
+\qquad
+\begin{tikzcd}
+ & \mathbf{1} \arrow[dl, "e_X"'] \arrow[dr, "e_{F(X)}"] & \\
+\mathrm{Map}_{\mathcal{D}}(X,X) \arrow[rr, "F_{X,X}"'] & & \mathrm{Map}_{\mathcal{E}}(F(X),F(X))
+\end{tikzcd}
+\]
+commute. In particular $F$ induces a functor between the underlying categories.
+\end{defi}
+
+\begin{defi}
+A $\mathcal{C}$-enriched functor $F\colon\mathcal{D}\to\mathcal{E}$ is an \emph{equivalence of $\mathcal{C}$-enriched categories} if the induced functor between the underlying categories is an equivalence of categories and every morphism $F_{X,Y}$ is an isomorphism in $\mathcal{C}$.
+\end{defi}
