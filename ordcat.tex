@@ -597,6 +597,90 @@ The limit of $F$, if it exists, is unique up to a unique isomorphism compatible 
 By Proposition~\ref{prop:limit-terminal} limits are terminal objects of $\mathrm{Cone}(F)$, and by Lemma~\ref{lemma:terminal-unique} these are unique up to a unique isomorphism in $\mathrm{Cone}(F)$, that is, up to a unique isomorphism $h$ of $\mathcal{C}$ with $\lambda_i'\circ h=\lambda_i$.
 \end{proof}
 
+\subsubsection{Join of categories and overcategories}
+
+\begin{defi}[Join of two categories]\label{defi:join}
+Let $\mathcal{A}$ and $\mathcal{B}$ be categories. The \emph{join} (or \emph{star}) $\mathcal{A}\star\mathcal{B}$ is the category with
+\[
+  \mathrm{Ob}(\mathcal{A}\star\mathcal{B})=\mathrm{Ob}(\mathcal{A})\sqcup\mathrm{Ob}(\mathcal{B}),
+\]
+and with Hom-sets
+\[
+  \mathrm{Hom}_{\mathcal{A}\star\mathcal{B}}(x,y)=
+  \begin{cases}
+    \mathrm{Hom}_{\mathcal{A}}(x,y) & \text{if }x,y\in\mathcal{A},\\
+    \mathrm{Hom}_{\mathcal{B}}(x,y) & \text{if }x,y\in\mathcal{B},\\
+    \{*\} & \text{if }x\in\mathcal{A},\ y\in\mathcal{B},\\
+    \varnothing & \text{if }x\in\mathcal{B},\ y\in\mathcal{A}.
+  \end{cases}
+\]
+Identities and compositions inside $\mathcal{A}$ and inside $\mathcal{B}$ are those of $\mathcal{A}$ and $\mathcal{B}$; a composite of two composable morphisms, at least one of which goes from $\mathcal{A}$ to $\mathcal{B}$, is the unique morphism $*$ from the source to the target, which lies in $\mathrm{Hom}(\mathcal{A},\mathcal{B})$ and is a singleton. There are inclusion functors
+\[
+\begin{fitcd}\begin{tikzcd}
+\mathcal{A} \arrow[r, "j_{\mathcal{A}}"] & \mathcal{A}\star\mathcal{B} & \mathcal{B} \arrow[l, "j_{\mathcal{B}}"']
+\end{tikzcd}\end{fitcd}
+\]
+\end{defi}
+
+\begin{proof}[Verification that the join is a category]
+Associativity of a composable triple: if its three morphisms lie in $\mathcal{A}$, or all in $\mathcal{B}$, this is associativity in $\mathcal{A}$ or in $\mathcal{B}$. Otherwise, since there are no morphisms from $\mathcal{B}$ to $\mathcal{A}$, the triple consists of morphisms in $\mathcal{A}$, then one morphism from $\mathcal{A}$ to $\mathcal{B}$, then morphisms in $\mathcal{B}$. Both bracketings of its composite lie in the singleton $\mathrm{Hom}(\mathcal{A},\mathcal{B})$, so they are equal. Unitality is similar.
+\end{proof}
+
+\begin{rema}[Notation for the join and restrictions]\label{rema:join-notation}
+For $n\ge0$ let $[n]$ be the poset $\{0<1<\dots<n\}$ viewed as a category, and $[-1]=\varnothing$. Then $[0]$ is the category with a single object and only its identity. Directly from the definition, $\mathcal{A}\star\varnothing=\mathcal{A}$, $\varnothing\star\mathcal{B}=\mathcal{B}$ and $[m]\star[n]\cong[m+n+1]$; for instance
+\[
+\begin{fitcd}[0]\star[0]\cong[1]\colon\ \begin{tikzcd}
+0 \arrow[r] & 1
+\end{tikzcd}
+\qquad
+[1]\star[0]\cong[2]\colon\ \begin{tikzcd}
+0 \arrow[r] \arrow[rr, bend left=40] & 1 \arrow[r] & 2
+\end{tikzcd}\end{fitcd}
+\]
+In $[1]\star[0]$ the object $2$ is the unique object of $[0]$, while $0\to1$ is the morphism of $[1]$. If $f\colon\mathcal{A}\star\mathcal{B}\to\mathcal{C}$ is a functor, its \emph{restrictions} to $\mathcal{A}$ and $\mathcal{B}$ are the composites $f|_{\mathcal{A}}=f\circ j_{\mathcal{A}}$ and $f|_{\mathcal{B}}=f\circ j_{\mathcal{B}}$. Given a functor $F\colon\mathcal{B}\to\mathcal{C}$ we write
+\[
+  \mathrm{Fun}_F(\mathcal{A}\star\mathcal{B},\mathcal{C})=\{f\colon\mathcal{A}\star\mathcal{B}\to\mathcal{C}\mid f|_{\mathcal{B}}=F\}
+\]
+for the set of functors whose restriction to $\mathcal{B}$ is \emph{equal} to $F$ (equality of functors, not an isomorphism), and similarly $\mathrm{Fun}_F(\mathcal{B}\star\mathcal{A},\mathcal{C})$ if $f|_{\mathcal{B}}=F$ for functors out of $\mathcal{B}\star\mathcal{A}$. For $\mathcal{B}=[0]$ and $F=x\colon[0]\to\mathcal{C}$ with $0\mapsto X$, the condition $f|_{[0]}=x$ just says $f(0)=X$. For small $\mathcal{A}$ these are sets.
+\end{rema}
+
+\begin{prop}\label{prop:overcat-join}
+Let $\mathcal{K}$ be a small category, $F\colon\mathcal{I}\to\mathcal{C}$ a diagram, and $\mathcal{C}_{/F}=\mathrm{Cone}(F)$ as in Remark~\ref{rema:overcat-diagram}. There is a bijection
+\[
+  \mathrm{Fun}(\mathcal{K},\mathcal{C}_{/F})\;\cong\;\mathrm{Fun}_F(\mathcal{K}\star\mathcal{I},\mathcal{C}),
+\]
+natural in $\mathcal{K}$ (with respect to precomposition with functors $\mathcal{K}'\to\mathcal{K}$). In particular, for $\mathcal{I}=[0]$ and $F=x\colon[0]\to\mathcal{C}$ with $0\mapsto X$, for every small category $\mathcal{C}'$
+\[
+  \mathrm{Fun}(\mathcal{C}',\mathcal{C}_{/X})\;\cong\;\mathrm{Fun}_x(\mathcal{C}'\star[0],\mathcal{C}).
+\]
+\end{prop}
+
+\begin{proof}
+Let $\pi\colon\mathcal{C}_{/F}\to\mathcal{C}$ be the forgetful functor, $(N,\nu)\mapsto N$. A functor $G\colon\mathcal{K}\to\mathcal{C}_{/F}$ consists of cones $G(k)=(N_k,\nu_{k,i})_i$ and, for $u\colon k\to k'$ in $\mathcal{K}$, morphisms $\pi G(u)\colon N_k\to N_{k'}$ with $\nu_{k',i}\circ\pi G(u)=\nu_{k,i}$ for all $i$.
+
+Given $G$, define $f\colon\mathcal{K}\star\mathcal{I}\to\mathcal{C}$ by $f|_{\mathcal{K}}=\pi G$, $f|_{\mathcal{I}}=F$, and $f(k\to i)=\nu_{k,i}$ for the unique morphism $k\to i$ of the join. It is a functor: compositions inside $\mathcal{K}$ and $\mathcal{I}$ are preserved because $\pi G$ and $F$ are functors, and the remaining composites are
+\[
+\begin{fitcd}\begin{tikzcd}[column sep=large]
+k \arrow[r, "u"] \arrow[dr] & k' \arrow[d] \\
+ & i
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large]
+k \arrow[r] \arrow[dr] & i \arrow[d, "v"] \\
+ & i'
+\end{tikzcd}\end{fitcd}
+\]
+for $u\colon k\to k'$ and $v\colon i\to i'$; they are sent to commutative triangles because $\nu_{k',i}\circ\pi G(u)=\nu_{k,i}$ (that is, $G(u)$ is a morphism of cones) and $F(v)\circ\nu_{k,i}=\nu_{k,i'}$ (that is, $\nu_{k,-}$ is a cone over $F$).
+
+Conversely, given $f\in\mathrm{Fun}_F(\mathcal{K}\star\mathcal{I},\mathcal{C})$, put $G(k)=\bigl(f(k),f(k\to i)\bigr)_i$ and $G(u)=f(u)$. The family $f(k\to i)$ is a cone over $F=f|_{\mathcal{I}}$ because $f$ preserves the composite $k\to i\to i'$, and $f(u)$ is a morphism of cones because $f$ preserves the composite $k\to k'\to i$. These two constructions are inverse to each other, and both are compatible with precomposition by a functor $\mathcal{K}'\to\mathcal{K}$.
+
+For $\mathcal{I}=[0]$ a cone is a single morphism $\nu_{k,0}\colon N_k\to X$, so $\mathcal{C}_{/x}=\mathcal{C}_{/X}$ and the second statement follows.
+\end{proof}
+
+\begin{rema}
+Taking $\mathcal{K}=[0]$ in Proposition~\ref{prop:overcat-join}, the objects of $\mathcal{C}_{/F}$, i.e.\ the cones over $F$, are the same as the functors $[0]\star\mathcal{I}\to\mathcal{C}$ which restrict to $F$ on $\mathcal{I}$: the category $[0]\star\mathcal{I}$ is $\mathcal{I}$ with a new initial object added. Dually, $\mathrm{Fun}(\mathcal{K},\mathcal{C}_{F/})\cong\mathrm{Fun}_F(\mathcal{I}\star\mathcal{K},\mathcal{C})$, with the same proof, and cocones under $F$ are the functors $\mathcal{I}\star[0]\to\mathcal{C}$ restricting to $F$ (here $\mathcal{I}$ with a new terminal object added).
+\end{rema}
+
 \subsubsection{Examples of limits}
 
 \begin{exam}\label{exam:limits-shapes}
