@@ -1,783 +1,454 @@
 
+\subsection{Geometric realization, singular functor, Kan complexes, and $\infty$-categories}
 
-\subsection{Kan complexes singular functor and realization}
-\begin{defi}[\textit{Kan complex}]
-    Let $K$ be a simplicial set. We say that $K$ is a \textit{Kan complex} if for any $i,n \in \mathbb Z _{\geq 0}$ such that $i \leq n$ and for any diagram of solid arrows 
-    \[\begin{tikzcd}
-\Lambda^n_i \arrow[r] \arrow[d, hook] & K \\
-\Delta^n \arrow[ur, dashed] &
-\end{tikzcd}
+For each $n \geq 0$, let
+\[
+    \lvert\Delta^n\rvert := \Bigl\{ (t_0, \dots, t_n) \in [0,1]^{n+1} \;\Big|\; \sum_{i=0}^n t_i = 1 \Bigr\}
 \]
-there exists a dotted arrow as indicated rendering the diagram commutative. (The arrows are morophisms in $\mathbf{Set}_{\boldsymbol{\Delta}}$, that are natural morphisms.)
-\end{defi}
-\textcolor{red}{ Quindi ogni morfismo naturale da un corno puo essere esteso ad uno sul simplesso.}
-\begin{exam}
-    Let's fix a topological space $X$. We can define a simplicial set $\mathrm{Sing}(X)$ such that $\mathrm{Sing}(X)([n]):=\{ f: |\boldsymbol{\Delta}^n| \to X \, \mid \, f \text{ is continuous}\}$ where $|\boldsymbol{\Delta}^n|=\{ (x_0 , \dots , x_n )\in [0,1]^n\, \mid \, \sum_{i=0}^n x_i=1\}$.\footnote{\textcolor{red}{pagina 26 si parla di funtori aggiunti e realizzazioni geometriche ... ricontrolla}}
-    It can be proven that $\mathrm{Sing}(X)$ is a Kan complex. Indeed, using the proposition \ref{Yoneda for simplicial sets} we have that the dotted arrow is linked with an object of $\mathrm{Sing}(X)([n])$, thus a continous map $f: |\boldsymbol{\Delta}^n| \to X $.
-    (
-    \textcolor{red}{Guarda su }\url{https://math.stackexchange.com/questions/4287897/proving-that-the-singular-simplicial-set-is-a-kan-complex})
-\end{exam}
-\begin{defi}
-    Let's fix $X$ a simplicial set. The category $\mathbf{\Delta} \downarrow X$ is the category whose objects are the natural morphisms $\sigma : \Delta ^n \to X$, and whose morphisms between the objects $\delta: \Delta ^n \to X$ and $\omega: \Delta^m \to X$ are the commutative diagrams
+denote the standard topological $n$-simplex, equipped with the subspace topology from $\mathbb{R}^{n+1}$, and let $e_0, \dots, e_n$ denote its standard basis vertices. Any order-preserving map $\alpha \colon [m] \to [n]$ in $\boldsymbol{\Delta}$ induces a continuous affine map $\lvert\alpha\rvert \colon \lvert\Delta^m\rvert \to \lvert\Delta^n\rvert$ defined by
+\[
+    \lvert\alpha\rvert\Bigl(\sum_{i=0}^m t_i e_i\Bigr) := \sum_{i=0}^m t_i e_{\alpha(i)},
+\]
+making $[n] \mapsto \lvert\Delta^n\rvert$ a cosimplicial topological space $\boldsymbol{\Delta} \to \mathbf{Top}$.
+
+\begin{defi}[\textit{Simplex category}]
+    Let $X \in \mathbf{sSet}$ be a simplicial set. The \textit{category of simplices} $\boldsymbol{\Delta} \downarrow X$ is the category whose objects are pairs $([n], \sigma)$ consisting of an object $[n] \in \boldsymbol{\Delta}$ and a morphism $\sigma \colon \Delta^n \to X$ in $\mathbf{sSet}$ (equivalently, an $n$-simplex $\sigma \in X_n$ by Proposition~\ref{Yoneda for simplicial sets}), and whose morphisms $([m], \tau) \to ([n], \sigma)$ are maps $\alpha \colon [m] \to [n]$ in $\boldsymbol{\Delta}$ making the diagram
     \[
     \begin{tikzcd}
-    \Delta^n \arrow[dd,"\theta"] \arrow[rd, "\delta"]
-    \\
-    & X 
-    \\
-    \Delta^m
-    \arrow[ru, "\omega"]
+        {\Delta^m} \arrow[rr, "{\Delta^\alpha}"] \arrow[rd, swap, "{\tau}"] & & {\Delta^n} \arrow[ld, "{\sigma}"] \\
+        & {X} &
     \end{tikzcd}
     \]
-    where $\theta$ is a map induced by a map $[m]\to [n]$ that preserve the order.
-\end{defi}
-\begin{defi}
-\label{realization functor}
-    Let's consider a simplicial set $X$ and a diagram $D=(\{\Delta^n\}_{n\in \mathbb N}, E_{n,m})$
-    where the set $E_{n,m}$ is the set of morhpisms in $\Delta \downarrow X$ between $\Delta^n$ and $\Delta^m$, thus a morphism $\phi:\Delta ^n \to \Delta^m$ is in $E_{n,m}$ if there exist $\delta:\Delta^n \to X$ and $\omega:\Delta^m \to X$ such that
-    the above diagram commutes.
-    Now we can consider $D'$ has the diagram after having applied the functor $G:\Delta\downarrow X \to \mathbf{Top}$ that sends an object $(\Delta^n, \sigma:\Delta^n \to X )\mapsto |\Delta^n|$ (the canonical geometric realization for the $n$ solid simplex) and a morphism 
-    \[
-    \phi: (\Delta^n, \sigma:\Delta^n \to X ) \to (\Delta^m, \omega:\Delta^m \to X )
-    \] 
-    in the morphism $G(\phi):=|\phi|:|\Delta^n|\to |\Delta^m|$
-    that we are going to build below.
-    We use the Yoneda lemma
-    \[
-    \mathrm{Nat}(h^A,F)\cong F(A)
-    \]
-    where $A=[n]$ and $F=\Delta^m$. In this way we get
-    \[
-    \mathrm{Nat}(\Delta^n, \Delta ^m)
-    =
-    \mathrm{Nat}(h^A,F)\cong F(A)
-    =
-    \Delta^m([n])
-    =
-    \mathrm{Hom}_{\Delta}(n,m)
-    \]
-    Thus, we can define $\phi'$ in 
-    $\mathrm{Hom}_{\Delta}(n,m)$ as the one corresponding to $\phi$ (well defined from the above bijection). Now we can define
-    $$
-    \begin{matrix}
-        |\phi|: &|\Delta^n|& \to & |\Delta^m|
-        \\
-        & \sum_{i=0}^nt_ie_i & \mapsto & \sum_{i=0}^nt_ie_{\phi'(i)}
-    \end{matrix}
-    $$
-    Finally we can define $|X|:=\mathrm{colim}(D')$ the realization functor (il funtore costruisce anche l'immagine delle evenutali mappe).
-\end{defi}
-\begin{theo}
-The realization functor is left adjoint to the singular functor in the sense that there is an isomorphism
-\[
-\hom_{\mathbf{Top}}(|X|, Y) \cong \hom_{\Delta_{\mathrm{Set}}}(X, \mathrm{Sing}(Y))
-\]
-which is natural in simplicial sets $X$ and topological spaces $Y$.
-\begin{proof}
-    We have
-    \[
-    \mathrm{Hom}_{\mathbf{Top}}(|X|,Y)
-    \cong 
-    \mathrm{Hom}_{\mathbf{Top}}(\mathrm{colim}D',Y) 
-    \cong 
-    \mathrm{Hom}_{\mathbf{Top}}(D',Y) 
-    \]
-    Now, an element $(f_{n, \sigma })_{n\in \mathbb N, \sigma \in \mathrm{Hom}_{\Delta \downarrow X}(\Delta^n, X)} \in \mathrm{Hom}_{\mathbf{Top}}(D',Y)$ is a collection of continuous maps $f_{n,\sigma}:|\Delta^n |\to Y$
-    such that is compatible with the maps in $E'$. Now it is clear that any $f_{n , \sigma} \in \{ f: |\Delta^n| \to Y \, | \, f \text{ is continuous}\}=: S(Y)(n)$. Moreover, let $g :|\Delta^n| \to Y$ be a map in $S(Y)(n)$. (...)
-\end{proof}
-\end{theo}
-\begin{lemm}
-    [Lemma 4.1.3 CTC Emily Riehl] Se ci sono due funtori aggiunti, allora 
-    \begin{equation*}
-\begin{tikzcd}
-Fc \arrow[r, "f^\sharp"] \arrow[d, "Fh"'] & d \arrow[d, "k"] \\
-Fc' \arrow[r, "g^\sharp"'] & d'
-\end{tikzcd}
-\quad \leftrightsquigarrow \quad
-\begin{tikzcd}
-c \arrow[r, "f^b"] \arrow[d, "h"'] & Gd \arrow[d, "Gk"] \\
-c' \arrow[r, "g^b"'] & Gd'
-\end{tikzcd}
-\end{equation*}
-Il diagramma a sinistra commuta se e solo se commuta quello a snsistra.
-\begin{proof}
-    La dimostraaione penso si basi sul fatto che l'isomrofismo dato dall'aggiunzione è naturale negli elementi.
-\end{proof}
-\end{lemm}
-\begin{coro}
-Dato $X$ spazio topologico allora
-\[\begin{tikzcd}
-\Lambda_k^n \arrow[r] \arrow[hook, d] & Sing(X) \\
-\Delta^n \arrow[ur, dashed]
-\end{tikzcd}
-\quad \text{in } \mathbf{sSet} \text{ corresponds to} \quad
-\begin{tikzcd}
-\mid\Lambda_k^n\mid \arrow[r] 
-\arrow[hook, d] & X \\
-\mid \Delta^n\mid \arrow[ur, dashed]
-\end{tikzcd}
-\quad \text{in } \mathbf{Top}.
-\]
-il diagramma a destra commuta se e solo se commuta quello a sinistra.
-\begin{proof}
-    Basta applicare il lemma precedente con $G=Sing$, $F=|\cdot|$ (realizzazione geometrica) e $X=d=d'$ con $k=Id$ e $\Lambda_k^n=c$, $\Delta^n=c'$ con $h$ inclusione.
-\end{proof}
-\end{coro}
-\begin{coro}
-    For any X, $Sing(X)$ is a Kan complex.
-    \begin{proof}
-        Using the above corollary we have that only have to prove that
-    \[
-    \begin{tikzcd}
-\mid\Lambda_k^n\mid \arrow[r] 
-\arrow[hook, d] & X \\
-\mid \Delta^n\mid \arrow[ur, dashed]
-\end{tikzcd}
-    \]
-    exists at least one dotted arrows such that the diagram commutes. The problem is solvable because $|\Lambda_i^n|$ is a retract of $|\Delta^n|$. \textcolor{red}{aggiungi dettagli}
-    \end{proof}
-\end{coro}
-\begin{theo}
-    $|X|$ is a CW-complex for each simplicial set $X$.
-    \begin{proof}
-        
-    \end{proof}
-\end{theo}
-
-
-\subsection{Nerve of a category}
-\begin{defi}[\textit{Nerve of a category}]
-    Let $\mathcal C$ be a category. We can define the simplical set $N(\mathcal C)$ as follows:
-    \begin{enumerate}
-        \item $N (\mathcal C)([n]):=\mathrm{Hom}_{\mathbf{Cat}
-        }([n],\mathcal C)$, \textcolor{red}{stiamo vedendo $[n]$ come categoria con ogetti interi e le mappe tra m e n rispettano l'ordine}
-
-        \item For a map $f \colon [m] \to [n]$ in $\boldsymbol{\Delta}$, the induced map
-\[
-    N(\mathcal{C})(f) \colon N(\mathcal{C})([n]) \to N(\mathcal{C})([m])
-\]
-sends a chain $(X_0 \to \cdots \to X_n)$ to the chain
-\[
-    X_{f(0)} \longrightarrow X_{f(1)} \longrightarrow \cdots \longrightarrow X_{f(m)},
-\]
-where each map $X_{f(k)} \to X_{f(k+1)}$ is the composite of the morphisms 
-$X_{f(k)} \to X_{f(k)+1} \to \cdots \to X_{f(k+1)}$ in the original chain.
-    \end{enumerate}
-    
-\textcolor{red}{definizione presa da category theory in context - RHIEL}
+    commute (equivalently, $X(\alpha)(\sigma) = \tau$).
 \end{defi}
 
-    \begin{rema}
-    More concretely, $\mathrm{N}(\mathcal{C})(n)$ is the set of all composable sequences of morphisms
-$$C_0 \xrightarrow{f_1} C_1 \xrightarrow{f_2} \cdots \xrightarrow{f_n} C_n$$
-having length $n$. Moreover we can recover the category $\mathcal C$ from its nerve. Indeed, the objects of $\mathcal C$ are all in $\mathrm{N}(\mathcal C)([0])$ (the elements of $\mathrm{N}(\mathcal C)([0])$ are also called \textit{vertices}). To get the morphism we have to see in $\mathrm{N}(\mathcal C)([1])$.
-    \end{rema}
-\begin{rema}
-    The nerve of a functor has a structure of a functor between the cateogry $\mathbf{Cat}$ and $\mathbf{sSet}$, indeed
+\begin{defi}[\textit{Geometric realization}]
+    Let $X \in \mathbf{sSet}$ be a simplicial set. Consider the forgetful functor $\Pi_X \colon \boldsymbol{\Delta} \downarrow X \to \boldsymbol{\Delta}$ sending $([n], \sigma) \mapsto [n]$, and compose it with the cosimplicial space $\lvert\Delta^\bullet\rvert \colon \boldsymbol{\Delta} \to \mathbf{Top}$ to obtain a diagram
     \[
-    \begin{matrix}
-        N :& \mathbf {Cat} & \to & \mathbf {sSet}
-        \\
-        & \mathcal C & \mapsto & N(C)
-        \\&
-        F: \mathcal C \to \mathcal D
-        & \mapsto &
-        N(F): N(\mathcal C) \to N(\mathcal D)
-    \end{matrix}
+        D_X \colon \boldsymbol{\Delta} \downarrow X \longrightarrow \mathbf{Top}, \qquad ([n], \sigma) \longmapsto \lvert\Delta^n\rvert, \qquad \alpha \longmapsto \lvert\alpha\rvert.
     \]
-    where for any $i\in \mathbb N$, the natural transformation $N(F)$ has the form
+    The \textit{geometric realization} of $X$ is the topological space
     \[
-    \begin{matrix}
-    N(F)(i):&
-    N(\mathcal C)([i]) & \to 
-    & 
-     N(\mathcal C)([i])
-     \\
-     & (c_i,f_i) & \mapsto & (F(c_i), F(f_i))
-    \end{matrix}
+        \lvert X\rvert := \operatorname{colim}_{\boldsymbol{\Delta} \downarrow X} D_X = \operatorname{colim}_{([n], \sigma) \in \boldsymbol{\Delta} \downarrow X} \lvert\Delta^n\rvert.
     \]
-    Since $F$ is a functor we have that $N$ is a functor.
-\end{rema}
-\begin{prop}
-    The nerve functor $N$ is fully faithfull.
-    \begin{proof}
-        We have to prove that the map
-        \[
-        F \mapsto N_{\mathcal C,\mathcal D}(F)
-        \]
-        is bijective. Let's consider a natural transformation 
-        \[
-        \eta :N(\mathcal C) \to N (\mathcal D)
-        \]
-        and we associate the functor
-        \[
-        \begin{matrix}
-            F_\eta: & \mathcal C & \to & \mathcal D
-            \\
-            & X & \mapsto & \eta([0])(X)
-            \\
-            & f: X \to Y & \mapsto & \eta([1])(f)
-        \end{matrix}
-        \]
-        Then we can build a map 
-        \[
-        \begin{matrix}
-            M: & \mathrm{Nat}(N(\mathcal C) , N(\mathcal D)) & \to & \mathrm{Fun}(\mathcal C, \mathcal D)
-            \\
-            & \eta & \mapsto & F_\eta
-        \end{matrix}
-        \]
-        We can prove that $M$ is the inverse for $N_{\mathcal C, \mathcal D}$. \textcolor{red}{da provare}
-    \end{proof}
-\end{prop}
+    Given a morphism $f \colon X \to Y$ in $\mathbf{sSet}$, postcomposition induces a functor $f_* \colon \boldsymbol{\Delta} \downarrow X \to \boldsymbol{\Delta} \downarrow Y$, $([n], \sigma) \mapsto ([n], f \circ \sigma)$, satisfying $D_Y \circ f_* = D_X$; by the universal property of colimits, this induces a canonical continuous map $\lvert f\rvert \colon \lvert X\rvert \to \lvert Y\rvert$. Thus $\lvert{-}\rvert \colon \mathbf{sSet} \to \mathbf{Top}$ is a functor.
+\end{defi}
 
-It is not diﬃcult to characterize those simplicial sets which arise as the
-nerve of a category:
-\begin{prop}
-{Let $K$ be a simplicial set. Then the following conditions are equivalent:}
-
-\begin{enumerate}
-    \item {There exists a small category $\mathcal{C}$ and an isomorphism $K \cong \mathrm{N}(\mathcal{C})$ \textcolor{red}{esiste una trasformazione naturale con inversa} .}
-    
-    \item {For each $0 < i < n$ and each diagram}
-    \[
-    \begin{tikzcd}
-        \Lambda^n_i \arrow[r] \arrow[d, hook] & K \\
-        \Delta^n \arrow[ur, dashed] &
-    \end{tikzcd}
-    \]
-    {there exists a} unique {dotted arrow rendering the diagram commutative.}
-\end{enumerate}
-\begin{proof}
-    Let's show that $(1) \implies (2)$. Let's suppose that $K \cong N(\mathcal C)$ for some small category $\mathcal C$ and that $f_0: \Lambda _i^n \to K$ is a map of simplicial sets (that is a natural transformation) for $i \in  \{ 1, \dots , n-1\}$. We want to show that we can extend $f_0$ to $f:\Delta^n \to K$.
-    First of all, for $k \in \{ 0, \dots , n\}$, we will write $X_k$ for the image of the vertex $\{ k \} $ of $\Lambda _i^n$, more explicitely we have:
-    \[
-    f_0:\Lambda_i^n(\{0\})\to K(0) 
-    \cong \mathcal (N(C))(0)
-    \]
-    Since
-    \[
-    \Lambda^n_i(0)=\{ p:[0] \to [n] \, \mid \, \{ i\} \cup p([0]) \neq [n]\}
-    \]
-    we define $X_k:=(\Xi(0) \circ f_0(0))(p_k)$ ($\Xi$ è isomorfismo tra N(C) e K) where
-    \[
-    \begin{matrix}
-          p_k:&[0]& \to & [n]
-    \\
-    & 0 & \mapsto &k
-    \end{matrix}
-    \]
-    (we have that $p_k \in \Lambda^n_i(0) $ since $0 < i < n$ implies $n\geq 2$).
-    Now for $k \in \{1, \dots , n \}$ we define
-    $g_k:X_{k-1}\to X_k$ the morphism in $\mathcal C$ in the following way. Let's consider the map
-    $$
-    \begin{matrix}
-    p_{k-1,k}: & \{ 0,1\} & \to & [n]
-    \\
-    & 0 & \mapsto & k-1
-    \\
-    & 1 & \mapsto & k
-    \end{matrix}
-    $$
-    and (since $n\geq 2$) we have that $p_{k-1,k} \in \Lambda_i^n([1])$.
-    Now we can consider also the 2 following diagram
-    \[
-\begin{array}{c@{\qquad}c}
-\begin{tikzcd}
-\Lambda_i^n(0)
-\arrow[d, "f_0(0)"]
-& \Lambda_i^n(1) \arrow[l, "\Lambda_i^n(\alpha)"']
-\arrow[d, "f_0(1)"]
-\\
-K(0)
-\arrow[d, "\Xi(0)"]
-& K(1)\arrow[l, "K(\alpha)"]
-\arrow[d, "\Xi(1)"]
-\\
-N(\mathcal C)(0) & N(\mathcal C)(1) \arrow[l, "N(\mathcal C)(\alpha)"]
-\end{tikzcd}
-&
-\begin{tikzcd}
-\Lambda_i^n(0)
-\arrow[d, "f_0(0)"]
-& \Lambda_i^n(1) \arrow[l, "\Lambda_i^n(\beta)"']
-\arrow[d, "f_0(1)"]
-\\
-K(0)
-\arrow[d, "\Xi(0)"]
-& K(1)\arrow[l, "K(\beta)"]
-\arrow[d, "\Xi(1)"]
-\\
-N(\mathcal C)(0) & N(\mathcal C)(1) \arrow[l, "N(\mathcal C)(\beta)"]
-\end{tikzcd}
-\end{array}
-\]
-    where
-\[\begin{matrix} \alpha:& [0] & \to &[1] \\ & 0 & \mapsto &0 \end{matrix} 
-\qquad
-\begin{matrix} \beta:& [0] & \to &[1] \\ & 0 & \mapsto &1 \end{matrix} \]
-and $\Xi$ is the natural transformation between $K$ and $N(\mathcal C)$.
-Now we have
-\[
-\Lambda^n_i(\alpha)(p_{k-1,k})
-=
-p_{k-1,k} \circ \alpha
-=
-p_{k-1}
-\]
-\[
-\Lambda^n_i(\beta)(p_{k-1,k})
-=
-p_{k-1,k} \circ \beta
-=
-p_{k}
-\]
-thus
-\[
-(\Xi(0) \circ f_0(0) \circ  \Lambda^n_i(\alpha))(p_{k-1,k})
-=
-X_{k-1}
-\]
-\[
-(\Xi(0) \circ f_0(0) \circ  \Lambda^n_i(\beta))(p_{k-1,k})
-=
-X_{k}
-\]
-On the other hand we have that $(\Xi(1) \circ f_0(1) )(p_{k-1,k})$ is an element of $N(\mathcal C)(1)$, hence is a morphism $Y_0 \overset{{g_{k}}}{\to} Y_1$ in $\mathcal C$. From the definition of the semplicial set $N(\mathcal C)$ we have that
-\[
-(N(\mathcal C)(\alpha) )(Y_0 \overset{
-{g_{k}}
-}{\to} Y_1)=Y_{\alpha(0)}=Y_0
-\]
-\[
-(N(\mathcal C)(\beta) )(Y_0 \overset{
-{g_{k}}
-}{\to} Y_1)=Y_{\alpha(0)}=Y_1
-\]
-Finally, since the two above diagram commute, we have that 
-\[
-Y_0=X_{k-1}
-\]
-and
-\[
-Y_1=X_{k}
-\]
-In this way we have proved that $g_k$ is a morphism such that $g_k: X_{k-1}\to X_k$. In this way we can define another natural transformation in the following way
-\[
-\begin{matrix}
-    f: & \Delta^n & \to & N(\mathcal C)
-    \\
-    f([j]): & \mathrm{Hom}_{\Delta}([j], [n]) & \to &N(\mathcal C)[j]
-    \\
-    & \sigma & \mapsto & (X_{\sigma(0)} \overset{g_{\sigma(1)}}{\to}  X_{\sigma(1)} \overset{g_{\sigma(2)}}{\to } \cdots 
-    \overset{g_{\sigma(j)}}{\to }X_{\sigma (j)} )
-\end{matrix}
-\]
-(le mappe in realta sono le composizioni da $g_1 \circ \dots \circ g_{\sigma(1)}$)
-And it is well defined since the maps $\sigma$ are linearly ordered (\textcolor{red}{show that is natural}). 
-Now we want to show that $f$ extend $f_0$. 
-From the lemma (\ref{lemma tecnico}) we only have to prove that 
-\[
-f|_{\Delta^{\{0, \dots, j-1, j+1, \dots n\}}}([1])
-=
-f_0|_{\Delta^{\{0, \dots, j-1, j+1, \dots n\}}}([1])
-\]
-for any $j\neq i$. We have that this condition is true by construction of $f$ \textcolor{red}{Controlla}.
-\\
-Now let's prove $(2) \implies (1)$. Let's suppose that the diagram is commutative. We can define a category $\mathcal C$ in the following way:
-\begin{itemize}
-    \item the objects of $\mathcal C$ are the vertices of $K$; i.e. $\mathrm{Ob}(\mathcal C):=K(0)$.
-
-    \item given a pair of objects $x,y \in \mathcal C$ a morphism between them is 
-    \begin{center}
-    ``an edge $e: \Delta^1 \to K$ such that $e_{|\{0\}}=x$ and $e_{|\{1\}}=y$''
-    \end{center}
-    Let's understand this definition. Let $\iota_j:\Delta^0 \to \Delta^1$ the natural transformation induced by the map $\overline { \iota_j}$ on the vertices
-    \[
-    p_0 \mapsto p_j
-    \]
-    then we have the following composition of map
-    \[
-    e \circ \iota_j: \Delta^0 \to \Delta ^1 \to K
-    \]
-    and we define $e_{|\{j\}}:=(e(0) \circ \iota_j (0))(p_0)$. In particular, using the Yoneda lemma ,the map $(e \circ \iota )(k)$ sends
-    \[
-    \begin{matrix}
-    \Delta^0 (k) & \to  &K(k)
-    \\
-    \sigma & \mapsto &  e(k) (\overline {\iota_j} \circ \sigma)
-    \end{matrix}
-    \]
-    Thus, a morphism between $x$ and $y$ is a morphism $e:\Delta^1 \to K$ such that 
-    \[
-    (e(0) \circ \iota_0(0))(p_0)
-    =x
-    \qquad
-    (e(0) \circ \iota_1(0))(p_0)
-    =y
-    \]
- by de deinition of $\iota_j$ follows $\iota_j(0)(p_0)=p_j$, thus we get the equivalent conditions
- \[
-    e(0)(p_0)
-    =x
-    \qquad
-    e(0)(p_1)
-    =y
-    \]
-    \item the identity morphism is built as follows. Let $x$ be an element of $\mathrm{Ob}(\mathcal C)$. Thus we define $\mathrm{Id}_x$ such as
+\begin{defi}[\textit{Singular simplicial set}]
+    Let $Y \in \mathbf{Top}$ be a topological space. The \textit{singular simplicial set} $\mathrm{Sing}(Y) \in \mathbf{sSet}$ is defined by:
     \begin{itemize}
-        \item 
-        \[
-        \begin{matrix}
-            \Delta^1(0) & \to &\Delta^0(0) & \to & K(0)
-            \\
-            * & \mapsto & p_0 & \mapsto & x
-        \end{matrix}
-        \]
-        \item
-        \[
-        \begin{matrix}
-            \Delta^1(k) & \to &\Delta^0(k) & \to & K(0)  &\to & K(k)
-            \\
-            * & \mapsto & p_0 & \mapsto & x & \mapsto & K(\sigma_k) (x)
-        \end{matrix}
-        \]
-        where
-        \[
-        \begin{matrix}
-        \sigma_k :& [k] & \to & [0]
-        \\
-        & n & \mapsto & 0
-        \end{matrix}
-        \]
+        \item on objects $[n] \in \boldsymbol{\Delta}$, $\mathrm{Sing}(Y)_n := \mathrm{Hom}_{\mathbf{Top}}(\lvert\Delta^n\rvert, Y)$;
+        \item on morphisms $\alpha \colon [m] \to [n]$ in $\boldsymbol{\Delta}$, $\mathrm{Sing}(Y)(\alpha) \colon \mathrm{Sing}(Y)_n \to \mathrm{Sing}(Y)_m$ is given by precomposition, $g \mapsto g \circ \lvert\alpha\rvert$.
     \end{itemize}
-    \textcolor{red}{da verificare che la mappa questa mappa rispetta la condizione di morfismo della categoria.}
+    Any continuous map $h \colon Y \to Y'$ induces a morphism $\mathrm{Sing}(h) \colon \mathrm{Sing}(Y) \to \mathrm{Sing}(Y')$ by postcomposition, defining a functor $\mathrm{Sing} \colon \mathbf{Top} \to \mathbf{sSet}$.
+\end{defi}
 
-    \item now we want to define the composition law. Thus let's consider two morphisms $f:x\to y$ and $g:y\to z$. Now, for any $k\in\mathbb N$, we can write $\Lambda_1^2(k)=\Delta^{\{0,1\}}(k)\sqcup \Delta^{\{1,2\}}(k) $ (it is clear that $\Delta^{\{0,1\}}(k) \cong \Delta^1(k)\cong \Delta^{\{1,2\}}(k)$). Thus we can define a morphism $\sigma_0$ in the following way
+\begin{theo}
+    The geometric realization functor is left adjoint to the singular functor; that is, there is a bijection
     \[
-    \begin{matrix}
-        \sigma_0: & \Lambda_1^2(k) & \to & K(k)
-        \\
-        & \psi& \mapsto & 
-    \left\{
-    \begin{matrix}
-        (f(k))(\psi) & \text{if } \psi\in  \Delta^{\{0,1\}}(k)
-        \\
-        (g(k))(\psi) & \text{if } \psi\in  \Delta^{\{1,2\}}(k)
-    \end{matrix}\right.
-    \end{matrix}
+        \mathrm{Hom}_{\mathbf{Top}}(\lvert X\rvert, Y) \cong \mathrm{Hom}_{\mathbf{sSet}}(X, \mathrm{Sing}(Y)),
     \]
-    \textcolor{red}{Mostra che è una trasformazione naturale}. Now, from the ipotesi, $\sigma_0$ induces a natural transofrmation
-    \[
-    \sigma : \Delta^2 \to K
-    \]
-    Now we can define the composition $g \circ f$ as the composition
-    \[
-    g \circ f:\Delta^1 \cong \Delta^{\{ 0,2\}} \hookrightarrow \Delta^2 \overset{\sigma}{\to}K
-    \]
-    Indeed, we clearly have that is a natural transformation. Moreover, we have that
-    \[
-    ((g\circ f) (0))(p_0)=f(0)(p_0)=x
-    \qquad 
-    ((g\circ f) (0))(p_1)=g(0)(p_1)=y
-    \]
-    Thus $g \circ f$ is actually a morphism in the category
-\end{itemize}
-Now we want to understand, how one can build $\sigma$ using the naturality.
-Indeed, let $k\in \mathbb N$, and we can consider the following commutative diagram:
-\[
-\begin{tikzcd}
-    \Delta^2(k) \arrow[d, ""] & \Delta^2(k+1) \arrow[l, ""]
-    \arrow[d, "\sigma"]
-    \\
-    K(k) & K(k+1)\arrow[l, ""]
-\end{tikzcd}
-\]
-In order to prove that the above category is forreal a category we have to do the following cheks \textcolor{blue}{SI}:
-\begin{itemize}
-    \item For any object $y$, $\mathrm{Id}_y$ is a unit for the compostion. Thus, given $x,y$ objects in $\mathcal C$ and $f$ a morphism $f:x\to y$ we have to prove that $f \circ \mathrm{Id}_x=f$ and  $\mathrm{Id}_y\circ f$. Let $k\in \mathbb N$ and $q\in \Delta^1(k)$, then we have to prove that
-    \[
-    [(f \circ \mathrm{Id}_x )(k)] (q)=[f(k)](q)
-    \]
+    natural in $X \in \mathbf{sSet}$ and $Y \in \mathbf{Top}$.
+    \begin{proof}
+        By the universal property of the colimit $\lvert X\rvert = \operatorname{colim}_{([n], \sigma) \in \boldsymbol{\Delta} \downarrow X} \lvert\Delta^n\rvert$, we have a natural bijection
+        \[
+            \mathrm{Hom}_{\mathbf{Top}}(\lvert X\rvert, Y) \cong \mathrm{Hom}_{\mathrm{Fun}(\boldsymbol{\Delta} \downarrow X, \mathbf{Top})}(D_X, \Delta_Y),
+        \]
+        where $\Delta_Y$ denotes the constant diagram at $Y$. An element of the right-hand side is a family of continuous maps $\{g_{n, \sigma} \colon \lvert\Delta^n\rvert \to Y\}_{([n], \sigma) \in \boldsymbol{\Delta} \downarrow X}$ (so each $g_{n, \sigma} \in \mathrm{Sing}(Y)_n$) such that for every morphism $\alpha \colon ([m], \tau) \to ([n], \sigma)$ in $\boldsymbol{\Delta} \downarrow X$ (meaning $X(\alpha)(\sigma) = \tau$), we have
+        \[
+            g_{n, \sigma} \circ \lvert\alpha\rvert = g_{m, \tau}, \quad \text{i.e.,} \quad \mathrm{Sing}(Y)(\alpha)(g_{n, \sigma}) = g_{m, X(\alpha)(\sigma)}.
+        \]
+        Identifying $\sigma \colon \Delta^n \to X$ with the $n$-simplex $\sigma_n(\mathrm{id}_{[n]}) \in X_n$ via Proposition~\ref{Yoneda for simplicial sets}, the assignment $\sigma \mapsto g_{n, \sigma}$ defines for each $n \geq 0$ a map of sets $\eta_n \colon X_n \to \mathrm{Sing}(Y)_n$, and the compatibility condition above is precisely the naturality condition $\mathrm{Sing}(Y)(\alpha) \circ \eta_n = \eta_m \circ X(\alpha)$ for all $\alpha \colon [m] \to [n]$. Hence this assignment gives a bijection with $\mathrm{Nat}(X, \mathrm{Sing}(Y)) = \mathrm{Hom}_{\mathbf{sSet}}(X, \mathrm{Sing}(Y))$, which is natural in both $X$ and $Y$.
+    \end{proof}
+\end{theo}
 
-    \item the composition is associative.
-    
-\end{itemize}
-\textcolor{red}{devi scrivere entrambi i punti sopra} In this way, we have a well defined category $\mathcal C$ and we can define a natural transformation
-\[
-\begin{matrix}
-    \phi : & N(\mathcal C) & \to & K
-\end{matrix}
-\]
-where  
-\[
-\begin{matrix}
-    \phi(0) : & N(\mathcal C)(0) & \to & K(0)
-    \\
-    & X & \mapsto & X
-\end{matrix}
-\]
-is the identity (since we have $\mathrm{Ob}(\mathcal C):=K(0)$)
-In order to define  $\phi(i)$, we have to give an element in $K(i)$. Using the isomorphism given by the Yoneda lemma, it suffices to give a natural transformation in $\mathrm{Nat} (\Delta^i , K)$ that is a 
-\[
-\begin{matrix}
-    \phi(i) : & N(\mathcal C)(i) & \to & K(i)
-    \\
-    & (x_1 \overset{e_1}{\to} \cdots \overset{e_{i-1}}{\to}  x_i) & \mapsto & X
-\end{matrix}
-\]
-\end{proof}
+\begin{defi}[\textit{Kan complex and $\infty$-category}]
+    Let $K \in \mathbf{sSet}$ be a simplicial set.
+    \begin{enumerate}
+        \item We say that $K$ is a \textit{Kan complex} if for all integers $0 \leq i \leq n$ with $n \geq 1$ and every morphism $f_0 \colon \Lambda^n_i \to K$ in $\mathbf{sSet}$, there exists a morphism $f \colon \Delta^n \to K$ rendering the diagram
+        \[
+        \begin{tikzcd}
+            {\Lambda^n_i} \arrow[r, "{f_0}"] \ar[d, hook] & {K} \\
+            {\Delta^n} \arrow[ur, dashed, swap, "{f}"] &
+        \end{tikzcd}
+        \]
+        commutative (i.e., every horn in $K$ admits a filler).
+        \item Weakening the lifting condition to \emph{inner} horns, we say that $K$ is an \textit{$\infty$-category} (or \textit{quasicategory}) if for all integers $0 < i < n$ and every morphism $f_0 \colon \Lambda^n_i \to K$ in $\mathbf{sSet}$, there exists a (not necessarily unique) morphism $f \colon \Delta^n \to K$ rendering the diagram above commutative.
+    \end{enumerate}
+\end{defi}
+
+\begin{rema}
+    In particular, every Kan complex is an $\infty$-category: as we will see via the nerve construction below, Kan complexes correspond to $\infty$-groupoids (in which all $1$-morphisms are invertible up to higher homotopy), whereas $\infty$-categories allow non-invertible morphisms by requiring fillers only for inner horns $0 < i < n$.
+\end{rema}
+
+\begin{lemm}
+\label{lem:adjunction_lifting}
+    Let $F \colon \mathcal{C} \rightleftarrows \mathcal{D} \colon G$ be an adjunction. Then a commutative square in $\mathcal{D}$ on the left corresponds under transposition to a commutative square in $\mathcal{C}$ on the right:
+    \[
+    \begin{tikzcd}
+        {Fc} \arrow[r, "{f^\sharp}"] \arrow[d, swap, "{Fh}"] & {d} \arrow[d, "{k}"] \\
+        {Fc'} \arrow[r, swap, "{g^\sharp}"] & {d'}
+    \end{tikzcd}
+    \quad \leftrightsquigarrow \quad
+    \begin{tikzcd}
+        {c} \arrow[r, "{f^b}"] \arrow[d, swap, "{h}"] & {Gd} \arrow[d, "{Gk}"] \\
+        {c'} \arrow[r, swap, "{g^b}"] & {Gd'}
+    \end{tikzcd}
+    \]
+    \begin{proof}
+        By naturality of the adjunction isomorphism $\Phi_{x,y} \colon \mathrm{Hom}_{\mathcal{D}}(Fx, y) \xrightarrow{\sim} \mathrm{Hom}_{\mathcal{C}}(x, Gy)$, we have
+        \[
+            \Phi_{c, d'}(k \circ f^\sharp) = Gk \circ \Phi_{c, d}(f^\sharp) = Gk \circ f^b
+            \quad \text{and} \quad
+            \Phi_{c, d'}(g^\sharp \circ Fh) = \Phi_{c', d'}(g^\sharp) \circ h = g^b \circ h.
+        \]
+        Since $\Phi_{c, d'}$ is bijective, $k \circ f^\sharp = g^\sharp \circ Fh$ holds if and only if $Gk \circ f^b = g^b \circ h$.
+    \end{proof}
+\end{lemm}
+
+\begin{coro}
+\label{cor:horn_adjunction}
+    Let $X \in \mathbf{Top}$ be a topological space. Solving a lifting problem in $\mathbf{sSet}$ on the left is equivalent to solving the transposed lifting problem in $\mathbf{Top}$ on the right:
+    \[
+    \begin{tikzcd}
+        {\Lambda_i^n} \arrow[r, "{f_0}"] \ar[hook, d] & {\mathrm{Sing}(X)} \\
+        {\Delta^n} \arrow[ur, dashed, swap, "{f}"] &
+    \end{tikzcd}
+    \qquad \leftrightsquigarrow \qquad
+    \begin{tikzcd}
+        {\lvert\Lambda_i^n\rvert} \arrow[r, "{f_0^\sharp}"] \ar[hook, d] & {X} \\
+        {\lvert\Delta^n\rvert} \arrow[ur, dashed, swap, "{f^\sharp}"] &
+    \end{tikzcd}
+    \]
+    \begin{proof}
+        Apply Lemma~\ref{lem:adjunction_lifting} to the adjunction $\lvert{-}\rvert \dashv \mathrm{Sing}$ with $c = \Lambda^n_i$, $c' = \Delta^n$, $h \colon \Lambda^n_i \hookrightarrow \Delta^n$, $d = d' = X$, and $k = \mathrm{id}_X$. (Note that $\lvert{-}\rvert$ preserves the monomorphism $\Lambda^n_i \hookrightarrow \Delta^n$, identifying $\lvert\Lambda^n_i\rvert$ with the union of all $(n-1)$-dimensional faces of $\lvert\Delta^n\rvert$ except the $i$-th face.)
+    \end{proof}
+\end{coro}
+
+\begin{coro}
+    For any topological space $X$, the singular simplicial set $\mathrm{Sing}(X)$ is a Kan complex (and hence, in particular, an $\infty$-category).
+    \begin{proof}
+        By Corollary~\ref{cor:horn_adjunction}, it suffices to show that every continuous map $f_0^\sharp \colon \lvert\Lambda^n_i\rvert \to X$ extends along the inclusion $\iota \colon \lvert\Lambda^n_i\rvert \hookrightarrow \lvert\Delta^n\rvert$. Geometrically, $\lvert\Lambda^n_i\rvert$ is the union of all faces of the standard $n$-simplex $\lvert\Delta^n\rvert$ except the face opposite to the $i$-th vertex $e_i$. Projecting from a point $p$ lying outside $\lvert\Delta^n\rvert$ near the barycenter of the missing $i$-th face defines a continuous retraction $r \colon \lvert\Delta^n\rvert \to \lvert\Lambda^n_i\rvert$ (so that $r \circ \iota = \mathrm{id}_{\lvert\Lambda^n_i\rvert}$). Setting $f^\sharp := f_0^\sharp \circ r \colon \lvert\Delta^n\rvert \to X$ yields $f^\sharp \circ \iota = f_0^\sharp$, completing the proof.
+    \end{proof}
+\end{coro}
+
+\begin{theo}
+    For every simplicial set $X \in \mathbf{sSet}$, the geometric realization $\lvert X\rvert$ admits the structure of a CW-complex, with one $n$-cell for each non-degenerate $n$-simplex of $X$.
+\end{theo}
+
+\subsection{The nerve of a category}
+
+Viewing each linearly ordered set $[n]$ as a small category (with objects $\{0, \dots, n\}$ and a unique morphism $i \to j$ whenever $i \leq j$), every order-preserving map $f \colon [m] \to [n]$ in $\boldsymbol{\Delta}$ is a functor.
+
+\begin{defi}[\textit{Nerve of a category}]
+    Let $\mathcal{C}$ be a small category. The \textit{nerve} of $\mathcal{C}$ is the simplicial set $N(\mathcal{C}) \in \mathbf{sSet}$ defined as follows:
+    \begin{enumerate}
+        \item On objects $[n] \in \boldsymbol{\Delta}$, $N(\mathcal{C})([n]) := \mathrm{Hom}_{\mathbf{Cat}}([n], \mathcal{C})$.
+        \item On morphisms $f \colon [m] \to [n]$ in $\boldsymbol{\Delta}$, the induced map $N(\mathcal{C})(f) \colon N(\mathcal{C})([n]) \to N(\mathcal{C})([m])$ sends a chain $(X_0 \to \cdots \to X_n)$ to the chain
+        \[
+            X_{f(0)} \longrightarrow X_{f(1)} \longrightarrow \cdots \longrightarrow X_{f(m)},
+        \]
+        where each map $X_{f(k)} \to X_{f(k+1)}$ is the composite of the morphisms $X_{f(k)} \to X_{f(k)+1} \to \cdots \to X_{f(k+1)}$ in the original chain (or $\mathrm{id}_{X_{f(k)}}$ if $f(k) = f(k+1)$).
+    \end{enumerate}
+\end{defi}
+
+\textcolor{red}{scrivi che si puo definire anche usando s-i
+ e D-j e prendendo la generazione del sottosimpliciale da questi.}
+
+\begin{rema}
+    More concretely, $N(\mathcal{C})([n])$ is the set of all composable sequences of morphisms
+    \[
+        C_0 \xrightarrow{f_1} C_1 \xrightarrow{f_2} \cdots \xrightarrow{f_n} C_n
+    \]
+    of length $n$. Moreover, we can recover the category $\mathcal{C}$ from its nerve: the objects of $\mathcal{C}$ are the elements of $N(\mathcal{C})([0])$ (also called \textit{vertices}), and the morphisms of $\mathcal{C}$ are the elements of $N(\mathcal{C})([1])$.
+\end{rema}
+
+\begin{rema}
+    The nerve construction extends to a functor $N \colon \mathbf{Cat} \to \mathbf{sSet}$ given by
+    \[
+        \begin{matrix}
+            N \colon & \mathbf{Cat} & \longrightarrow & \mathbf{sSet} \\
+            & \mathcal{C} & \longmapsto & N(\mathcal{C}) \\
+            & (F \colon \mathcal{C} \to \mathcal{D}) & \longmapsto & (N(F) \colon N(\mathcal{C}) \to N(\mathcal{D}))
+        \end{matrix}
+    \]
+    where for any $i \in \mathbb{N}$, the component $N(F)([i])$ is given by
+    \[
+        \begin{matrix}
+            N(F)([i]) \colon & N(\mathcal{C})([i]) & \longrightarrow & N(\mathcal{D})([i]) \\
+            & (c_0 \xrightarrow{f_1} \cdots \xrightarrow{f_i} c_i) & \longmapsto & (F(c_0) \xrightarrow{F(f_1)} \cdots \xrightarrow{F(f_i)} F(c_i))
+        \end{matrix}
+    \]
+    Since $F$ is a functor, $N(F)$ is a natural transformation and $N$ is a functor.
+\end{rema}
+
+\begin{prop}
+    The nerve functor $N \colon \mathbf{Cat} \to \mathbf{sSet}$ is fully faithful.
+    \begin{proof}
+        We must prove that for any small categories $\mathcal{C}$ and $\mathcal{D}$, the map
+        \[
+            N_{\mathcal{C},\mathcal{D}} \colon \mathrm{Fun}(\mathcal{C}, \mathcal{D}) \longrightarrow \mathrm{Nat}(N(\mathcal{C}), N(\mathcal{D})), \qquad F \longmapsto N_{\mathcal{C},\mathcal{D}}(F) := N(F)
+        \]
+        is bijective. Given a natural transformation $\eta \colon N(\mathcal{C}) \to N(\mathcal{D})$, we associate to it the functor
+        \[
+            \begin{matrix}
+                F_\eta \colon & \mathcal{C} & \longrightarrow & \mathcal{D} \\
+                & X & \longmapsto & \eta([0])(X) \\
+                & (f \colon X \to Y) & \longmapsto & \eta([1])(f)
+            \end{matrix}
+        \]
+        We check that $F_\eta$ is indeed a functor: naturality of $\eta$ along $d^1, d^0 \colon [0] \to [1]$ ensures that $\eta([1])(f)$ has domain $\eta([0])(X)$ and codomain $\eta([0])(Y)$; naturality along $s^0 \colon [1] \to [0]$ gives $F_\eta(\mathrm{id}_X) = \eta([1])(s_0(X)) = s_0(\eta([0])(X)) = \mathrm{id}_{F_\eta(X)}$; and naturality along $d^2, d^0, d^1 \colon [1] \to [2]$ applied to a composable pair $X \xrightarrow{f} Y \xrightarrow{g} Z$ yields $F_\eta(g \circ f) = F_\eta(g) \circ F_\eta(f)$.
+
+        We can therefore define a map
+        \[
+            \begin{matrix}
+                M \colon & \mathrm{Nat}(N(\mathcal{C}), N(\mathcal{D})) & \longrightarrow & \mathrm{Fun}(\mathcal{C}, \mathcal{D}) \\
+                & \eta & \longmapsto & F_\eta
+            \end{matrix}
+        \]
+        Clearly $(M \circ N_{\mathcal{C},\mathcal{D}})(F) = F_{N(F)} = F$. Conversely, for any $\eta \in \mathrm{Nat}(N(\mathcal{C}), N(\mathcal{D}))$ and any $n$-simplex $\sigma = (X_0 \xrightarrow{f_1} \cdots \xrightarrow{f_n} X_n) \in N(\mathcal{C})([n])$, naturality of $\eta$ with respect to the maps $\alpha_r \colon [1] \to [n]$ ($0 \mapsto r-1$, $1 \mapsto r$) implies that the $r$-th morphism of $\eta([n])(\sigma)$ is $\eta([1])(f_r) = F_\eta(f_r)$, whence $\eta([n])(\sigma) = N(F_\eta)([n])(\sigma)$. Thus $N_{\mathcal{C},\mathcal{D}}(F_\eta) = \eta$, proving that $M$ is the inverse of $N_{\mathcal{C},\mathcal{D}}$.
+    \end{proof}
 \end{prop}
+
 \begin{lemm}
 \label{lemma tecnico}
-Let's fix $n,i\in \mathbb N$ with $i\neq 0,n$ and let's consider $f,f':\Lambda ^n_i \to N(\mathcal C)$ two morphisms of simplicial set. If
-\[
-f|_{\Delta^{\{0, \dots, j-1, j+1, \dots n\}}}([1])
-=
-f'|_{\Delta^{\{0, \dots, j-1, j+1, \dots n\}}}([1])
-\]
-for any $j \neq i$ then we have that $f=f'$.
-\footnote{In this two results, we are using the notation
-$\Delta^{\{0, \dots, j-1, j+1, \dots n\}}[k]=\{ q: [k] \to [n] \, | \, q$ is a linearly ordered map such that $q([k]) \subset \{0, \dots, j-1, j+1, \dots n\}\}$. In this way we clearly have that $\Delta^{\{0, \dots, j-1, j+1, \dots n\}}$ is a subfunctor of $\Delta^n$.
-}
-\begin{proof}
-    Let's fix $k \in \mathbb N$, we want to prove that $f(k)=f'(k)$. Let consider $q \in \Lambda_i^n(k)$, thus we have that
-    $\{ i \} \cup q([k])\neq [n]$, therefore there exists an index $j \in \{0 , \dots , n  \}$ such that $j \neq i $ and $j \notin q([k])$. Thus we have that $q \in \Delta ^{\{0, \dots , j-1 , j+1, \dots n\}}([k])$. Now, if we had
+    Fix $n, i \in \mathbb{N}$ with $0 < i < n$, and let $f, f' \colon \Lambda^n_i \to N(\mathcal{C})$ be two morphisms of simplicial sets. If
     \[
-f|_{\Delta^{\{0, \dots, j-1, j+1, \dots n\}}}([k])
-=
-f'|_{\Delta^{\{0, \dots, j-1, j+1, \dots n\}}}([k])
-\]
-for any $k$, then we would have the claim. Thus, we now have to prove that. In order to do this, let's consider now $q\in \Delta^{\{0, \dots, j-1, j+1, \dots n\}}[k]$. Thus we get
-$$
-\begin{matrix}
-f(k)(q) \in N(\mathcal C)(k)
-\\
-f'(k)(q) \in N(\mathcal C)(k)
-\end{matrix}
-$$
-that are two sequences of $k$ morphism in $\mathcal C$, respectively
-\[
-\begin{matrix}
-    X_{q(0)} \overset{g_{q(1)}}{\to}
-X_{q(1)} \overset{g_{q(2)}}{\to}
-\cdots 
-\overset{g_{q(k)}}{\to}
-X_{q(k)}
-\\
-Y_{q(0)} \overset{h_{q(1)}}{\to}
-Y_{q(1)} \overset{h_{q(2)}}{\to}
-\cdots 
-\overset{h_{q(k)}}{\to}
-Y_{q(k)}
-\end{matrix}
-\]
-\footnote{
-    Glindici sono con $q$ perché $f$ è trasformazione naturale e quindi abbiamo che se $q\circ \alpha_{r'}=q\circ \alpha_{r''}$ allora abbiamo che anche le loro immagini dentro $N(\mathcal C)(1)$ coincideranno (quindi saranno la stessa mappa). La condizione $q\circ \alpha_{r'}=q\circ \alpha_{r''}$ equivale a dire che due indici diversi vengono mandati da $q$ nello stesso indice. Mettendo tutto insieme vuol dire che, se $q$ ha lo stesso valore su due indici $i,j$, allora quando vedrò gli oggetti $X_i $ e  $X_j$ questi in realtà saranno lo stesso oggetto, e quindi possiamo indicizzare gli ogetti con $q(i)$. Lo stesso vale per le mappe.
-}
-Let's now define, for any $r \in \{ 1, \dots , k\}$
-$$
-\begin{matrix}
-\alpha_r: &[1]  & \to & [k]
-\\
-& 0 & \mapsto & r-1
-\\
-& 1 & \mapsto & r
-\end{matrix}
-$$
-and lets consider the following diagrams
-\[
-\begin{tikzcd}
-\Delta^{\{0, \dots, j-1, j+1, \dots n\}}[1]
-\arrow[d, "f(1) (\text{resp. }f'(1))"]
-& &  &\Delta^{\{0, \dots, j-1, j+1, \dots n\}}[k]\arrow[lll, "\Delta^{\{0, \dots, j-1, j+1, \dots n\}}(\alpha_r)"']
-\arrow[d, "f(k)(\text{resp. }f'(1))"]
-\\
-N(\mathcal C)([1]) & && N(\mathcal C)([k]) \arrow[lll, "N(\mathcal C)(\alpha_r)"]
-\end{tikzcd}
-\]
-Since the above diagrams are all commutative (from the naturality of $f$) we have that 
-\[
-\begin{matrix}
-f(1) (q \circ \alpha_r)
-=
-N(\mathcal C)(\alpha_r)(X_0 \overset{g_1}{\to}
-X_{q(0)} \overset{g_{q(1)}}{\to}
-X_{q(1)} \overset{g_{q(2)}}{\to}
-\cdots 
-\overset{g_{q(k)}}{\to}
-X_{q(k)})
-\\
-f'(1) (q \circ \alpha_r)
-=
-N(\mathcal C)(\alpha_r)(Y_0 \overset{h_1}{\to}
-Y_{q(0)} \overset{h_{q(1)}}{\to}
-Y_{q(1)} \overset{h_{q(2)}}{\to}
-\cdots 
-\overset{h_{q(k)}}{\to}
-Y_{q(k)})
-\end{matrix}
-\]
-that imply:
-\begin{itemize}
-    \item [$r\neq j+1$:] then we have
-    \[
-    \begin{matrix}
-f(1) (q \circ \alpha_r)
-=
-N(\mathcal C)(\alpha_r)(X_0 \overset{g_1}{\to}
-X_1 \overset{g_2}{\to}
-\cdots 
-\overset{g_k}{\to}
-X_k)
-=
-X_{(r-1)} \overset{{g_{(r)}}}{\to}X_{(r)}
-\\
-f'(1) (q \circ \alpha_r)
-=
-N(\mathcal C)(\alpha_r)(Y_0 \overset{h_1}{\to}
-Y_1 \overset{h_2}{\to}
-\cdots 
-\overset{h_k}{\to}
-Yk)
-=
-Y_{(r-1)} \overset{h_{(r)}}{\to}Y_{(r)}
-\end{matrix}
-\]
-\item [ $r= j+1$:](non sere distinguere i casi) then we have
-    \[
-    \begin{matrix}
-f(1) (q \circ \alpha_{j+1})
-=
-N(\mathcal C)(\alpha_{j+1})(X_0 \overset{g_1}{\to}
-X_1 \overset{g_2}{\to}
-\cdots 
-\overset{g_k}{\to}
-X_k)
-=
-X_{(j-1)} \overset{g_{j } \circ g_{(j+1)}}{\longrightarrow}X_{(j+1)}
-\\
-f'(1) (q \circ \alpha_{j+1})
-=
-N(\mathcal C)(\alpha_{j+1})(Y_0 \overset{h_1}{\to}
-Y_1 \overset{h_2}{\to}
-\cdots 
-\overset{h_k}{\to}
-Y_k)
-=
-Y_{(j-1)} \overset{h_{(j) } \circ h_{(j+1)}}{\longrightarrow}Y_{(j+1)}
-\end{matrix}
-\]
-\end{itemize}
-Since we  have that $q\circ \alpha_r \in  \Delta^{\{0, \dots, j-1, j+1, \dots n\}}[1]$ we also get 
-\[
-f(1) (q \circ \alpha_{r})
-=
-f'(1) (q \circ \alpha_{r})
-\]
-Finally, combining all the equalities above, we get that the two sequences $$X_{i-1}\overset{g_i}{\to}$$
-and
-$$Y_{i-1}\overset{h_i}{\to}$$
-are equal. Thus $f=f'$.
-\end{proof}
+        f|_{\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}}([1])
+        =
+        f'|_{\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}}([1])
+    \]
+    for every $j \neq i$, then $f = f'$.
+    \footnote{In these two results, we use the notation $\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}([k]) := \{ q \colon [k] \to [n] \mid q \text{ is an order-preserving map such that } q([k]) \subseteq \{0, \dots, j-1, j+1, \dots, n\} \}$. Clearly, $\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}$ is a subfunctor of $\Delta^n$.}
+    \begin{proof}
+        Fix $k \in \mathbb{N}$; we want to prove that $f([k]) = f'([k])$. Let $q \in \Lambda_i^n([k])$, so that $\{i\} \cup q([k]) \neq [n]$. Therefore, there exists an index $j \in \{0, \dots, n\}$ such that $j \neq i$ and $j \notin q([k])$, which means $q \in \Delta^{\{0, \dots, j-1, j+1, \dots, n\}}([k])$. Thus, it suffices to show that
+        \[
+            f|_{\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}}([k])
+            =
+            f'|_{\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}}([k])
+        \]
+        for every $k \geq 0$.
+
+        For $k = 0$, since $n \geq 2$, the set $\{0, \dots, j-1, j+1, \dots, n\}$ contains at least two elements, so any $q \colon [0] \to [n]$ in $\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}([0])$ factors as $q = \tilde{q} \circ d^1$ for some $\tilde{q} \in \Delta^{\{0, \dots, j-1, j+1, \dots, n\}}([1])$. By naturality, $f([0])(q) = N(\mathcal{C})(d^1)(f([1])(\tilde{q})) = N(\mathcal{C})(d^1)(f'([1])(\tilde{q})) = f'([0])(q)$.
+
+        Now let $k \geq 1$ and consider $q \in \Delta^{\{0, \dots, j-1, j+1, \dots, n\}}([k])$. Then
+        \[
+            f([k])(q) \in N(\mathcal{C})([k]) \qquad \text{and} \qquad f'([k])(q) \in N(\mathcal{C})([k])
+        \]
+        are two strings of $k$ composable morphisms in $\mathcal{C}$, respectively
+        \[
+            X_{q(0)} \xrightarrow{g_{q(1)}} X_{q(1)} \xrightarrow{g_{q(2)}} \cdots \xrightarrow{g_{q(k)}} X_{q(k)}
+            \qquad \text{and} \qquad
+            Y_{q(0)} \xrightarrow{h_{q(1)}} Y_{q(1)} \xrightarrow{h_{q(2)}} \cdots \xrightarrow{h_{q(k)}} Y_{q(k)}.
+        \]
+        \footnote{The indices are written with $q$ because $f$ is a natural transformation: if $q \circ \alpha_{r'} = q \circ \alpha_{r''}$, then their images in $N(\mathcal{C})([1])$ coincide. The condition $q \circ \alpha_{r'} = q \circ \alpha_{r''}$ means that two distinct indices are sent by $q$ to the same value; hence, whenever $q$ takes the same value on two indices, the corresponding objects and morphisms coincide, so we may index them by $q(r)$.}
+        For each $r \in \{1, \dots, k\}$, define
+        \[
+            \begin{matrix}
+                \alpha_r \colon & [1] & \longrightarrow & [k] \\
+                & 0 & \longmapsto & r-1 \\
+                & 1 & \longmapsto & r
+            \end{matrix}
+        \]
+        By naturality of $f$ and $f'$, we have the commutative diagrams (shown for $f$, and analogously for $f'$):
+        \[
+        \begin{tikzcd}
+            {\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}([1])}
+            \arrow[d, swap, "{f([1])}"]
+            & & & {\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}([k])}
+            \arrow[lll, swap, "{\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}(\alpha_r)}"]
+            \arrow[d, "{f([k])}"]
+            \\
+            {N(\mathcal{C})([1])} & & & {N(\mathcal{C})([k])} \arrow[lll, "{N(\mathcal{C})(\alpha_r)}"]
+        \end{tikzcd}
+        \]
+        From the commutativity of these diagrams, we obtain
+        \begin{align*}
+            f([1])(q \circ \alpha_r)
+            &= N(\mathcal{C})(\alpha_r)\bigl(X_{q(0)} \xrightarrow{g_{q(1)}} X_{q(1)} \xrightarrow{g_{q(2)}} \cdots \xrightarrow{g_{q(k)}} X_{q(k)}\bigr)
+            = \bigl(X_{q(r-1)} \xrightarrow{g_{q(r)}} X_{q(r)}\bigr), \\
+            f'([1])(q \circ \alpha_r)
+            &= N(\mathcal{C})(\alpha_r)\bigl(Y_{q(0)} \xrightarrow{h_{q(1)}} Y_{q(1)} \xrightarrow{h_{q(2)}} \cdots \xrightarrow{h_{q(k)}} Y_{q(k)}\bigr)
+            = \bigl(Y_{q(r-1)} \xrightarrow{h_{q(r)}} Y_{q(r)}\bigr).
+        \end{align*}
+        Since $q \circ \alpha_r \in \Delta^{\{0, \dots, j-1, j+1, \dots, n\}}([1])$, by hypothesis we have
+        \[
+            f([1])(q \circ \alpha_r) = f'([1])(q \circ \alpha_r)
+        \]
+        for every $r \in \{1, \dots, k\}$. Combining these equalities across all $r \in \{1, \dots, k\}$, we conclude that the two strings of morphisms are equal, so $f([k])(q) = f'([k])(q)$. Thus $f = f'$.
+    \end{proof}
 \end{lemm}
-\textcolor{red}{Ho saltato delle pagine (fino a 14) }
-\begin{defi}[$\infty$-\textit{category}] An $\infty$\textit{-category} is a simplicial set $K$ which has the following property: for any $0 < i < n$, any map $f_0 : \Lambda^n_i \to K$ admits an extension $f : \Delta^n \to K$.
-\end{defi}
-\begin{rema}
-    Let consider the diagram $D:$
-    \[
-    \Delta^1 \overset{p_1 \circ \cdot}{\longleftarrow}
-    \Delta^0\overset{p_1 \circ \cdot}{ \longrightarrow}
-    \Delta^1
-    \]
-    One can prove that $$\mathrm{colim}(D)=\Lambda_2^2$$
-    Thus we have
-    \[
-    \mathrm{Hom}(\Lambda_2^2, N(C))\cong \mathrm{Hom}(D, N(C))
-    \]
-    Now, an element in $\mathrm{Hom}(D, N(C))$ is couple $(\alpha,\beta)$ of natural transformation of the form 
-    \[
-    \begin{tikzcd}
-    &  N(C)
-    \\
-    \Delta^1 \arrow[ur, "\alpha"] & 
-    \Delta^0 \arrow[l, "p_1 \circ \cdot "] \arrow[r, "p_1 \circ \cdot "'] 
-    & \Delta^1 \arrow[ul, "\beta "']
-    \end{tikzcd}
-    \]
-    the diagrma commutes.
-    Now, using the yoneda lemma $\mathrm{Hom}(\Delta^1, N(C))\cong N(C)(1)$ and the fact that the diagram commute, the above diagram corresponds to ask to morphisms
-    \[
-    f: A \to B
-    \quad 
-    g: C \to D
-      \]
-    where the condition of commutatvie for the diagram corresond to ask $B=D$. Thus a natural trnasormation $\Lambda_2^2\to N(C)$ corresponds to maps
-    \[
-    \begin{tikzcd}
-        f_0:C_0 \to C_2 
-        \quad
-        f_1:C_1 \to C_2
-    \end{tikzcd}
-    \]
-    Again, asking a map $\Delta^2 \to N(C)$ corresponds to two maps
-    \[
-    A \overset{f}{\to} B \overset{g}{\to } C
-    \]
-    As before,
-    \[
-    \mathrm{Hom}(\Lambda_2^2, \Delta^2)
-    \cong 
-    \mathrm{Hom}(D, \Delta^2)
-    \]
-    where an element in the second set is $(\delta,\gamma)$ a couple of natural transformation. Now, the inclusion in the diagram corresponds to the couple
-    \[
-    \begin{matrix}
-    \delta(k) : & \Delta^1(k) & \to & \Delta^2(k)
-    \\ 
-    & \phi & \mapsto & q \circ\phi 
-    \end{matrix}
-    \]
-    \[
-    \begin{matrix}
-    \gamma(k) : & \Delta^1(k) & \to & \Delta^2(k)
-    \\ 
-    & \phi & \mapsto & p \circ\phi 
-    \end{matrix}
-    \]
-    where $q:(0,1) \mapsto(1,2) $ and $p:(0,1) \mapsto(0,2) $.Thus, asking to the diagram commuting means to ask that 
-    $f_0=g \circ f$ and $f_1=g$. Thus, we have 
-    \[
-    C_0 \overset{f}{\to} C_1\overset{f_1}{\to } C_2
-    \]
-    and
-    requiring the existence of a dotted line such that the diagram commute is equivalent to require a map $f$ as above such that $f_1\circ f=f_0$. is evident that in an arbitrary category, this is not true, (and is the definition of a grupoid ?)
-\end{rema}
-\begin{exam}
-    Changing the diagram of the colimit in 
-    \[
-    \Delta^1 \overset{p_0 \circ \cdot}{\longleftarrow}
-    \Delta^0\overset{p_1 \circ \cdot}{ \longrightarrow}
-    \Delta^1
-    \]
-    one get that $\operatorname{colim}(D)=\Lambda^2_1$.
-    Hence, a map extending the diagram
-    \[
-    \begin{tikzcd}
-        \Lambda_1^2 \arrow[d, "i"] \arrow[r, "f"] & N(C)
-        \\
-        \Delta^2_1 \arrow[ur, "g"]
-    \end{tikzcd}
-    \]
-    correspond to a map $a$ such that the diagram commute
-    \[
-    \begin{tikzcd}
-    & c_1 \arrow[rd]
-    \\
-      c_0 \arrow[ur ] \arrow[rr, "a"]& & c_2  
-    \end{tikzcd}
-    \]
+
+It is not difficult to characterize those simplicial sets which arise as the nerve of a category:
+
+\begin{prop}
+    Let $K$ be a simplicial set. Then the following conditions are equivalent:
+    \begin{enumerate}
+        \item There exists a small category $\mathcal{C}$ and an isomorphism $K \cong N(\mathcal{C})$ in $\mathbf{sSet}$ (i.e., a natural isomorphism $\Xi \colon K \xrightarrow{\sim} N(\mathcal{C})$).
+        \item For each $0 < i < n$ and each diagram
+        \[
+        \begin{tikzcd}
+            {\Lambda^n_i} \arrow[r, "{f_0}"] \ar[d, hook] & {K} \\
+            {\Delta^n} \arrow[ur, dashed, swap, "{f}"] &
+        \end{tikzcd}
+        \]
+        there exists a \emph{unique} dotted arrow rendering the diagram commutative.
+    \end{enumerate}
+    In particular, the nerve $N(\mathcal{C})$ of any small category $\mathcal{C}$ is an $\infty$-category.
+    \begin{proof}
+        \begin{itemize}[align=left, leftmargin=2.8em]
+            \item[$(1) \implies (2)$] Suppose that $\Xi \colon K \xrightarrow{\sim} N(\mathcal{C})$ is an isomorphism of simplicial sets for some small category $\mathcal{C}$, and let $f_0 \colon \Lambda_i^n \to K$ be a morphism of simplicial sets (that is, a natural transformation) with $i \in \{1, \dots, n-1\}$ (note that $0 < i < n$ implies $n \geq 2$). We want to show that we can extend $f_0$ uniquely to $f \colon \Delta^n \to K$.
+
+            First, for $k \in \{0, \dots, n\}$, consider the map
+            \[
+                \begin{matrix}
+                    p_k \colon & [0] & \longrightarrow & [n] \\
+                    & 0 & \longmapsto & k
+                \end{matrix}
+            \]
+            Since $n \geq 2$, we have $p_k \in \Lambda^n_i([0]) = \{ p \colon [0] \to [n] \mid \{i\} \cup p([0]) \neq [n] \}$. We define $X_k := (\Xi([0]) \circ f_0([0]))(p_k) \in \mathrm{Ob}(\mathcal{C})$.
+
+            Next, for $k \in \{1, \dots, n\}$, we define a morphism $g_k \colon X_{k-1} \to X_k$ in $\mathcal{C}$ as follows. Consider the map
+            \[
+                \begin{matrix}
+                    p_{k-1,k} \colon & [1] & \longrightarrow & [n] \\
+                    & 0 & \longmapsto & k-1 \\
+                    & 1 & \longmapsto & k
+                \end{matrix}
+            \]
+            Again, since $n \geq 2$, we have $p_{k-1,k} \in \Lambda_i^n([1])$. Consider the two commutative diagrams
+            \[
+            \begin{array}{c@{\qquad}c}
+            \begin{tikzcd}
+                {\Lambda_i^n([0])}
+                \arrow[d, swap, "{f_0([0])}"]
+                & {\Lambda_i^n([1])} \arrow[l, swap, "{\Lambda_i^n(\alpha)}"]
+                \arrow[d, "{f_0([1])}"]
+                \\
+                {K([0])}
+                \arrow[d, swap, "{\Xi([0])}"]
+                & {K([1])} \arrow[l, swap, "{K(\alpha)}"]
+                \arrow[d, "{\Xi([1])}"]
+                \\
+                {N(\mathcal{C})([0])} & {N(\mathcal{C})([1])} \arrow[l, swap, "{N(\mathcal{C})(\alpha)}"]
+            \end{tikzcd}
+            &
+            \begin{tikzcd}
+                {\Lambda_i^n([0])}
+                \arrow[d, swap, "{f_0([0])}"]
+                & {\Lambda_i^n([1])} \arrow[l, swap, "{\Lambda_i^n(\beta)}"]
+                \arrow[d, "{f_0([1])}"]
+                \\
+                {K([0])}
+                \arrow[d, swap, "{\Xi([0])}"]
+                & {K([1])} \arrow[l, swap, "{K(\beta)}"]
+                \arrow[d, "{\Xi([1])}"]
+                \\
+                {N(\mathcal{C})([0])} & {N(\mathcal{C})([1])} \arrow[l, swap, "{N(\mathcal{C})(\beta)}"]
+            \end{tikzcd}
+            \end{array}
+            \]
+            where
+            \[
+                \begin{matrix} \alpha \colon & [0] & \longrightarrow & [1] \\ & 0 & \longmapsto & 0 \end{matrix}
+                \qquad \text{and} \qquad
+                \begin{matrix} \beta \colon & [0] & \longrightarrow & [1] \\ & 0 & \longmapsto & 1 \end{matrix}
+            \]
+            We have $\Lambda^n_i(\alpha)(p_{k-1,k}) = p_{k-1,k} \circ \alpha = p_{k-1}$ and $\Lambda^n_i(\beta)(p_{k-1,k}) = p_{k-1,k} \circ \beta = p_k$, so
+            \[
+                (\Xi([0]) \circ f_0([0]) \circ \Lambda^n_i(\alpha))(p_{k-1,k}) = X_{k-1}
+                \qquad \text{and} \qquad
+                (\Xi([0]) \circ f_0([0]) \circ \Lambda^n_i(\beta))(p_{k-1,k}) = X_k.
+            \]
+            On the other hand, $(\Xi([1]) \circ f_0([1]))(p_{k-1,k})$ is an element of $N(\mathcal{C})([1])$, hence a morphism $Y_0 \xrightarrow{g_k} Y_1$ in $\mathcal{C}$. By definition of $N(\mathcal{C})$,
+            \[
+                N(\mathcal{C})(\alpha)(Y_0 \xrightarrow{g_k} Y_1) = Y_{\alpha(0)} = Y_0
+                \qquad \text{and} \qquad
+                N(\mathcal{C})(\beta)(Y_0 \xrightarrow{g_k} Y_1) = Y_{\beta(0)} = Y_1.
+            \]
+            By commutativity of the two diagrams above, we obtain $Y_0 = X_{k-1}$ and $Y_1 = X_k$, so $g_k$ is indeed a morphism $g_k \colon X_{k-1} \to X_k$ in $\mathcal{C}$.
+
+            We can now define a natural transformation $\tilde{f} \colon \Delta^n \to N(\mathcal{C})$ by setting, for each $j \geq 0$,
+            \[
+                \begin{matrix}
+                    \tilde{f}([j]) \colon & \mathrm{Hom}_{\boldsymbol{\Delta}}([j], [n]) & \longrightarrow & N(\mathcal{C})([j]) \\
+                    & \sigma & \longmapsto & \bigl(X_{\sigma(0)} \xrightarrow{h_1} X_{\sigma(1)} \xrightarrow{h_2} \cdots \xrightarrow{h_j} X_{\sigma(j)}\bigr)
+                \end{matrix}
+            \]
+            where $h_r := g_{\sigma(r)} \circ \dots \circ g_{\sigma(r-1)+1}$ (with $h_r := \mathrm{id}_{X_{\sigma(r-1)}}$ if $\sigma(r-1) = \sigma(r)$). This is well-defined because $\sigma$ is order-preserving, and naturality of $\tilde{f}$ follows immediately from the associativity of composition in $\mathcal{C}$. Setting $f := \Xi^{-1} \circ \tilde{f} \colon \Delta^n \to K$, we verify that $f$ extends $f_0$: by Lemma~\ref{lemma tecnico}, it suffices to check that
+            \[
+                (\Xi \circ f)|_{\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}}([1])
+                =
+                (\Xi \circ f_0)|_{\Delta^{\{0, \dots, j-1, j+1, \dots, n\}}}([1])
+            \]
+            for every $j \neq i$. For any $q \in \Delta^{\{0, \dots, j-1, j+1, \dots, n\}}([1])$, either $q(0) = q(1) = k$ (so $q = p_k \circ s^0$, and both sides yield $\mathrm{id}_{X_k}$ by naturality) or $q(0) < q(1)$, in which case $q$ is the composite of the spine edges $p_{q(0), q(0)+1}, \dots, p_{q(1)-1, q(1)}$ inside the $2$-simplices $p_{q(0), r, r+1} \in \Lambda^n_i([2])$ (as $j \notin q([1])$), so both sides yield $g_{q(1)} \circ \dots \circ g_{q(0)+1}$. Thus $f|_{\Lambda^n_i} = f_0$. Finally, $f$ is unique: if $f' \colon \Delta^n \to K$ is any other extension, then $(\Xi \circ f')([n])(\mathrm{id}_{[n]}) \in N(\mathcal{C})([n])$ must have $k$-th edge $(\Xi \circ f')([1])(p_{k-1,k}) = (\Xi \circ f_0)([1])(p_{k-1,k}) = g_k$ for all $1 \leq k \leq n$, hence $(\Xi \circ f')([n])(\mathrm{id}_{[n]}) = (\Xi \circ f)([n])(\mathrm{id}_{[n]})$, which implies $f' = f$ by Proposition~\ref{Yoneda for simplicial sets}.
+
+            \item[$(2) \implies (1)$] Suppose that every inner horn $\Lambda^n_i \to K$ ($0 < i < n$) admits a unique filler $\Delta^n \to K$. We define a small category $\mathcal{C}$ as follows:
+            \begin{itemize}
+                \item The objects of $\mathcal{C}$ are the vertices of $K$, i.e., $\mathrm{Ob}(\mathcal{C}) := K([0])$.
+                \item Given a pair of objects $x, y \in \mathrm{Ob}(\mathcal{C})$, a morphism from $x$ to $y$ is an edge $e \colon \Delta^1 \to K$ such that $e|_{\{0\}} = x$ and $e|_{\{1\}} = y$. More precisely, let $\iota_j \colon \Delta^0 \to \Delta^1$ ($j \in \{0, 1\}$) be the natural transformation induced by the vertex map $\overline{\iota}_j \colon [0] \to [1]$, $0 \mapsto j$, so that $\iota_j([k])(\sigma) = \overline{\iota}_j \circ \sigma$ for every $\sigma \in \Delta^0([k])$. Defining $e|_{\{j\}} := (e([0]) \circ \iota_j([0]))(p_0)$ and noting that $\iota_j([0])(p_0) = p_j$, a morphism $e \colon x \to y$ is a morphism $e \colon \Delta^1 \to K$ in $\mathbf{sSet}$ such that
+                \[
+                    e([0])(p_0) = x \qquad \text{and} \qquad e([0])(p_1) = y.
+                \]
+                \item For any $x \in \mathrm{Ob}(\mathcal{C})$, the identity morphism $\mathrm{Id}_x \colon \Delta^1 \to K$ is defined in degree $k \geq 0$ by the composite
+                \[
+                    \begin{matrix}
+                        \mathrm{Id}_x([k]) \colon & \Delta^1([k]) & \longrightarrow & \Delta^0([k]) & \longrightarrow & K([0]) & \longrightarrow & K([k]) \\
+                        & \psi & \longmapsto & \sigma_k & \longmapsto & x & \longmapsto & K(\sigma_k)(x)
+                    \end{matrix}
+                \]
+                where $\sigma_k \colon [k] \to [0]$ is the unique map sending $m \mapsto 0$ for all $m \in [k]$. Naturality of $\mathrm{Id}_x$ holds because for any $\theta \colon [m] \to [k]$ in $\boldsymbol{\Delta}$, we have $\sigma_k \circ \theta = \sigma_m$, whence $K(\theta)(K(\sigma_k)(x)) = K(\sigma_m)(x)$. Moreover, for $k = 0$, $\sigma_0 = \mathrm{id}_{[0]}$, so $\mathrm{Id}_x([0])(p_0) = \mathrm{Id}_x([0])(p_1) = x$; hence $\mathrm{Id}_x \colon x \to x$ is indeed a morphism in $\mathcal{C}$.
+                \item To define composition, let $f \colon x \to y$ and $g \colon y \to z$ be two morphisms in $\mathcal{C}$. For each $k \in \mathbb{N}$, we can write $\Lambda_1^2([k]) = \Delta^{\{0,1\}}([k]) \cup \Delta^{\{1,2\}}([k])$ (with intersection $\Delta^{\{1\}}([k])$), where $\Delta^{\{0,1\}} \cong \Delta^1 \cong \Delta^{\{1,2\}}$ via the unique order-preserving bijections $[1] \xrightarrow{\sim} \{0,1\}$ and $[1] \xrightarrow{\sim} \{1,2\}$. We define a morphism $\sigma_0 \colon \Lambda_1^2 \to K$ in each degree $k$ by
+                \[
+                    \begin{matrix}
+                        \sigma_0([k]) \colon & \Lambda_1^2([k]) & \longrightarrow & K([k]) \\
+                        & \psi & \longmapsto &
+                        \begin{cases}
+                            f([k])(\overline{\psi}) & \text{if } \psi \in \Delta^{\{0,1\}}([k]), \\
+                            g([k])(\widetilde{\psi}) & \text{if } \psi \in \Delta^{\{1,2\}}([k]),
+                        \end{cases}
+                    \end{matrix}
+                \]
+                where $\overline{\psi}, \widetilde{\psi} \colon [k] \to [1]$ correspond to $\psi$ under the identifications above. On the overlap $\Delta^{\{1\}}([k])$ (the constant map $c_1 \colon [k] \to [2]$ with value $1$), naturality gives $f([k])(\sigma_k) = K(\sigma_k)(f([0])(p_1)) = K(\sigma_k)(y) = K(\sigma_k)(g([0])(p_0)) = g([k])(\sigma_k)$, so $\sigma_0([k])$ is well-defined; moreover, $\sigma_0$ is a natural transformation because $f$ and $g$ are natural transformations and $\Delta^{\{0,1\}}$, $\Delta^{\{1,2\}}$ are subfunctors of $\Lambda^2_1$. By hypothesis, $\sigma_0$ extends uniquely to a natural transformation $\sigma \colon \Delta^2 \to K$. We define $g \circ f$ as the composite
+                \[
+                    g \circ f \colon \Delta^1 \xrightarrow{\sim} \Delta^{\{0,2\}} \hookrightarrow \Delta^2 \xrightarrow{\sigma} K.
+                \]
+                Then $g \circ f$ is a natural transformation satisfying $((g \circ f)([0]))(p_0) = f([0])(p_0) = x$ and $((g \circ f)([0]))(p_1) = g([0])(p_1) = z$, so $g \circ f \colon x \to z$ is a morphism in $\mathcal{C}$.
+            \end{itemize}
+            We verify that $\mathcal{C}$ is indeed a category:
+            \begin{itemize}
+                \item \emph{Identity laws:} Given $f \colon x \to y$, consider $\tau \colon \Delta^2 \to K$ defined by $\tau([k])(\psi) := f([k])(s^0 \circ \psi)$ for $\psi \colon [k] \to [2]$. Then $\tau|_{\Delta^{\{0,1\}}} = \mathrm{Id}_x$, $\tau|_{\Delta^{\{1,2\}}} = f$, and $\tau|_{\Delta^{\{0,2\}}} = f$. By uniqueness of the filler for the horn $(\mathrm{Id}_x, f) \colon \Lambda^2_1 \to K$, we have $\sigma = \tau$, and therefore $f \circ \mathrm{Id}_x = \tau|_{\Delta^{\{0,2\}}} = f$. Symmetrically, using $s^1 \colon [2] \to [1]$ gives $\mathrm{Id}_y \circ f = f$.
+                \item \emph{Associativity:} Given $f \colon x \to y$, $g \colon y \to z$, and $h \colon z \to w$, let $\sigma_{012}, \sigma_{123}, \sigma_{013} \colon \Delta^2 \to K$ be the $2$-simplices witnessing $g \circ f$, $h \circ g$, and $h \circ (g \circ f)$, respectively. These three $2$-simplices agree on their common edges and thus define a horn $\Lambda^3_2 \to K$ (whose missing face is $\Delta^{\{0,1,3\}}$). By hypothesis, it admits a unique filler $\Theta \colon \Delta^3 \to K$. Restricting $\Theta$ to $\Delta^{\{0,2,3\}}$ yields a $2$-simplex whose faces are $g \circ f$, $h$, and $\Theta|_{\Delta^{\{0,3\}}}$, which by uniqueness of fillers for $\Lambda^2_1$ shows that $(h \circ g) \circ f = \Theta|_{\Delta^{\{0,3\}}} = h \circ (g \circ f)$.
+            \end{itemize}
+            Thus $\mathcal{C}$ is a well-defined small category. Finally, we construct a natural isomorphism $\phi \colon N(\mathcal{C}) \xrightarrow{\sim} K$ by induction on the simplicial degree $m \geq 0$:
+            \begin{itemize}
+                \item For $m = 0$, $\phi([0]) \colon N(\mathcal{C})([0]) \to K([0])$ is the identity map (since $\mathrm{Ob}(\mathcal{C}) = K([0])$).
+                \item For $m = 1$, $\phi([1]) \colon N(\mathcal{C})([1]) \to K([1])$ sends a morphism $e \colon x \to y$ (which is a natural transformation $e \colon \Delta^1 \to K$) to the $1$-simplex $e([1])(\mathrm{id}_{[1]}) \in K([1])$, which is a bijection by Proposition~\ref{Yoneda for simplicial sets}.
+                \item Suppose $\phi([r])$ has been constructed as a bijection for all $r < m$ (with $m \geq 2$), compatible with all morphisms in $\boldsymbol{\Delta}$ of degree $< m$. Given a string $(x_0 \xrightarrow{e_1} \cdots \xrightarrow{e_m} x_m) \in N(\mathcal{C})([m])$, its faces determine a compatible family of $(m-1)$-simplices in $K([m-1])$ on all faces of $\Delta^m$ except the $1$-st face, i.e., a morphism $\Lambda^m_1 \to K$. By condition $(2)$, this extends uniquely to a morphism $\widetilde{e} \colon \Delta^m \to K$, and we set $\phi([m])(x_0 \xrightarrow{e_1} \cdots \xrightarrow{e_m} x_m) := \widetilde{e}([m])(\mathrm{id}_{[m]}) \in K([m])$. Conversely, any $\tau \in K([m])$ corresponds to $\widetilde{\tau} \colon \Delta^m \to K$, whose restriction $\widetilde{\tau}|_{\Lambda^m_1}$ uniquely determines $\widetilde{\tau}$ by $(2)$, so $\phi([m])$ is bijective and natural.
+            \end{itemize}
+            Hence $\phi \colon N(\mathcal{C}) \xrightarrow{\sim} K$ is an isomorphism in $\mathbf{sSet}$.
+        \end{itemize}
+    \end{proof}
+\end{prop}
+
+\begin{exam}[\textit{Inner vs.\ outer horns in $N(\mathcal{C})$}]
+    Let $\mathcal{C}$ be a small category and consider its nerve $N(\mathcal{C})$ for $n = 2$:
+    \begin{itemize}
+        \item \emph{Inner horn ($i = 1$):} The horn $\Lambda^2_1$ is the pushout $\Delta^1 \sqcup_{\Delta^0} \Delta^1$ along $p_1 \colon \Delta^0 \to \Delta^1$ and $p_0 \colon \Delta^0 \to \Delta^1$. Thus a morphism $f_0 \colon \Lambda^2_1 \to N(\mathcal{C})$ corresponds to a pair of composable arrows $C_0 \xrightarrow{f} C_1 \xrightarrow{g} C_2$ in $\mathcal{C}$. Extending $f_0$ to $\Delta^2 \to N(\mathcal{C})$ amounts to specifying the composite arrow $a = g \circ f \colon C_0 \to C_2$ making the triangle
+        \[
+        \begin{tikzcd}
+            & {C_1} \arrow[rd, "{g}"] & \\
+            {C_0} \arrow[ur, "{f}"] \arrow[rr, swap, "{a}"] & & {C_2}
+        \end{tikzcd}
+        \]
+        commute, which always exists (and is unique) in any category.
+
+        \item \emph{Outer horn ($i = 2$, and dually $i = 0$):} The horn $\Lambda^2_2$ is the pushout $\Delta^1 \sqcup_{\Delta^0} \Delta^1$ along $p_1 \colon \Delta^0 \to \Delta^1$ on both legs. A morphism $f_0 \colon \Lambda^2_2 \to N(\mathcal{C})$ therefore specifies two arrows with a common target:
+        \[
+            f_0 \colon C_0 \longrightarrow C_2 \qquad \text{and} \qquad f_1 \colon C_1 \longrightarrow C_2.
+        \]
+        Extending $f_0$ to $\Delta^2 \to N(\mathcal{C})$ requires finding an arrow $f \colon C_0 \to C_1$ such that $f_1 \circ f = f_0$. In an arbitrary category $\mathcal{C}$, such a factorization need not exist (for example, when $f_0 = \mathrm{id}_{C_2}$, it requires every morphism $f_1 \colon C_1 \to C_2$ to admit a section). In fact, $N(\mathcal{C})$ is a Kan complex—meaning all inner \emph{and} outer horns admit fillers—if and only if $\mathcal{C}$ is a \emph{groupoid}.
+    \end{itemize}
 \end{exam}
 
 \subsection{Horns as colimits}
