@@ -363,26 +363,57 @@ $\beta$ corresponds to $v:x_1\to y'$. Moreover $\operatorname{Hom}(\Delta^0,N(C)
 
 We now translate the commutativity of the diagram, i.e.\ the equality
 $\alpha\circ(p_1\circ\cdot)=\beta\circ(p_1\circ\cdot)$ of maps $\Delta^0\to N(C)$.
-Evaluating at $\mathrm{id}_{[0]}\in\Delta^0([0])$ and using the naturality of $\alpha$,
-\[
+Evaluating at $\mathrm{id}_{[0]}\in\Delta^0([0])$ we get:
+\begin{align*}
 \big(\alpha\circ(p_1\circ\cdot)\big)_{[0]}(\mathrm{id}_{[0]})
-=\alpha_{[0]}(p_1)
-=\alpha_{[0]}\big(\Delta^1(p_1)(\mathrm{id}_{[1]})\big)
-=N(C)(p_1)\big(\alpha_{[1]}(\mathrm{id}_{[1]})\big)
-=N(C)(p_1)(u).
+&=
+\big(\alpha_{[0]} \circ(p_1\circ\cdot)_{[0]}\big)(\mathrm{id}_{[0]})
+\\ &=
+\alpha_{[0]} ((p_1\circ\cdot)_{[0]}\big(\mathrm{id}_{[0]}))
+\\ &=
+\alpha_{[0]} (p_1\circ\mathrm{id}_{[0]})
+\\ &=
+\alpha_{[0]}(p_1)
+\\ &=
+\alpha_{[0]}\big(p_1 \circ \mathrm{id}_{[1]} \big)
+\end{align*}
+Using the naturality of $\alpha$,
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+\Delta^1([1]) \arrow[r, "\alpha_{[1]}"] \arrow[d, "p_1 \circ -"'] & N(C)([1]) \arrow[d, "N(C)(p_1)"] \\
+\Delta^1([0]) \arrow[r, "\alpha_{[0]}"'] & N(C)([0])
+\end{tikzcd}
 \]
-Now $N(C)(p_1):N(C)([1])\to N(C)([0])$ sends a functor $u:[1]\to C$ to $u\circ p_1:[0]\to C$,
+we have
+\[
+\alpha_{[0]}\big(p_1 \circ \mathrm{id}_{[1]} \big)
+=
+\alpha_{[0]}\big((p_1 \circ - )(\mathrm{id}_{[1]}) \big)
+=
+N(C)(p_1)\big(\alpha_{[1]}(\mathrm{id}_{[1]})\big)
+=
+N(C)(p_1)(u).
+\]
+Now $N(C)(p_1)\colon N(C)([1])\to N(C)([0])$ sends a functor $u\colon [1]\to C$ to $u\circ p_1\colon [0]\to C$,
 that is, to the object $u(1)$: this is the codomain of the morphism $u$. Hence
 \[
 \big(\alpha\circ(p_1\circ\cdot)\big)_{[0]}(\mathrm{id}_{[0]})=\operatorname{cod}(u)=y,
 \qquad
 \big(\beta\circ(p_1\circ\cdot)\big)_{[0]}(\mathrm{id}_{[0]})=\operatorname{cod}(v)=y'.
 \]
-Since two maps out of $\Delta^0$ are equal if and only if they agree on $\mathrm{id}_{[0]}$
-(Yoneda again), the commutativity of the diagram is equivalent to $y=y'$.
+Thus, by the commutativity of the square defining $\Lambda^2_2$, we have
+\[
+y
+=
+\big(\alpha\circ(p_1\circ\cdot)\big)_{[0]}(\mathrm{id}_{[0]})
+=
+\big(\beta\circ(p_1\circ\cdot)\big)_{[0]}(\mathrm{id}_{[0]})
+=
+y'.
+\]
 Therefore, a map $\Lambda^2_2\to N(C)$ is a pair of morphisms of $C$ with the same codomain
 \[
-u:x_0\to x_2,\qquad v:x_1\to x_2 .
+u\colon x_0\to x_2,\qquad v\colon x_1\to x_2 .
 \]
 \end{rema}
 
@@ -619,4 +650,50 @@ d_{\beta-1}(f_\alpha)=d_\alpha(f_\beta)\qquad\text{for all }\alpha<\beta .
 \]
 for such a map.
 
+Using this notation, we can describe the horn-filling problem in terms of face maps. Recall that by the Yoneda lemma, maps $\Delta^k \to C$ are in natural bijection with $k$-simplices $\sigma \in C_k$, where a simplex $\sigma$ corresponds to the unique map $\tilde{\sigma}\colon \Delta^k \to C$ sending the non-degenerate $k$-simplex $\mathrm{id}_{[k]} \in (\Delta^k)_k$ to $\sigma$.
 
+\begin{prop}\label{prop:horn_extension_faces}
+Let $C$ be a simplicial set, let $k \ge 1$ and $0 \le j \le k$, and let 
+\[
+f = (f_0, \dots, f_{j-1}, \bullet, f_{j+1}, \dots, f_k) \colon \Lambda_j^k \to C
+\]
+be a horn in $C$. Extensions of $f$ along the canonical inclusion $i\colon \Lambda_j^k \hookrightarrow \Delta^k$ are in canonical bijection with $k$-simplices $\sigma \in C_k$ such that
+\[
+d_a(\sigma) = f_a \qquad \text{for all } a \in \{0, \dots, k\} \setminus \{j\}.
+\]
+In other words, finding a filler for $(f_0, \dots, f_{j-1}, \bullet, f_{j+1}, \dots, f_k)$ amounts to finding a $k$-simplex $\sigma \in C_k$ whose boundary tuple
+\[
+\bigl(d_0(\sigma), \dots, d_{j-1}(\sigma), d_j(\sigma), d_{j+1}(\sigma), \dots, d_k(\sigma)\bigr)
+\]
+agrees with $f$ in every entry except possibly the $j$-th slot (which is filled by $d_j(\sigma)$).
+\end{prop}
+
+\begin{proof}
+By the Yoneda lemma, any morphism $\tilde{\sigma}\colon \Delta^k \to C$ is uniquely determined by the $k$-simplex $\sigma = \tilde{\sigma}_k(\mathrm{id}_{[k]}) \in C_k$. We need to check that the diagram
+\[
+\begin{tikzcd}[column sep=large]
+\Lambda_j^k \arrow[r, "f"] \arrow[d, hook, "i"'] & C \\
+\Delta^k \arrow[ur, "\tilde{\sigma}"'] &
+\end{tikzcd}
+\]
+commutes (i.e., $\tilde{\sigma} \circ i = f$) if and only if $d_a(\sigma) = f_a$ for all $a \neq j$.
+
+Recall that the horn $\Lambda_j^k \subseteq \Delta^k$ is the union of the images of the coface maps $\delta^a \colon \Delta^{k-1} \to \Delta^k$ for all $a \neq j$, where $\delta^a$ is induced by the strictly increasing injection $[k-1] \to [k]$ that misses $a$. Explicitly, as a simplicial subset of $\Delta^k$, $\Lambda_j^k$ is generated in degree $k-1$ by the elements $\delta^a(\mathrm{id}_{[k-1]}) = \delta^a \in (\Delta^k)_{k-1}$ for $a \neq j$.
+
+Since $\Delta^{k-1}$ is represented by $[k-1]$, two maps $\Lambda_j^k \to C$ are equal if and only if they agree on all generators $\delta^a \in (\Lambda_j^k)_{k-1}$ for $a \neq j$. By definition of the tuple notation $(f_0, \dots, \bullet, \dots, f_k)$, the map $f$ is characterized by the property that
+\[
+f_{k-1}(\delta^a) = f_a \qquad \text{for all } a \neq j.
+\]
+On the other hand, by the naturality of $\tilde{\sigma}\colon \Delta^k \to C$ with respect to the morphism $\delta^a\colon [k-1] \to [k]$ in $\Delta$, the following diagram commutes:
+\[
+\begin{tikzcd}[column sep=large]
+(\Delta^k)_k \arrow[r, "\tilde{\sigma}_k"] \arrow[d, "d_a"'] & C_k \arrow[d, "d_a"] \\
+(\Delta^k)_{k-1} \arrow[r, "\tilde{\sigma}_{k-1}"'] & C_{k-1}
+\end{tikzcd}
+\]
+Evaluating both paths on $\mathrm{id}_{[k]} \in (\Delta^k)_k$ and noting that $d_a(\mathrm{id}_{[k]}) = \mathrm{id}_{[k]} \circ \delta^a = \delta^a$, we obtain
+\[
+(\tilde{\sigma} \circ i)_{k-1}(\delta^a) = \tilde{\sigma}_{k-1}\bigl(d_a(\mathrm{id}_{[k]})\bigr) = d_a\bigl(\tilde{\sigma}_k(\mathrm{id}_{[k]})\bigr) = d_a(\sigma).
+\]
+Comparing the two expressions, we conclude that $(\tilde{\sigma} \circ i)_{k-1}(\delta^a) = f_{k-1}(\delta^a)$ for all $a \neq j$ if and only if $d_a(\sigma) = f_a$ for all $a \neq j$.
+\end{proof}
