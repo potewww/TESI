@@ -417,6 +417,8 @@ u\colon x_0\to x_2,\qquad v\colon x_1\to x_2 .
 \]
 \end{rema}
 
+
+
 \begin{exam}
 Changing the diagram into
 \[
@@ -554,36 +556,63 @@ The diagram for $\Lambda^3_1$ is obtained in the same way, with the faces $d^0,d
 We can generalize this argument to any $\Lambda_j^k$. First, the key identity:
 
 \begin{prop}\label{prop:cosimplicial}
-    Let $k\ge 2$, $0\le j\le k$, and let $\alpha<\beta$ be elements of $\{0,\dots,k\}\setminus\{j\}$. Then
+    Let $k\ge 2$, $0\le j\le k$, and let $\alpha<\beta$ be elements of $\{0,\dots,k\}\setminus\{j\}$.
+    Write $\delta^i:=d^i\circ\cdot$ for the map of simplicial sets induced by $d^i$, and let
+    $\lambda\colon\Lambda^k_j\hookrightarrow\Delta^k$ be the inclusion. For $a\neq j$ let
+    $\iota_a\colon\Delta^{k-1}\to\Lambda^k_j$ be the map
     \[
-    \iota_\alpha \circ (d^{\beta-1}\circ\cdot) = \iota_\beta \circ (d^{\alpha}\circ\cdot)
+        (\iota_a)_{[m]}\colon\Delta^{k-1}([m])\to\Lambda^k_j([m]),\qquad g\longmapsto d^a\circ g,
     \]
-    as maps $\Delta^{k-2}\to\Lambda^k_j$, where $\iota_a=d^a\circ\cdot:\Delta^{k-1}\to\Lambda^k_j$.
+    that is, the unique map such that $\lambda\circ\iota_a=\delta^a$, as in the diagram
+    \[
+    \begin{tikzcd}[column sep=4em, row sep=3em]
+        \Delta^{k-1} \arrow[r, "\iota_a"] \arrow[dr, "\delta^a"'] & \Lambda^k_j \arrow[d, hook, "\lambda"] \\
+        & \Delta^k
+    \end{tikzcd}
+    \]
+    Then
+    \[
+    \iota_\alpha \circ \delta^{\beta-1} = \iota_\beta \circ \delta^{\alpha}
+    \]
+    as maps $\Delta^{k-2}\to\Lambda^k_j$.
     \begin{proof}
+         \emph{Step 0: $\iota_a$ is well defined.}
+         Recall that $\Lambda^k_j$ is the union of the images of $\delta^i$ for $i\neq j$. Since a map $f\colon[m]\to[k]$ factors through $d^i$ if and only if $i\notin\operatorname{im}(f)$, we have
+         \[
+         \Lambda^k_j([m])=\{\,f\colon[m]\to[k]\ \text{monotone}\ :\ \exists\, i\neq j,\ i\notin\operatorname{im}(f)\,\}.
+         \]
+         For $g\in\Delta^{k-1}([m])$ and $a\neq j$ we have $a\notin\operatorname{im}(d^a\circ g)$, so $d^a\circ g\in\Lambda^k_j([m])$. Naturality in $[m]$ is clear, since simplicial operators act by precomposition and $d^a\circ(g\circ h)=(d^a\circ g)\circ h$. By construction $\lambda\circ\iota_a=\delta^a$.
+
+         \smallskip
+         \emph{Step 1: reduction to $\Delta^k$.}
          We consider the diagram
          \[
          \begin{tikzcd}[column sep=4em, row sep=3em]
-             & \Lambda_j^k
+             & \Lambda_j^k \arrow[d, hook, "\lambda"]
              \\
-             \Delta^{k-1} \arrow[ur, "\iota_\alpha"]&&\Delta^{k-1} \arrow[ul, "\iota_\beta"']
+             & \Delta^k
              \\
-             & \Delta^{k-2}\arrow[ul, "q_\alpha"] \arrow[ur, "q_\beta"']
+             \Delta^{k-1} \arrow[uur, bend left=20, "\iota_\alpha"] \arrow[ur, "\delta^\alpha"'] &&
+             \Delta^{k-1} \arrow[uul, bend right=20, "\iota_\beta"'] \arrow[ul, "\delta^\beta"]
+             \\
+             & \Delta^{k-2}\arrow[ul, "\delta^{\beta-1}"] \arrow[ur, "\delta^{\alpha}"']
          \end{tikzcd}
          \]
-         The inclusion $\Lambda^k_j\hookrightarrow\Delta^k$ is a monomorphism, so it is enough to check commutativity after composing with it. After this composition, $\iota_a$ becomes $d^a\circ\cdot$, which by the Yoneda lemma corresponds to $d^a\in\Delta^k([k-1])$, and the maps $q_\alpha,q_\beta:\Delta^{k-2}\to\Delta^{k-1}$ correspond to maps $q'_\alpha,q'_\beta:[k-2]\to[k-1]$. So we get the equivalent diagram
+         where the two triangles with $\lambda$ commute by Step 0. Since $\lambda$ is a monomorphism (it is injective at every level), $\iota_\alpha\circ\delta^{\beta-1}=\iota_\beta\circ\delta^{\alpha}$ holds if and only if
          \[
-         \begin{tikzcd}[column sep=4em, row sep=3em]
-             & \left[ k\right]
-             \\
-             \left[ k-1 \right] \arrow[ur, "d^\alpha"]&& \left[ k-1 \right] \arrow[ul, "d^\beta"']
-             \\
-             &\left[k-2 \right] \arrow[ul, "q_\alpha'"] \arrow[ur, "q_\beta'"']
-         \end{tikzcd}
+         \delta^\alpha\circ\delta^{\beta-1}=\lambda\circ\iota_\alpha\circ\delta^{\beta-1}=\lambda\circ\iota_\beta\circ\delta^{\alpha}=\delta^\beta\circ\delta^{\alpha}
          \]
-         Choosing $q'_\alpha=d^{\beta-1}$ and $q'_\beta=d^{\alpha}$, the diagram commutes because of the cosimplicial identity $d^\beta \circ d^{\alpha}= d^\alpha \circ d^{\beta-1}$ (valid for $\alpha<\beta$).
+         as maps $\Delta^{k-2}\to\Delta^k$.
+
+         \smallskip
+         \emph{Step 2: reduction to $\Delta$.}
+         By the Yoneda lemma, the assignment $g\mapsto g\circ\cdot$ is a fully faithful functor $\Delta\to\mathbf{sSet}$. In particular $\delta^a\circ\delta^b=(d^a\circ d^b)\circ\cdot$, so the equality of Step 1 follows from
+         \[
+         d^\alpha\circ d^{\beta-1}=d^\beta\circ d^{\alpha}\colon[k-2]\to[k],
+         \]
+         which is the cosimplicial identity $d^j d^i=d^i d^{j-1}$ for $i<j$, with $i=\alpha$ and $j=\beta$.
     \end{proof}
 \end{prop}
-
 Using this, we define the diagram $D_{j,k}$ as follows. Its objects are:
 \begin{itemize}
     \item $k$ copies $\Delta^{k-1}_a$ of $\Delta^{k-1}$, indexed by $a\in\{0,\dots,k\}\setminus\{j\}$;
