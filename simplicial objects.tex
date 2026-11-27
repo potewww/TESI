@@ -576,43 +576,57 @@ We can generalize this argument to any $\Lambda_j^k$. First, the key identity:
     \]
     as maps $\Delta^{k-2}\to\Lambda^k_j$.
     \begin{proof}
-         \emph{Step 0: $\iota_a$ is well defined.}
-         Recall that $\Lambda^k_j$ is the union of the images of $\delta^i$ for $i\neq j$. Since a map $f\colon[m]\to[k]$ factors through $d^i$ if and only if $i\notin\operatorname{im}(f)$, we have
-         \[
-         \Lambda^k_j([m])=\{\,f\colon[m]\to[k]\ \text{monotone}\ :\ \exists\, i\neq j,\ i\notin\operatorname{im}(f)\,\}.
-         \]
-         For $g\in\Delta^{k-1}([m])$ and $a\neq j$ we have $a\notin\operatorname{im}(d^a\circ g)$, so $d^a\circ g\in\Lambda^k_j([m])$. Naturality in $[m]$ is clear, since simplicial operators act by precomposition and $d^a\circ(g\circ h)=(d^a\circ g)\circ h$. By construction $\lambda\circ\iota_a=\delta^a$.
+    \begin{enumerate}
+        \item \emph{The maps $\iota_a$ are well defined.}
+        
+        \item \emph{Reduction to $\Delta^k$.}
+        We consider the diagram
+        \[
+        \begin{tikzcd}[column sep=4em, row sep=3em]
+            & \Lambda_j^k \arrow[d, hook, "\lambda"]
+            \\
+            & \Delta^k
+            \\
+            \Delta^{k-1} \arrow[uur, bend left=20, "\iota_\alpha"] \arrow[ur, "\delta^\alpha"'] &&
+            \Delta^{k-1} \arrow[uul, bend right=20, "\iota_\beta"'] \arrow[ul, "\delta^\beta"]
+            \\
+            & \Delta^{k-2}\arrow[ul, "\delta^{\beta-1}"] \arrow[ur, "\delta^{\alpha}"']
+        \end{tikzcd}
+        \]
+        where the two triangles with $\lambda$ commute by the previous point. Since $\lambda$ is a monomorphism (it is injective at every level), $\iota_\alpha\circ\delta^{\beta-1}=\iota_\beta\circ\delta^{\alpha}$ holds if and only if
+        \[
+        \delta^\alpha\circ\delta^{\beta-1}=\lambda\circ\iota_\alpha\circ\delta^{\beta-1}=\lambda\circ\iota_\beta\circ\delta^{\alpha}=\delta^\beta\circ\delta^{\alpha}
+        \]
+        as maps $\Delta^{k-2}\to\Delta^k$.
 
-         \smallskip
-         \emph{Step 1: reduction to $\Delta^k$.}
-         We consider the diagram
-         \[
-         \begin{tikzcd}[column sep=4em, row sep=3em]
-             & \Lambda_j^k \arrow[d, hook, "\lambda"]
-             \\
-             & \Delta^k
-             \\
-             \Delta^{k-1} \arrow[uur, bend left=20, "\iota_\alpha"] \arrow[ur, "\delta^\alpha"'] &&
-             \Delta^{k-1} \arrow[uul, bend right=20, "\iota_\beta"'] \arrow[ul, "\delta^\beta"]
-             \\
-             & \Delta^{k-2}\arrow[ul, "\delta^{\beta-1}"] \arrow[ur, "\delta^{\alpha}"']
-         \end{tikzcd}
-         \]
-         where the two triangles with $\lambda$ commute by Step 0. Since $\lambda$ is a monomorphism (it is injective at every level), $\iota_\alpha\circ\delta^{\beta-1}=\iota_\beta\circ\delta^{\alpha}$ holds if and only if
-         \[
-         \delta^\alpha\circ\delta^{\beta-1}=\lambda\circ\iota_\alpha\circ\delta^{\beta-1}=\lambda\circ\iota_\beta\circ\delta^{\alpha}=\delta^\beta\circ\delta^{\alpha}
-         \]
-         as maps $\Delta^{k-2}\to\Delta^k$.
-
-         \smallskip
-         \emph{Step 2: reduction to $\Delta$.}
-         By the Yoneda lemma, the assignment $g\mapsto g\circ\cdot$ is a fully faithful functor $\Delta\to\mathbf{sSet}$. In particular $\delta^a\circ\delta^b=(d^a\circ d^b)\circ\cdot$, so the equality of Step 1 follows from
-         \[
-         d^\alpha\circ d^{\beta-1}=d^\beta\circ d^{\alpha}\colon[k-2]\to[k],
-         \]
-         which is the cosimplicial identity $d^j d^i=d^i d^{j-1}$ for $i<j$, with $i=\alpha$ and $j=\beta$.
+        \item \emph{Reduction to $\Delta$.}
+        By the Yoneda lemma, the map
+        \[
+        \operatorname{Hom}_{\mathbf{sSet}}(\Delta^{k-2},\Delta^k)\xrightarrow{\ \cong\ }\Delta^k([k-2])=\operatorname{Hom}_\Delta([k-2],[k]),
+        \qquad \theta\longmapsto\theta_{[k-2]}(\mathrm{id}_{[k-2]}),
+        \]
+        is a bijection. In particular, two maps $\Delta^{k-2}\to\Delta^k$ are equal if and only if they have the same image under this bijection, so we only need to compute the image of
+        $\delta^\alpha\circ\delta^{\beta-1}$ and of $\delta^\beta\circ\delta^{\alpha}$.
+        For the first one we have
+        \[
+        \big(\delta^\alpha\circ\delta^{\beta-1}\big)_{[k-2]}(\mathrm{id}_{[k-2]})
+        =\delta^\alpha_{[k-2]}\Big(\delta^{\beta-1}_{[k-2]}(\mathrm{id}_{[k-2]})\Big)
+        =\delta^\alpha_{[k-2]}\big(d^{\beta-1}\circ\mathrm{id}_{[k-2]}\big)
+        =d^\alpha\circ d^{\beta-1},
+        \]
+        and in the same way
+        \[
+        \big(\delta^\beta\circ\delta^{\alpha}\big)_{[k-2]}(\mathrm{id}_{[k-2]})=d^\beta\circ d^{\alpha}.
+        \]
+        Hence the equality of the previous point is equivalent to
+        \[
+        d^\alpha\circ d^{\beta-1}=d^\beta\circ d^{\alpha}\colon[k-2]\to[k],
+        \]
+        which is the cosimplicial identity $d^j d^i=d^i d^{j-1}$ for $i<j$, with $i=\alpha$ and $j=\beta$.
+    \end{enumerate}
     \end{proof}
 \end{prop}
+
 Using this, we define the diagram $D_{j,k}$ as follows. Its objects are:
 \begin{itemize}
     \item $k$ copies $\Delta^{k-1}_a$ of $\Delta^{k-1}$, indexed by $a\in\{0,\dots,k\}\setminus\{j\}$;
@@ -626,61 +640,119 @@ The only non-identity morphisms are
      & \Delta^{k-2}_{\alpha\beta}\arrow[ul,"d^{\beta-1}\circ\cdot"']\arrow[ur, "d^{\alpha}\circ\cdot"]
 \end{tikzcd}
 \]
-(note that $\Lambda^k_j$ is \emph{not} an object of $D_{j,k}$: it is its colimit).
 
 \begin{prop}\label{prop:horncolimit}
 Let $k\ge 2$ and $0\le j\le k$. Then $\Lambda^k_j=\operatorname{colim}(D_{j,k})$, with structure maps $\iota_a=d^a\circ\cdot$, $a\neq j$.
 \end{prop}
 \begin{proof}
-By Proposition~\ref{prop:cosimplicial}, the maps $\iota_a$ form a cocone on $D_{j,k}$.
-Let $(A,(T_a)_{a\neq j})$ be another cocone. For $f\in\Lambda^k_j([m])$
-there is $a\neq j$ with $a\notin\operatorname{Im}(f)$; then $f=d^a\circ\overline f_a$
-for a unique $\overline f_a\in\Delta^{k-1}([m])$ ($d^a$ is injective). Define
+Recall that a cocone $(A,(T_a)_{a\neq j})$ on $D_{j,k}$ consists of a simplicial set $A$ and maps $T_a\colon\Delta^{k-1}\to A$, $a\neq j$, such that for all $\alpha<\beta$ in $\{0,\dots,k\}\setminus\{j\}$ the following diagram commutes:
 \[
-j_m(f):=T_a(\overline f_a).
+\begin{tikzcd}[column sep=4em, row sep=3em]
+    & A
+    \\
+    \Delta^{k-1} \arrow[ur, "T_\alpha"]&&\Delta^{k-1} \arrow[ul, "T_\beta"']
+    \\
+    & \Delta^{k-2}\arrow[ul, "d^{\beta-1}\circ\cdot"] \arrow[ur, "d^{\alpha}\circ\cdot"']
+\end{tikzcd}
 \]
-
-\emph{Well defined.} Suppose $f$ misses two indices $\alpha<\beta$, both different from $j$,
-and write $f=d^\alpha\circ\overline f_\alpha=d^\beta\circ\overline f_\beta$.
-Since $d^\beta(i)=i$ for $i<\beta$ and $\alpha<\beta$, the condition $\alpha\notin\operatorname{Im}(f)$
-gives $\alpha\notin\operatorname{Im}(\overline f_\beta)$, so $\overline f_\beta=d^\alpha\circ w$
-for a unique $w:[m]\to[k-2]$. Similarly $d^\alpha(\beta-1)=\beta$ and $\beta\notin\operatorname{Im}(f)$
-give $\beta-1\notin\operatorname{Im}(\overline f_\alpha)$, so $\overline f_\alpha=d^{\beta-1}\circ w'$.
-Then
+By Proposition~\ref{prop:cosimplicial}, $(\Lambda_j^k,(\iota_a)_{a\neq j})$ is a cocone on $D_{j,k}$.
+We have to show that it is universal, which means that for every cocone $(A,(T_a)_{a\neq j})$ on $D_{j,k}$ there is a unique map $\theta\colon\Lambda^k_j\to A$ with $\theta\circ\iota_a=T_a$ for all $a\neq j$, that is, making the following diagram commute:
 \[
-d^\alpha d^{\beta-1}w'=f=d^\beta d^\alpha w,
+\begin{tikzcd}[column sep=4em, row sep=3em]
+    \Delta^{k-1} \arrow[r, "\iota_a"] \arrow[dr, "T_a"'] & \Lambda^k_j \arrow[d, dashed, "\theta"] \\
+    & A
+\end{tikzcd}
 \]
-and since $d^\alpha d^{\beta-1}=d^\beta d^\alpha$ is injective, $w=w'$.
-Using the cocone condition on $\Delta^{k-2}_{\alpha\beta}$,
-\[
-T_\alpha(\overline f_\alpha)=T_\alpha\big((d^{\beta-1}\circ\cdot)(w)\big)
-=T_\beta\big((d^{\alpha}\circ\cdot)(w)\big)=T_\beta(\overline f_\beta).
-\]
-So $j_m(f)$ does not depend on the chosen index (any two choices are compared pairwise).
+\begin{itemize}
+    \item \emph{Definition of $\theta$.}
+    Let $(A,(T_a)_{a\neq j})$ be a cocone and let $f\in\Lambda^k_j([m])$. Then there is $a\neq j$ with $a\notin\operatorname{im}(f)$, and $f=d^a\circ\overline f_a$ for a unique $\overline f_a\in\Delta^{k-1}([m])$, because $d^a$ is injective with image $[k]\setminus\{a\}$. Define
+    \[
+    \begin{matrix}
+    \theta_m\colon & \Lambda_j^k([m]) & \to & A([m])
+    \\
+    & f & \mapsto & T_{a,[m]}(\overline f_a).
+    \end{matrix}
+    \]
 
-\emph{Natural.} If $\varphi:[m']\to[m]$ and $a\notin\operatorname{Im}(f)$, then
-$a\notin\operatorname{Im}(f\circ\varphi)$, so we may use the same $a$:
-$j(f\circ\varphi)=T_a(\overline f_a\circ\varphi)=T_a(\overline f_a)\circ\varphi=j(f)\circ\varphi$.
+    \item \emph{$\theta_m$ is well defined.}
+    Suppose $f$ misses two indices $\alpha<\beta$, both different from $j$, and write
+    $f=d^\alpha\circ\overline f_\alpha=d^\beta\circ\overline f_\beta$.
+    Since $d^\beta(i)=i$ for $i<\beta$ and $\alpha<\beta$, if $\alpha\in\operatorname{im}(\overline f_\beta)$ then $\alpha=d^\beta(\alpha)\in\operatorname{im}(f)$, which is false. So $\alpha\notin\operatorname{im}(\overline f_\beta)$ and $\overline f_\beta=d^\alpha\circ w$ for a unique $w\colon[m]\to[k-2]$.
+    Similarly $d^\alpha(\beta-1)=\beta$ (because $\beta-1\ge\alpha$), and $\beta\notin\operatorname{im}(f)$ gives $\beta-1\notin\operatorname{im}(\overline f_\alpha)$, so $\overline f_\alpha=d^{\beta-1}\circ w'$ for a unique $w'\colon[m]\to[k-2]$.
+    The situation is summarized by the diagram
+    \[
+    \begin{tikzcd}[column sep=4em, row sep=3em]
+        {[m]} \arrow[dr, "w" description] \arrow[drr, bend left=15, "\overline f_\alpha"] \arrow[ddr, bend right=15, "\overline f_\beta"'] & & \\
+        & {[k-2]} \arrow[r, "d^{\beta-1}"] \arrow[d, "d^\alpha"'] & {[k-1]} \arrow[d, "d^\alpha"] \\
+        & {[k-1]} \arrow[r, "d^\beta"'] & {[k]}
+    \end{tikzcd}
+    \]
+    (with $w$ replaced by $w'$ in the arrow giving $\overline f_\alpha$). We have
+    \[
+    d^\alpha d^{\beta-1}w'=f=d^\beta d^\alpha w,
+    \]
+    and since $d^\alpha d^{\beta-1}=d^\beta d^\alpha$ is injective, $w=w'$.
+    Using the cocone condition on $\Delta^{k-2}$,
+    \[
+    T_{\alpha,[m]}(\overline f_\alpha)
+    =T_{\alpha,[m]}\big((d^{\beta-1}\circ\cdot)_{[m]}(w)\big)
+    =T_{\beta,[m]}\big((d^{\alpha}\circ\cdot)_{[m]}(w)\big)
+    =T_{\beta,[m]}(\overline f_\beta).
+    \]
+    So $T_{a,[m]}(\overline f_a)$ does not depend on the choice of $a$ (any two choices are compared pairwise).
 
-\emph{Factorization and uniqueness.} By construction $j\circ\iota_a=T_a$.
-If $k'$ is another map with $k'\circ\iota_a=T_a$ for all $a\neq j$, then
-$k'(f)=k'(\iota_a(\overline f_a))=T_a(\overline f_a)=j(f)$.
+    \item \emph{$\theta$ is natural.}    
+Let $\varphi\colon[m']\to[m]$ and $f\in\Lambda^k_j([m])$, and let $a\neq j$ with $a\notin\operatorname{im}(f)$.
+Then $a\notin\operatorname{im}(f\circ\varphi)$, so we may compute $\theta_{m'}(f\circ\varphi)$ using the same index $a$.
+Since $f\circ\varphi=d^a\circ(\overline f_a\circ\varphi)$ and $d^a$ is injective, we have
+$\overline{(f\circ\varphi)}_a=\overline f_a\circ\varphi$. Hence, using the naturality of $T_a$,
+\begin{align*}
+\theta_{m'}(f\circ\varphi)
+&=T_{a,[m']}\big(\overline{(f\circ\varphi)}_a\big)
+\\&=T_{a,[m']}\big(\overline f_a\circ\varphi\big)
+\\&=T_{a,[m']}\big(\Delta^{k-1}(\varphi)(\overline f_a)\big)
+\\&=A(\varphi)\big(T_{a,[m]}(\overline f_a)\big)
+\\&=A(\varphi)\big(\theta_m(f)\big),
+\end{align*}
+    that is, the square
+    \[
+    \begin{tikzcd}[column sep=4em, row sep=3em]
+        \Lambda^k_j([m]) \arrow[r, "\theta_m"] \arrow[d, "\Lambda^k_j(\varphi)"'] & A([m]) \arrow[d, "A(\varphi)"] \\
+        \Lambda^k_j([m']) \arrow[r, "\theta_{m'}"'] & A([m'])
+    \end{tikzcd}
+    \]
+    commutes.
+
+    \item \emph{Factorization.}
+    Let $a\neq j$ and $g\in\Delta^{k-1}([m])$. Then $(\iota_a)_{[m]}(g)=d^a\circ g$ misses $a$, and $\overline{(d^a\circ g)}_a=g$, so $\theta_m\big((\iota_a)_{[m]}(g)\big)=T_{a,[m]}(g)$. Hence $\theta\circ\iota_a=T_a$.
+
+    \item \emph{Uniqueness.}
+    Let $\theta'\colon\Lambda^k_j\to A$ be another map with $\theta'\circ\iota_a=T_a$ for all $a\neq j$. For $f\in\Lambda^k_j([m])$ and $a\notin\operatorname{im}(f)$, $a\neq j$, we have $f=(\iota_a)_{[m]}(\overline f_a)$, so
+    \[
+    \theta'_m(f)=\theta'_m\big((\iota_a)_{[m]}(\overline f_a)\big)=T_{a,[m]}(\overline f_a)=\theta_m(f).
+    \]
+    Hence $\theta'=\theta$.
+\end{itemize}
+Therefore $(\Lambda^k_j,(\iota_a)_{a\neq j})$ is a colimit of $D_{j,k}$.
 \end{proof}
 
-Consequently, a map $\Lambda _j^k \to C$, for $C$ a simplicial set, is the same as a family $(f_a)_{a\neq j}$ of $(k-1)$-simplices of $C$ such that
+Since $\Lambda_j^k$ is defined as a colimit, its universal property implies that a map $\Lambda_j^k \to C$ into a simplicial set $C$ corresponds to a compatible family of morphisms $(\tilde{f}_a : \Delta^{k-1} \to C)_{a \neq j}$ satisfying $\tilde{f}_\alpha \circ \delta^{\beta-1} = \tilde{f}_\beta \circ \delta^\alpha$ for all $\alpha < \beta$ (with $\alpha, \beta \neq j$). 
+
+By the Yoneda lemma, we can identify each morphism $\tilde{f}_a : \Delta^{k-1} \to C$ with a $(k-1)$-simplex $f_a := \tilde{f}_{\alpha,k-1}(\operatorname{Id}_{[k-1]}) \in C_{k-1}$. Under this identification, the compatibility condition translates directly into the face relations
 \[
-d_{\beta-1}(f_\alpha)=d_\alpha(f_\beta)\qquad\text{for all }\alpha<\beta .
+d_{\beta-1}(f_\alpha) = d_\alpha(f_\beta) \qquad \text{for all } \alpha < \beta \quad (\alpha, \beta \neq j).
 \]
-(For $k=3$, $j=2$, and $(f_0,f_1,f_3)=(x,y,z)$, these are exactly the three relations of Remark~\ref{rem:horn32}.) We will write
+(For $k=3$, $j=2$, and $(f_0,f_1,f_3)=(x,y,z)$, these are precisely the three relations of Remark~\ref{rem:horn32}.) We will write
 \[
-(f_0, \dots,f_{j-1}, \bullet ,f_{j+1}, \dots, f_k )
-:
-\Lambda _j^k \to C
+(f_0, \dots, f_{j-1}, \bullet, f_{j+1}, \dots, f_k) : \Lambda_j^k \to C
 \]
 for such a map.
-
-Using this notation, we can describe the horn-filling problem in terms of face maps. Recall that by the Yoneda lemma, maps $\Delta^k \to C$ are in natural bijection with $k$-simplices $\sigma \in C_k$, where a simplex $\sigma$ corresponds to the unique map $\tilde{\sigma}\colon \Delta^k \to C$ sending the non-degenerate $k$-simplex $\mathrm{id}_{[k]} \in (\Delta^k)_k$ to $\sigma$.
-
+Using this notation, we can describe the horn-filling problem in 
+terms of face maps. 
+\begin{rema}
+    L'ordine dei simplessi $f_i$ non è per niente arbitrario. Infatti, le relazioni precedenti
+    dipendono strettamente da alpha minore di beta.
+\end{rema}
 \begin{prop}\label{prop:horn_extension_faces}
 Let $C$ be a simplicial set, let $k \ge 1$ and $0 \le j \le k$, and let 
 \[
