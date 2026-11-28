@@ -17,79 +17,81 @@
 \end{exam}
 
 \begin{defi}[\textit{Simplicial objects and sets}]
-    If $\mathcal{C}$ is any category, a \textit{simplicial object} in $\mathcal{C}$ is a functor $\boldsymbol{\Delta}^{\mathrm{op}} \to \mathcal{C}$, and a morphism of simplicial objects is a natural transformation between such functors (so that $\mathrm{Hom}_{\mathrm{Fun}(\boldsymbol{\Delta}^{\mathrm{op}}, \mathcal{C})}(X, Y) = \mathrm{Nat}(X, Y)$). Dually, a \textit{cosimplicial object} in $\mathcal{C}$ is a functor $\boldsymbol{\Delta} \to \mathcal{C}$, with morphisms given by natural transformations. A \textit{simplicial set} is a simplicial object in the category of sets $\mathbf{Set}$.
+    If $\mathcal{C}$ is any category, a \textit{simplicial object} in $\mathcal{C}$ is a functor $\boldsymbol{\Delta}^{\mathrm{op}} \to \mathcal{C}$, and a morphism of simplicial objects is a natural transformation between such functors. Dually, a \textit{cosimplicial object} in $\mathcal{C}$ is a functor $\boldsymbol{\Delta} \to \mathcal{C}$, with morphisms given by natural transformations. A \textit{simplicial set} is a simplicial object in the category of sets $\mathbf{Set}$.
     We denote the category of simplicial sets $\mathrm{Fun}(\boldsymbol{\Delta}^{\mathrm{op}}, \mathbf{Set})$ by $\mathbf{sSet}$, where $\mathrm{Hom}_{\mathbf{sSet}}(X, Y) = \mathrm{Nat}(X, Y)$ for any $X, Y \in \mathbf{sSet}$.
 \end{defi}
 
-\begin{nota}
-    If $J$ is a linearly ordered set, we let $\Delta^{J} \in \mathbf{sSet}$ denote the functor $\boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ given on objects by $[n] \mapsto \mathrm{Hom}_{\mathbf{LinOrd}}([n], J)$ and on morphisms by precomposition: it sends each order-preserving map $\alpha \colon [m] \to [n]$ to the map
-    \[
-        \alpha^{*} \colon \mathrm{Hom}_{\mathbf{LinOrd}}([n], J) \longrightarrow \mathrm{Hom}_{\mathbf{LinOrd}}([m], J), \qquad f \longmapsto f \circ \alpha,
-    \]
-    where morphisms are taken in the category $\mathbf{LinOrd}$ of linearly ordered sets and order-preserving maps (which contains $\boldsymbol{\Delta}$ as a full subcategory, alongside infinite linearly ordered sets). For each $n \geq 0$, we write $\Delta^{n}$ in place of $\Delta^{[n]}$, which coincides with the representable functor $\mathrm{Hom}_{\boldsymbol{\Delta}}({-}, [n])$. We occasionally write ${-} \circ \alpha$ instead of $\alpha^{*}$ (or $\Delta^{J}(\alpha)$) for the action of the functor $\Delta^{J}$ on a morphism $\alpha$.
+\begin{nota}\label{nota:components}
+    Let $X, Y$ be simplicial sets.
+    \begin{itemize}
+        \item We write $X_m := X([m])$, and for $\varphi\colon [m']\to[m]$ in $\boldsymbol{\Delta}$ we write $X(\varphi)\colon X_m\to X_{m'}$ for the induced map. If $\tau\colon X\to Y$ is a morphism of simplicial sets, we write $\tau_m:=\tau_{[m]}\colon X_m\to Y_m$ for its component, so that naturality reads $Y(\varphi)\circ\tau_m=\tau_{m'}\circ X(\varphi)$.
+        \item If $J$ is a linearly ordered set, we let $\Delta^{J} \in \mathbf{sSet}$ denote the functor $\boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ given on objects by $[m] \mapsto \mathrm{Hom}_{\mathbf{LinOrd}}([m], J)$ and on morphisms by precomposition: it sends $\varphi \colon [m'] \to [m]$ to $g \mapsto g \circ \varphi$, where $\mathbf{LinOrd}$ is the category of linearly ordered sets and order-preserving maps. For each $n \geq 0$ we write $\Delta^{n}$ in place of $\Delta^{[n]}$, which coincides with the representable functor $\mathrm{Hom}_{\boldsymbol{\Delta}}({-}, [n])$. In particular $\Delta^n_m=\mathrm{Hom}_{\boldsymbol{\Delta}}([m],[n])$.
+        \item For $\varphi\colon[n]\to[m]$ in $\boldsymbol{\Delta}$ we write $\varphi\circ\cdot\colon\Delta^n\to\Delta^m$ for the morphism of simplicial sets given in each degree by $g\mapsto\varphi\circ g$. In particular, for the coface maps $d^i$ we set $\delta^i:=d^i\circ\cdot$.
+    \end{itemize}
 \end{nota}
 
 \begin{prop}
 \label{Yoneda for simplicial sets}
-    For any simplicial set $S$, there is a natural bijection of sets 
+    For any simplicial set $S$ and $n\geq 0$, the map
     \[
-        S_n \cong \mathrm{Hom}_{\mathbf{sSet}}(\Delta^{n}, S).
+        \mathrm{Hom}_{\mathbf{sSet}}(\Delta^{n}, S)\longrightarrow S_n,\qquad \tau\longmapsto\tau_n(\mathrm{id}_{[n]}),
     \]
+    is a bijection, natural in $S$. In other words, for every $x\in S_n$ there is a unique morphism $\tau\colon\Delta^n\to S$ with $\tau_n(\mathrm{id}_{[n]})=x$, and it is given by $\tau_m(g)=S(g)(x)$ for $g\in\Delta^n_m$.
     \begin{proof}
-        By the Yoneda Lemma applied to the contravariant functor $S \colon \boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ and the object $[n] \in \boldsymbol{\Delta}$, we have a natural isomorphism
-        \[
-            \mathrm{Nat}(\mathrm{Hom}_{\boldsymbol{\Delta}}(-, [n]), S) \cong S([n]).
-        \]
-        Since $\Delta^n = \mathrm{Hom}_{\boldsymbol{\Delta}}(-, [n])$, $\mathrm{Hom}_{\mathbf{sSet}}(\Delta^n, S) = \mathrm{Nat}(\Delta^n, S)$, and $S_n := S([n])$, the claim follows immediately.
+        This is the Yoneda lemma applied to the functor $S\colon\boldsymbol{\Delta}^{\mathrm{op}}\to\mathbf{Set}$ and the object $[n]$, since $\Delta^n=\mathrm{Hom}_{\boldsymbol{\Delta}}(-,[n])$. Explicitly: if $\tau\colon\Delta^n\to S$ is a morphism and $g\in\Delta^n_m$, naturality gives $\tau_m(g)=\tau_m\big(\Delta^n(g)(\mathrm{id}_{[n]})\big)=S(g)\big(\tau_n(\mathrm{id}_{[n]})\big)$, so $\tau$ is determined by $\tau_n(\mathrm{id}_{[n]})$. Conversely, for $x\in S_n$ the formula $\tau_m(g):=S(g)(x)$ is natural, because $\tau_{m'}(g\circ\theta)=S(\theta)\big(S(g)(x)\big)=S(\theta)\big(\tau_m(g)\big)$, and $\tau_n(\mathrm{id}_{[n]})=x$.
     \end{proof}
 \end{prop}
 
 \begin{coro}
-    For any $n, m \geq 0$, there is a natural identification of sets 
+    For any $n, m \geq 0$, the map $\varphi\mapsto\varphi\circ\cdot$ is a bijection
     \[
-        \Delta^m_n \cong \mathrm{Hom}_{\mathbf{sSet}}(\Delta^{n}, \Delta^m).
+        \mathrm{Hom}_{\boldsymbol{\Delta}}([n],[m])=\Delta^m_n \xrightarrow{\ \cong\ } \mathrm{Hom}_{\mathbf{sSet}}(\Delta^{n}, \Delta^m).
     \]
+    \begin{proof}
+        By the previous proposition with $S=\Delta^m$, the unique morphism sending $\mathrm{id}_{[n]}$ to $\varphi\in\Delta^m_n$ is $g\mapsto\Delta^m(g)(\varphi)=\varphi\circ g$, that is, $\varphi\circ\cdot$.
+    \end{proof}
 \end{coro}
 
-Thus, by the Yoneda embedding, to define a morphism $\Delta^n \to \Delta^m$ between standard simplices, it suffices to specify a monotone map on their sets of vertices $[n] \to [m]$.
-
-\begin{defi}[\textit{Horns}]
-    Let $j, n \in \mathbb{Z}_{\geq 0}$ be such that $0 \leq j \leq n$ (with $n \geq 1$). The \textit{$j$-th horn} $\Lambda^n_j \in \mathbf{sSet}$ is the simplicial set defined as follows:
-    \begin{itemize}
-        \item On objects $[m] \in \boldsymbol{\Delta}$, we set
-        \[
-            \Lambda^n_j(m) = \{ p \colon [m] \to [n] \text{ in } \boldsymbol{\Delta} \mid \{j\} \cup p([m]) \neq [n] \}.
-        \]
-        \item On morphisms $f \colon [m] \to [k]$ in $\boldsymbol{\Delta}$, we define $\Lambda^n_j(f) \colon \Lambda^n_j(k) \to \Lambda^n_j(m)$ by precomposition, $p \mapsto p \circ f$.
-    \end{itemize}
-    This is well-defined: for any $p \in \Lambda^n_j(k)$ and $f \colon [m] \to [k]$, we have $(p \circ f)([m]) \subseteq p([k])$, and therefore
-    \[
-        \{j\} \cup (p \circ f)([m]) \subseteq \{j\} \cup p([k]) \subsetneq [n],
-    \]
-    so $p \circ f \in \Lambda^n_j(m)$. Functoriality follows directly from the associativity of function composition.
-\end{defi}
+Thus, to define a morphism $\Delta^n \to \Delta^m$ between standard simplices, it suffices to specify a monotone map on their sets of vertices $[n] \to [m]$.
 
 \begin{rema}
-    By construction, $\Lambda^n_j(m) \subseteq \Delta^n(m)$ for every $m \geq 0$, and for every morphism $f \colon [m] \to [k]$ in $\boldsymbol{\Delta}$, the map $\Lambda^n_j(f)$ is the restriction of $\Delta^n(f)$ to $\Lambda^n_j(k)$. Hence $\Lambda^n_j$ is a subfunctor of $\Delta^n$.
-\end{rema}
-
-\begin{rema}
-    Fix $n \geq 0$. Let $K$ be a simplicial set and let $f \colon \Delta^n \to K$ be a morphism of simplicial sets. Notice that $\Delta^n_0 = \{ g \colon [0] \to [n] \} = \{ p_0, \dots, p_n \}$, where $p_i \colon [0] \to [n]$ is the map sending $0 \mapsto i$. The $0$-th component of $f$ is a map of sets $f_0 \colon \Delta^n_0 \to K_0$.
+    Fix $n \geq 0$ and let $K$ be a simplicial set and $\tau \colon \Delta^n \to K$ a morphism of simplicial sets. Notice that $\Delta^n_0 = \{ g \colon [0] \to [n] \} = \{ p_0, \dots, p_n \}$, where $p_i \colon [0] \to [n]$ is the map sending $0 \mapsto i$. The component $\tau_0 \colon \Delta^n_0 \to K_0$ is a map of sets.
 \end{rema}
 
 \begin{defi}
-    The \textit{$k$-th vertex} of $\Delta^n$ (for $0 \leq k \leq n$) is the $0$-simplex $p_k \in \Delta^n_0$. Given a map $f \colon \Delta^n \to K$, its $k$-th vertex in $K$ is the element $f_0(p_k) \in K_0$.
+    The \textit{$k$-th vertex} of $\Delta^n$ (for $0 \leq k \leq n$) is the $0$-simplex $p_k \in \Delta^n_0$. Given a map $\tau \colon \Delta^n \to K$, its $k$-th vertex in $K$ is the element $\tau_0(p_k) \in K_0$.
 \end{defi}
+
+\begin{defi}[\textit{Horns}]
+    Let $n\geq 1$ and $0 \leq j \leq n$. The \textit{$j$-th horn} $\Lambda^n_j \in \mathbf{sSet}$ is the simplicial set defined as follows:
+    \begin{itemize}
+        \item On objects $[m] \in \boldsymbol{\Delta}$, we set
+        \[
+            \Lambda^n_j([m]) = \{ p \colon [m] \to [n] \text{ in } \boldsymbol{\Delta} \mid \{j\} \cup p([m]) \neq [n] \}.
+        \]
+        Equivalently, $p\in\Lambda^n_j([m])$ if and only if there is $a\in[n]\setminus\{j\}$ with $a\notin p([m])$.
+        \item On morphisms $\varphi \colon [m'] \to [m]$ in $\boldsymbol{\Delta}$, we define $\Lambda^n_j(\varphi) \colon \Lambda^n_j([m]) \to \Lambda^n_j([m'])$ by precomposition, $p \mapsto p \circ \varphi$.
+    \end{itemize}
+    This is well-defined: for any $p \in \Lambda^n_j([m])$ and $\varphi \colon [m'] \to [m]$, we have $(p \circ \varphi)([m']) \subseteq p([m])$, and therefore
+    \[
+        \{j\} \cup (p \circ \varphi)([m']) \subseteq \{j\} \cup p([m]) \subsetneq [n],
+    \]
+    so $p \circ \varphi \in \Lambda^n_j([m'])$. Functoriality follows from the associativity of composition.
+\end{defi}
+
+\begin{rema}\label{rem:horn_subfunctor}
+    By construction, $\Lambda^n_j([m]) \subseteq \Delta^n([m])$ for every $m \geq 0$, and for every $\varphi$ in $\boldsymbol{\Delta}$, $\Lambda^n_j(\varphi)$ is the restriction of $\Delta^n(\varphi)$. Hence $\Lambda^n_j$ is a subfunctor of $\Delta^n$. We denote by $\lambda\colon\Lambda^n_j\hookrightarrow\Delta^n$ the inclusion.
+\end{rema}
 
 \begin{defi}[\textit{Boundary of the standard $n$-simplex}]
     Let $n \in \mathbb{N}$. The \textit{boundary} (or \textit{simplicial $(n-1)$-sphere}) $\partial \Delta^n \in \mathbf{sSet}$ is the subfunctor of $\Delta^n$ defined for each $m \geq 0$ by
     \[
-        \partial \Delta^n(m) := \{ \sigma \colon [m] \to [n] \text{ in } \boldsymbol{\Delta} \mid \sigma \text{ is not surjective} \}.
+        \partial \Delta^n([m]) := \{ \sigma \colon [m] \to [n] \text{ in } \boldsymbol{\Delta} \mid \sigma \text{ is not surjective} \}.
     \]
-    Again, if $\sigma$ is not surjective, then $\sigma \circ f$ is not surjective for any $f \colon [k] \to [m]$, ensuring functoriality.
+    Again, if $\sigma$ is not surjective, then $\sigma \circ \varphi$ is not surjective for any $\varphi$, ensuring functoriality.
 \end{defi}
 
-\subsection{Degeneracy and codegeneracy maps}
+\subsection{Coface and codegeneracy maps}
 
 Fix $n \in \mathbb{N}_{\geq 1}$. For each $i \in \{0, \dots, n\}$, we define the \textit{$i$-th coface map} $d^i \colon [n-1] \to [n]$ as the unique strictly increasing injection missing $i$:
 \[
@@ -109,7 +111,7 @@ Moreover, for $n \in \mathbb{N}$ and $i \in \{0, \dots, n\}$, we define the \tex
 \]
 
 \begin{defi}
-    The morphisms $d^i$ are called \textit{coface maps} and the morphisms $s^i$ are called \textit{codegeneracy maps}.
+    The morphisms $d^i$ are called \textit{coface maps} and the morphisms $s^i$ are called \textit{codegeneracy maps}. We write $\delta^i:=d^i\circ\cdot\colon\Delta^{n-1}\to\Delta^n$ for the induced morphism of simplicial sets, that is, $\delta^i_m(g)=d^i\circ g$.
 \end{defi}
 
 Given a simplicial set $X$, $n \geq 1$ (resp.\ $n \geq 0$), and $i \in \{0, \dots, n\}$, applying the contravariant functor $X$ yields the induced maps:
@@ -121,7 +123,7 @@ Given a simplicial set $X$, $n \geq 1$ (resp.\ $n \geq 0$), and $i \in \{0, \dot
     The maps $d_i$ are called \textit{face maps} and the maps $s_i$ are called \textit{degeneracy maps}. Given a simplicial set $X$, an $n$-simplex $x \in X_n$ (with $n \geq 1$) is said to be \textit{degenerate} if there exist $i \in \{0, \dots, n-1\}$ and $y \in X_{n-1}$ such that $s_i(y) = x$; otherwise, $x$ is called \textit{non-degenerate}. We occasionally write $d_{i,n}, d^{i,n}$ and $s_{i,n}, s^{i,n}$ when we wish to emphasize the degree.
 \end{defi}
 
-Let us compute these maps explicitly when $X = \Delta^n$. Since $\Delta^n_k = \mathrm{Hom}_{\boldsymbol{\Delta}}([k], [n])$ and $\Delta^n(f) = (- \circ f)$, we have:
+Let us compute these maps explicitly when $X = \Delta^n$. Since $\Delta^n_k = \mathrm{Hom}_{\boldsymbol{\Delta}}([k], [n])$ and $\Delta^n(\varphi) = (- \circ \varphi)$, we have:
 \begin{align*}
     d_i \colon \Delta^n_k \to \Delta^n_{k-1}, \qquad & (f \colon [k] \to [n]) \longmapsto f \circ d^i, \\
     s_i \colon \Delta^n_k \to \Delta^n_{k+1}, \qquad & (f \colon [k] \to [n]) \longmapsto f \circ s^i.
@@ -133,7 +135,7 @@ Let us compute these maps explicitly when $X = \Delta^n$. Since $\Delta^n_k = \m
         Let $a \colon [k] \to [n]$ be a $k$-simplex of $\Delta^n$. Note that for $k = 0$, every map $[0] \to [n]$ is injective and non-degenerate by definition. Assume $k \geq 1$.
         \begin{itemize}[align=left, leftmargin=2.8em]
             \item[$(\impliedby)$] We argue by contrapositive. Suppose $a$ is degenerate; then there exist $i \in \{0, \dots, k-1\}$ and $b \colon [k-1] \to [n]$ such that $a = s_i(b) = b \circ s^i$. Since $s^i(i) = s^i(i+1) = i$, we have $a(i) = a(i+1)$, so $a$ is not injective.
-            
+
             \item[$(\implies)$] Conversely, suppose $a \colon [k] \to [n]$ is not injective. Since $a$ is non-decreasing, there must exist an index $i \in \{0, \dots, k-1\}$ such that $a(i) = a(i+1)$. Define $b \colon [k-1] \to [n]$ by $b := a \circ d^i$, i.e.,
             \[
                 b(m) = \begin{cases} a(m) & \text{if } m < i, \\ a(m+1) & \text{if } m \geq i. \end{cases}
@@ -163,7 +165,7 @@ Let us compute these maps explicitly when $X = \Delta^n$. Since $\Delta^n_k = \m
     \end{aligned}
     \end{equation}
     \begin{proof}
-        \textcolor{red}{Controlla meglio}Any monotone map $f \colon [m] \to [n]$ factors uniquely in $\mathbf{Set}$ as a surjection followed by an injection, $[m] \twoheadrightarrow f([m]) \hookrightarrow [n]$. Endowing the image $f([m]) \subseteq [n]$ with the induced linear order identifies it canonically with $[p]$ (where $p = |f([m])| - 1$) and makes both factors morphisms in $\boldsymbol{\Delta}$ (an epimorphism and a monomorphism, respectively). If $[n] \setminus f([m]) = \{i_1 > i_2 > \dots > i_r\}$, then the inclusion $f([m]) \hookrightarrow [n]$ is precisely $d^{i_1} \circ \dots \circ d^{i_r}$. Similarly, if $\{j_1 < j_2 < \dots < j_t\}$ is the set of indices $j \in [m-1]$ where $f(j) = f(j+1)$, then the surjection $[m] \twoheadrightarrow f([m])$ is $s^{j_1} \circ \dots \circ s^{j_t}$.
+        Any monotone map $f \colon [m] \to [n]$ factors uniquely in $\mathbf{Set}$ as a surjection followed by an injection, $[m] \twoheadrightarrow f([m]) \hookrightarrow [n]$. Endowing the image $f([m]) \subseteq [n]$ with the induced linear order identifies it canonically with $[p]$ (where $p = |f([m])| - 1$) and makes both factors morphisms in $\boldsymbol{\Delta}$. If $[n] \setminus f([m]) = \{i_1 > i_2 > \dots > i_r\}$, then the inclusion $f([m]) \hookrightarrow [n]$ is precisely $d^{i_1} \circ \dots \circ d^{i_r}$. Similarly, if $\{j_1 < j_2 < \dots < j_t\}$ is the set of indices $j \in [m-1]$ where $f(j) = f(j+1)$, then the surjection $[m] \twoheadrightarrow f([m])$ is $s^{j_1} \circ \dots \circ s^{j_t}$.
 
         For the identities in \eqref{eq:cosimplicial_relations}:
         \begin{itemize}
@@ -180,54 +182,65 @@ Let us compute these maps explicitly when $X = \Delta^n$. Since $\Delta^n_k = \m
     \end{proof}
 \end{prop}
 
-\begin{exam}[\textit{Nerve of a category}]
-    Let $\mathcal{C}$ be any small category. The \textit{nerve} of $\mathcal{C}$ is the simplicial set $N\mathcal{C}$ defined on objects by:
-    \begin{align*}
-        (N\mathcal{C})_0 &= \operatorname{ob} \mathcal{C}, \\
-        (N\mathcal{C})_1 &= \operatorname{mor} \mathcal{C}, \\
-        (N\mathcal{C})_2 &= \{\text{pairs of composable morphisms } c_0 \to c_1 \to c_2 \text{ in } \mathcal{C}\}, \\
-        &\vdots \\
-        (N\mathcal{C})_n &= \{\text{strings of } n \text{ composable morphisms } c_0 \to c_1 \to \cdots \to c_n \text{ in } \mathcal{C}\}.
-    \end{align*}
-    Equivalently, viewing each $[n]$ as a category (with a unique morphism $i \to j$ whenever $i \leq j$), we have $(N\mathcal{C})_n = \mathrm{Fun}([n], \mathcal{C})$, with functorial action given by precomposition. In terms of face and degeneracy operators, $s_i \colon (N\mathcal{C})_n \to (N\mathcal{C})_{n+1}$ takes a string $c_0 \to \cdots \to c_i \to \cdots \to c_n$ and inserts $\mathrm{id}_{c_i}$ at the $i$-th position, while $d_i \colon (N\mathcal{C})_n \to (N\mathcal{C})_{n-1}$ composes the $i$-th and $(i+1)$-th arrows when $0 < i < n$, and drops $c_0$ (resp.\ $c_n$) together with the first (resp.\ last) arrow when $i = 0$ (resp.\ $i = n$).
-\end{exam}
-
-\subsection{Simplicial subsets and generated simplicial sets}
+\subsection{Simplicial subsets, generated simplicial sets, and limits}
 
 \begin{defi}
     A simplicial set $Y$ is a \textit{simplicial subset} of a simplicial set $X$ if there is a monomorphism $j \colon Y \hookrightarrow X$ in $\mathbf{sSet}$.
 \end{defi}
 
-\begin{prop}
-    A morphism $j \colon Y \to X$ in $\mathbf{sSet}$ is a monomorphism if and only if $j_n \colon Y_n \to X_n$ is an injective function for every $n \geq 0$. Equivalently, up to canonical isomorphism, $Y$ is a simplicial subset of $X$ if and only if $Y_n \subseteq X_n$ for all $n \geq 0$ and for every $f \colon [m] \to [n]$ in $\boldsymbol{\Delta}$, the map $X(f) \colon X_n \to X_m$ restricts to $Y(f) \colon Y_n \to Y_m$, i.e., $X(f) \circ j_n = j_m \circ Y(f)$.
-    \textcolor{red}{Controlla dim}
-    \begin{prop}
-    A morphism $j \colon Y \to X$ in $\mathbf{sSet}$ is a monomorphism if and only if $j_n \colon Y_n \to X_n$ is an injective function for every $n \geq 0$. Equivalently, up to canonical isomorphism, $Y$ is a simplicial subset of $X$ if and only if $Y_n \subseteq X_n$ for all $n \geq 0$ and for every $f \colon [m] \to [n]$ in $\boldsymbol{\Delta}$, the map $X(f) \colon X_n \to X_m$ restricts to $Y(f) \colon Y_n \to Y_m$, i.e., $X(f) \circ j_n = j_m \circ Y(f)$.
+\begin{prop}\label{prop:monomorphisms_sset}
+    A morphism $j \colon Y \to X$ in $\mathbf{sSet}$ is a monomorphism if and only if $j_n \colon Y_n \to X_n$ is injective for every $n \geq 0$. Equivalently, up to canonical isomorphism, $Y$ is a simplicial subset of $X$ if and only if $Y_n \subseteq X_n$ for all $n \geq 0$ and for every $\varphi \colon [m] \to [n]$ in $\boldsymbol{\Delta}$, the map $X(\varphi) \colon X_n \to X_m$ restricts to $Y(\varphi) \colon Y_n \to Y_m$, i.e., $X(\varphi) \circ j_n = j_m \circ Y(\varphi)$.
     \begin{proof}\
         \begin{itemize}[align=left, leftmargin=2.8em]
-            \item[$(\implies)$] Let $j \colon Y \to X$ be a monomorphism in $\mathbf{sSet}$, so that for any simplicial set $Z$ and morphisms $h_1, h_2 \colon Z \to Y$, the equality $j \circ h_1 = j \circ h_2$ implies $h_1 = h_2$. Fix $n \geq 0$ and let $y_1, y_2 \in Y_n$ be such that $j_n(y_1) = j_n(y_2)$. By Proposition~\ref{Yoneda for simplicial sets}, $y_1$ and $y_2$ correspond uniquely to morphisms $\tilde{y}_1, \tilde{y}_2 \colon \Delta^n \to Y$ satisfying $(\tilde{y}_k)_n(\mathrm{id}_{[n]}) = y_k$ for $k = 1, 2$. Moreover,
+            \item[$(\implies)$] Let $j$ be a monomorphism. Fix $n \geq 0$ and let $y_1, y_2 \in Y_n$ be such that $j_n(y_1) = j_n(y_2)$. By Proposition~\ref{Yoneda for simplicial sets}, there are morphisms $\tilde{y}_1, \tilde{y}_2 \colon \Delta^n \to Y$ with $(\tilde{y}_k)_n(\mathrm{id}_{[n]}) = y_k$ for $k=1,2$. Moreover,
             \[
                 (j \circ \tilde{y}_1)_n(\mathrm{id}_{[n]}) = j_n(y_1) = j_n(y_2) = (j \circ \tilde{y}_2)_n(\mathrm{id}_{[n]}),
             \]
-            which by Yoneda implies $j \circ \tilde{y}_1 = j \circ \tilde{y}_2$. Since $j$ is a monomorphism, $\tilde{y}_1 = \tilde{y}_2$, and therefore $y_1 = y_2$. Thus $j_n$ is injective. The compatibility condition $X(f) \circ j_n = j_m \circ Y(f)$ is simply the naturality of $j$.
+            which by Yoneda implies $j \circ \tilde{y}_1 = j \circ \tilde{y}_2$. Since $j$ is a monomorphism, $\tilde{y}_1 = \tilde{y}_2$, and therefore $y_1 = y_2$. Thus $j_n$ is injective. The compatibility $X(\varphi) \circ j_n = j_m \circ Y(\varphi)$ is the naturality of $j$.
 
-            \item[$(\impliedby)$] Conversely, suppose $j_n \colon Y_n \to X_n$ is injective for every $n \geq 0$. If $h_1, h_2 \colon Z \to Y$ satisfy $j \circ h_1 = j \circ h_2$, then for every $n \geq 0$ we have $j_n \circ (h_1)_n = j_n \circ (h_2)_n$. Since $j_n$ is an injection of sets (hence a monomorphism in $\mathbf{Set}$), it follows that $(h_1)_n = (h_2)_n$ for all $n \geq 0$, i.e., $h_1 = h_2$.
+            \item[$(\impliedby)$] Suppose $j_n$ is injective for every $n$. If $h_1, h_2 \colon Z \to Y$ satisfy $j \circ h_1 = j \circ h_2$, then $j_n \circ (h_1)_n = j_n \circ (h_2)_n$ for all $n$. Since $j_n$ is injective, $(h_1)_n = (h_2)_n$ for all $n$, i.e., $h_1 = h_2$.
         \end{itemize}
     \end{proof}
 \end{prop}
-\end{prop}
 
-\begin{defi}
+\begin{rema}[Limits, colimits, and products in $\mathbf{sSet}$]\label{rem:limits_colimits_sset}
+    In the functor category $\mathbf{sSet} = \mathbf{Fun}(\boldsymbol{\Delta}^{\mathrm{op}}, \mathbf{Set})$, all small limits and colimits exist and are computed degreewise in $\mathbf{Set}$. Explicitly, given any small diagram $F \colon \mathcal{I} \to \mathbf{sSet}$, its limit and colimit are defined in each degree $n \geq 0$ by
+    \[
+        \Bigl(\lim_{i \in \mathcal{I}} F(i)\Bigr)_n = \lim_{i \in \mathcal{I}} \bigl(F(i)_n\bigr), \qquad
+        \Bigl(\operatorname{colim}_{i \in \mathcal{I}} F(i)\Bigr)_n = \operatorname{colim}_{i \in \mathcal{I}} \bigl(F(i)_n\bigr),
+    \]
+    with structure maps induced degreewise via the universal properties in $\mathbf{Set}$. In particular:
+    \begin{itemize}
+        \item \emph{Products:} $(X \times Y)_n = X_n \times Y_n$, with $(X \times Y)(\varphi) = X(\varphi) \times Y(\varphi)$ (so that $d_i(x,y) = (d_i x, d_i y)$ and $s_i(x,y) = (s_i x, s_i y)$).
+        \item \emph{Terminal and initial objects:} The terminal simplicial set is $\Delta^0$, with $(\Delta^0)_n = \{\ast\}$ for all $n$, while the initial one is the empty simplicial set $\emptyset$.
+        \item \emph{Coproducts and quotients:} The coproduct $\bigsqcup_{i} X^{(i)}$ is given degreewise by the disjoint union, and the quotient $X / A$ by a simplicial subset $A \subseteq X$ is computed degreewise as $(X/A)_n = X_n / A_n$.
+    \end{itemize}
+\end{rema}
+
+\begin{defi}\label{def:generated_sset}
     Let $X$ be a simplicial set and let $\{Y_n\}_{n \geq 0}$ be a family of subsets $Y_n \subseteq X_n$. The \textit{simplicial subset generated} by $\{Y_n\}_{n \geq 0}$ is the smallest simplicial subset $S \subseteq X$ containing $Y_n$ in each degree $n$; explicitly,
     \[
-        S_m = \{ X(f)(y) \in X_m \mid n \geq 0,\, y \in Y_n,\, f \colon [m] \to [n] \text{ in } \boldsymbol{\Delta} \}.
+        S_m = \{ X(\varphi)(y) \in X_m \mid n \geq 0,\, y \in Y_n,\, \varphi \colon [m] \to [n] \text{ in } \boldsymbol{\Delta} \}.
     \]
 \end{defi}
 
+\begin{prop}[Coincidence on generators]\label{prop:coincidence_on_generators}
+    Let $X$ be a simplicial set, let $\{Y_n\}_{n \geq 0}$ be a family of subsets $Y_n \subseteq X_n$, and let $S \subseteq X$ be the simplicial subset generated by $\{Y_n\}_{n \geq 0}$. Two morphisms $\varphi, \psi \colon S \to Z$ are equal if and only if
+    \[
+        \varphi_n(y) = \psi_n(y) \qquad \text{for all } n \geq 0 \text{ and all } y \in Y_n.
+    \]
+    \begin{proof}
+        The forward implication is immediate since $Y_n \subseteq S_n$. Conversely, fix $m \geq 0$ and $s \in S_m$. By Definition~\ref{def:generated_sset}, there exist $n \geq 0$, $y \in Y_n$ and $\theta \colon [m] \to [n]$ in $\boldsymbol{\Delta}$ such that $s = S(\theta)(y)$. By naturality of $\varphi$ and $\psi$,
+        \[
+            \varphi_m(s) = Z(\theta)\bigl(\varphi_n(y)\bigr) = Z(\theta)\bigl(\psi_n(y)\bigr) = \psi_m(s).
+        \]
+        Since $m$ and $s$ were arbitrary, $\varphi = \psi$.
+    \end{proof}
+\end{prop}
+
 Finally, we record an equivalent algebraic formulation of simplicial sets in terms of face and degeneracy operators:
-\textcolor{red}{Capisci se ha senso tenerla + controlla dim}
-\begin{prop}
-\label{prop:simplicial_set_algebraic}
+
+\begin{prop}\label{prop:simplicial_set_algebraic}
     Specifying a simplicial set $X \colon \boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ is equivalent to giving a sequence of sets $\{X_n\}_{n \geq 0}$ equipped with face maps $d_i \colon X_n \to X_{n-1}$ ($n \geq 1$, $0 \leq i \leq n$) and degeneracy maps $s_i \colon X_n \to X_{n+1}$ ($n \geq 0$, $0 \leq i \leq n$) satisfying the \emph{simplicial identities}:
     \begin{equation}
     \label{eq:simplicial_relations}
@@ -241,560 +254,306 @@ Finally, we record an equivalent algebraic formulation of simplicial sets in ter
         \end{cases}
     \end{aligned}
     \end{equation}
-    Under this correspondence, a morphism of simplicial sets $f \colon X \to Y$ is a sequence of maps $\{f_n \colon X_n \to Y_n\}_{n \geq 0}$ commuting with all face and degeneracy operators ($f_{n-1} \circ d_i = d_i \circ f_n$ and $f_{n+1} \circ s_i = s_i \circ f_n$).
+    Under this correspondence, a morphism of simplicial sets $\tau \colon X \to Y$ is a sequence of maps $\{\tau_n \colon X_n \to Y_n\}_{n \geq 0}$ commuting with all face and degeneracy operators.
     \begin{proof}\
         \begin{itemize}[align=left, leftmargin=2.8em]
-            \item[$(\implies)$] Given a functor $X \colon \boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$, setting $X_n := X([n])$, $d_i := X(d^i)$, and $s_i := X(s^i)$ produces maps satisfying~\eqref{eq:simplicial_relations} directly by applying the contravariant functor $X$ to the cosimplicial identities~\eqref{eq:cosimplicial_relations}.
+            \item[$(\implies)$] Given a functor $X$, setting $X_n := X([n])$, $d_i := X(d^i)$, $s_i := X(s^i)$ produces maps satisfying~\eqref{eq:simplicial_relations} by applying the contravariant functor $X$ to~\eqref{eq:cosimplicial_relations}.
 
-            \item[$(\impliedby)$] Conversely, suppose we are given sets $\{X_n\}_{n \geq 0}$ and operators $d_i, s_i$ satisfying~\eqref{eq:simplicial_relations}. We construct a functor $X \colon \boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ as follows:
-            \begin{itemize}
-                \item On objects, we set $X([n]) := X_n$ for each $n \geq 0$.
-                \item On morphisms, let $\alpha \colon [m] \to [n]$ be any morphism in $\boldsymbol{\Delta}$. By the canonical factorization in $\boldsymbol{\Delta}$, $\alpha$ can be written uniquely as
-                \[
-                    \alpha = d^{i_1} \cdots d^{i_r} s^{j_1} \cdots s^{j_t}
-                \]
-                with $i_1 > \dots > i_r$ and $j_1 < \dots < j_t$ (where empty composites denote identity morphisms). Since $X$ must be contravariant, we define $X(\alpha) \colon X_n \to X_m$ by reversing the order of composition and replacing each $d^i$ with $d_i$ and each $s^j$ with $s_j$:
-                \[
-                    X(\alpha) := s_{j_t} \cdots s_{j_1} d_{i_r} \cdots d_{i_1}.
-                \]
-            \end{itemize}
-            Because the canonical factorization of $\alpha$ is unique, the map $X(\alpha)$ is well-defined. Moreover, for $\alpha = \mathrm{id}_{[n]}$ both composites are empty, so $X(\mathrm{id}_{[n]}) = \mathrm{id}_{X_n}$. To verify contravariant functoriality, let $\alpha \colon [m] \to [n]$ and $\beta \colon [n] \to [p]$ be morphisms in $\boldsymbol{\Delta}$ with canonical factorizations $\alpha = d^{i_1} \cdots d^{i_r} s^{j_1} \cdots s^{j_t}$ and $\beta = d^{u_1} \cdots d^{u_a} s^{v_1} \cdots s^{v_b}$. In $\boldsymbol{\Delta}$, the composite $\beta \circ \alpha$ is brought into its canonical form $d^{w_1} \cdots d^{w_c} s^{z_1} \cdots s^{z_d}$ by repeatedly applying the cosimplicial identities~\eqref{eq:cosimplicial_relations}. Because the simplicial identities~\eqref{eq:simplicial_relations} are exact duals of~\eqref{eq:cosimplicial_relations}, applying the dual reductions to the composite
+            \item[$(\impliedby)$] Conversely, suppose we are given $\{X_n\}$ and operators $d_i, s_i$ satisfying~\eqref{eq:simplicial_relations}. We construct a functor $X \colon \boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ as follows. On objects, $X([n]) := X_n$. On morphisms, let $\varphi \colon [m] \to [n]$ be any morphism in $\boldsymbol{\Delta}$, written uniquely as
             \[
-                X(\alpha) \circ X(\beta) = \bigl(s_{j_t} \cdots s_{j_1} d_{i_r} \cdots d_{i_1}\bigr) \circ \bigl(s_{v_b} \cdots s_{v_1} d_{u_a} \cdots d_{u_1}\bigr)
+                \varphi = d^{i_1} \cdots d^{i_r} s^{j_1} \cdots s^{j_t}, \qquad i_1 > \dots > i_r,\ j_1 < \dots < j_t.
             \]
-            reduces it in precisely the dual steps to $s_{z_d} \cdots s_{z_1} d_{w_c} \cdots d_{w_1} = X(\beta \circ \alpha)$. Thus $X$ is a well-defined functor $\boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$, and these two constructions are mutually inverse.
+            Since $X$ must be contravariant, we define
+            \[
+                X(\varphi) := s_{j_t} \cdots s_{j_1} d_{i_r} \cdots d_{i_1} \colon X_n \to X_m.
+            \]
+            Because the canonical factorization is unique, $X(\varphi)$ is well-defined, and $X(\mathrm{id}_{[n]}) = \mathrm{id}_{X_n}$. For functoriality, the composite $\psi \circ \varphi$ is brought into canonical form by repeatedly applying~\eqref{eq:cosimplicial_relations}; since~\eqref{eq:simplicial_relations} are the exact duals, the same reductions applied to $X(\varphi) \circ X(\psi)$ give $X(\psi \circ \varphi)$. (A full verification can be found in Goerss--Jardine, Chapter~I.) The two constructions are mutually inverse.
         \end{itemize}
-        Finally, for any family of maps $\{f_n \colon X_n \to Y_n\}_{n \geq 0}$, the naturality condition $Y(\alpha) \circ f_n = f_m \circ X(\alpha)$ holds for every $\alpha = d^{i_1} \cdots d^{i_r} s^{j_1} \cdots s^{j_t}$ if and only if $f_n$ commutes with each $d_i$ and $s_j$ individually.
+        Finally, for a family of maps $\{\tau_n \colon X_n \to Y_n\}$, the naturality condition holds for every $\varphi$ if and only if $\tau_n$ commutes with each $d_i$ and $s_j$ individually.
     \end{proof}
 \end{prop}
 
 \begin{rema}
-    Equivalently, in the language of generated simplicial subsets, Proposition~\ref{prop:simplicial_set_algebraic} means that a family of subsets $\{Y_n\}_{n \geq 0}$ with $Y_n \subseteq X_n$ forms a simplicial subset $Y \subseteq X$ if and only if it is closed under all face maps $d_i$ and degeneracy maps $s_i$. In particular, for any family of subsets $\{Y_n\}_{n \geq 0}$ of $X$, the simplicial subset $S \subseteq X$ generated by $\{Y_n\}_{n \geq 0}$ coincides with the smallest family of subsets of $\{X_n\}_{n \geq 0}$ containing $\{Y_n\}_{n \geq 0}$ and closed under all operators $d_i$ and $s_i$.
+    Equivalently, Proposition~\ref{prop:simplicial_set_algebraic} means that a family of subsets $\{Y_n\}_{n \geq 0}$ with $Y_n \subseteq X_n$ forms a simplicial subset $Y \subseteq X$ if and only if it is closed under all face maps $d_i$ and degeneracy maps $s_i$. In particular, the simplicial subset generated by $\{Y_n\}_{n \geq 0}$ is the smallest family of subsets of $\{X_n\}_{n \geq 0}$ containing $\{Y_n\}$ and closed under all $d_i$ and $s_i$.
 \end{rema}
 
-\textcolor{red}{DA QUI IN POI POTREI TOGLIERE POICHE NON DOVREI AVER MAI USATO}
-Using the notion of generated simplicial subsets, we can characterize the boundary and horns of $\Delta^n$ in terms of faces and colimits:
+Using the notion of generated simplicial subsets, we characterize the faces and horns of $\Delta^n$ as simplicial subsets:
 
-\begin{prop}
-    For $n \geq 1$ and $0 \leq i \leq n$, the \textit{$i$-th face} $\partial_i \Delta^n$ of $\Delta^n$, defined as the simplicial subset generated by the single $(n-1)$-simplex $d^i \in \Delta^n_{n-1}$, is canonically isomorphic to $\Delta^{n-1}$ via the map $d^i_* \colon \Delta^{n-1} \to \Delta^n$.
+\begin{prop}\label{prop:simplex_faces}
+    For $n \geq 1$ and $0 \leq i \leq n$, the \textit{$i$-th face} $\partial_i \Delta^n$ of $\Delta^n$, defined as the simplicial subset generated by the single $(n-1)$-simplex $d^i \in \Delta^n_{n-1}$, is isomorphic to $\Delta^{n-1}$ via $\delta^i \colon \Delta^{n-1} \to \Delta^n$.
     \begin{proof}
-        Since $d^i \colon [n-1] \to [n]$ is injective, the induced map $d^i_* \colon \Delta^{n-1} \to \Delta^n$ is degreewise injective ($f \mapsto d^i \circ f$), hence exhibits $\Delta^{n-1}$ as a simplicial subset of $\Delta^n$. Its image in degree $m$ consists of all compositions $d^i \circ f = \Delta^n(f)(d^i)$ for $f \colon [m] \to [n-1]$, which by definition is the simplicial subset generated by $d^i \in \Delta^n_{n-1}$.
+        Since $d^i \colon [n-1] \to [n]$ is injective, $\delta^i_m(g)=d^i\circ g$ is injective for every $m$, hence $\delta^i$ is a monomorphism by Proposition~\ref{prop:monomorphisms_sset}. Its image in degree $m$ consists of all $d^i \circ g = \Delta^n(g)(d^i)$ for $g \colon [m] \to [n-1]$, which by Definition~\ref{def:generated_sset} is precisely the simplicial subset generated by $d^i \in \Delta^n_{n-1}$.
     \end{proof}
 \end{prop}
 
-\begin{prop}
-    Let $n \geq 1$. The boundary $\partial \Delta^n$ admits the following equivalent descriptions:
-    \begin{enumerate}
-        \item It is the union $\bigcup_{i=0}^n \partial_i \Delta^n$ inside $\Delta^n$, i.e., the simplicial subset generated by $\{d^0, \dots, d^n\} \subseteq \Delta^n_{n-1}$.
-        \item It is the $(n-1)$-skeleton of $\Delta^n$: $(\partial \Delta^n)_k = \Delta^n_k$ for all $k < n$, while $(\partial \Delta^n)_k$ consists solely of degenerate simplices for all $k \geq n$.
-        \item It is the coequalizer (colimit) in $\mathbf{sSet}$ of the diagram
+\begin{prop}\label{prop:horn_inclusion_generators}
+    Let $n \geq 1$ and $0 \leq j \leq n$. The horn $\Lambda^n_j$ is a simplicial subset of $\Delta^n$ via the inclusion $\lambda \colon \Lambda^n_j \hookrightarrow \Delta^n$, and it coincides with the union $\bigcup_{a \neq j} \partial_a \Delta^n$; equivalently, $\Lambda^n_j$ is the simplicial subset of $\Delta^n$ generated by $\{d^a \in \Delta^n_{n-1} \mid a \neq j\}$.
+    \begin{proof}
+        By Remark~\ref{rem:horn_subfunctor} and Proposition~\ref{prop:monomorphisms_sset}, $\Lambda^n_j$ is a simplicial subset of $\Delta^n$, with
         \[
-            \bigsqcup_{0 \leq i < j \leq n} \Delta^{n-2} \rightrightarrows \bigsqcup_{i=0}^n \Delta^{n-1},
+            (\Lambda^n_j)_m = \bigl\{ p \colon [m] \to [n] \;\big|\; \exists\, a \in [n] \setminus \{j\} \text{ with } a \notin \operatorname{Im}(p) \bigr\}.
         \]
-        where the two parallel maps on the $(i,j)$-summand are induced by $d^{j-1} \colon \Delta^{n-2} \to \Delta^{n-1}$ (into the $i$-th summand) and $d^i \colon \Delta^{n-2} \to \Delta^{n-1}$ (into the $j$-th summand).
-    \end{enumerate}
-    \begin{proof}
-        A monotone map $\sigma \colon [m] \to [n]$ fails to be surjective if and only if its image misses at least one element $i \in [n]$, which holds if and only if $\sigma$ factors through $d^i \colon [n-1] \to [n]$, i.e., $\sigma \in (\partial_i \Delta^n)_m$. This proves (1). For (2), if $k < n$, no map $[k] \to [n]$ can be surjective, so $(\partial \Delta^n)_k = \Delta^n_k$; if $k \geq n$, any non-surjective map is non-injective (by cardinality for $k=n$, and automatically for $k > n$), hence degenerate. Finally, (3) follows because colimits in $\mathbf{sSet}$ are computed degreewise, and for each $m$, $\partial \Delta^n(m)$ is the union of the images of $\partial_i \Delta^n(m)$, whose pairwise intersections $\partial_i \Delta^n \cap \partial_j \Delta^n$ ($i < j$) consist of maps missing both $i$ and $j$, which is precisely the image of $\Delta^{n-2}$ under $d^j d^i = d^i d^{j-1}$.
+        A monotone map $p \colon [m] \to [n]$ misses $a$ if and only if it factors through the injection $d^a$ (whose image is $[n]\setminus\{a\}$), i.e.\ $p = d^a \circ \overline{p} = \Delta^n(\overline{p})(d^a)$ for some $\overline{p} \colon [m] \to [n-1]$. By Proposition~\ref{prop:simplex_faces}, this holds if and only if $p \in (\partial_a \Delta^n)_m$. Taking the union over $a \neq j$ gives $(\Lambda^n_j)_m = \bigcup_{a \neq j} (\partial_a \Delta^n)_m$, which by Definition~\ref{def:generated_sset} is the simplicial subset generated by $\{d^a \mid a \neq j\}$.
     \end{proof}
 \end{prop}
 
-More generally, an \textit{$(n-1)$-sphere} (or \textit{boundary}) in a simplicial set $X$ is a morphism $\partial \Delta^n \to X$ in $\mathbf{sSet}$.
-
-\begin{prop}
-    Let $n \geq 1$ and $0 \leq k \leq n$. The $k$-th horn $\Lambda^n_k$ admits the following equivalent descriptions:
-    \begin{enumerate}
-        \item It is the union $\bigcup_{i \neq k} \partial_i \Delta^n$ inside $\Delta^n$, i.e., the simplicial subset generated by $\{d^0, \dots, d^{k-1}, d^{k+1}, \dots, d^n\} \subseteq \Delta^n_{n-1}$.
-        \item It satisfies $(\Lambda^n_k)_j = \Delta^n_j$ for all $j < n-1$, $(\Lambda^n_k)_{n-1} = \Delta^n_{n-1} \setminus \{d^k\}$, and for $j \geq n$ all simplices in $(\Lambda^n_k)_j$ are degenerate.
-        \item It is the colimit in $\mathbf{sSet}$ of the diagram analogous to that of $\partial \Delta^n$, obtained by omitting the $k$-th face $\partial_k \Delta^n$ and all $(n-2)$-simplices adjacent to it.
-    \end{enumerate}
+\begin{prop}\label{prop:iota}
+    Let $n\geq 1$, $0\le j\le n$ and $a\in\{0,\dots,n\}\setminus\{j\}$. There exists a unique morphism of simplicial sets $\iota_a\colon\Delta^{n-1}\to\Lambda^n_j$ such that $\lambda\circ\iota_a=\delta^a$, as in the diagram
+    \[
+    \begin{tikzcd}[column sep=4em, row sep=3em]
+        \Delta^{n-1} \arrow[r, "\iota_a"] \arrow[dr, "\delta^a"'] & \Lambda^n_j \arrow[d, hook, "\lambda"] \\
+        & \Delta^n
+    \end{tikzcd}
+    \]
+    Explicitly, $(\iota_a)_m(g)=d^a\circ g$ for $g\in\Delta^{n-1}_m$.
     \begin{proof}
-        By definition, $p \colon [m] \to [n]$ lies in $\Lambda^n_k(m)$ iff $\{k\} \cup p([m]) \neq [n]$, which means there exists $i \neq k$ such that $i \notin p([m])$. This is equivalent to $p$ factoring through $d^i$ for some $i \neq k$, proving (1). Statements (2) and (3) follow by the exact same cardinality and intersection argument as in the previous proposition, keeping track of the omitted face $\partial_k \Delta^n$.
+        \begin{itemize}
+            \item \emph{Well defined.} Let $g\in\Delta^{n-1}_m$. Since $\operatorname{im}(d^a\circ g)\subseteq\operatorname{im}d^a=[n]\setminus\{a\}$, we have $a\notin\operatorname{im}(d^a\circ g)$, and $a\neq j$. Hence $d^a\circ g\in\Lambda^n_j([m])$.
+            \item \emph{Natural.} For $\theta\colon[m']\to[m]$ and $g\in\Delta^{n-1}_m$,
+            $(\iota_a)_{m'}(g\circ\theta)=d^a\circ g\circ\theta=\Lambda^n_j(\theta)\big((\iota_a)_{m}(g)\big)$.
+            \item \emph{Commutativity.} By construction $\lambda_m\big((\iota_a)_m(g)\big)=d^a\circ g=\delta^a_m(g)$.
+            \item \emph{Uniqueness.} If $\iota'$ satisfies $\lambda\circ\iota'=\delta^a$, then $\lambda_m(\iota'_m(g))=d^a\circ g=\lambda_m((\iota_a)_m(g))$; since $\lambda_m$ is injective, $\iota'=\iota_a$.
+        \end{itemize}
     \end{proof}
 \end{prop}
-
-More generally, an \textit{$(n,k)$-horn} in a simplicial set $X$ is a morphism $\Lambda^n_k \to X$ in $\mathbf{sSet}$.
-
 
 \subsection{Horns as colimits}
 
-\begin{rema}[Notation]
-For a strictly increasing map $[r]\to[n]$ we write $p_{i_0,\dots,i_r}$ for the map $l\mapsto i_l$. In particular, the coface map $d^i:[n-1]\to[n]$ (the injection missing $i$) is, for $n=3$,
-\[
-d^0=p_{1,2,3},\quad d^1=p_{0,2,3},\quad d^2=p_{0,1,3},\quad d^3=p_{0,1,2}.
-\]
-For a map $p:[m]\to[n]$ we denote by $p\circ\cdot:\Delta^m\to\Delta^n$ the natural transformation $\varphi\mapsto p\circ\varphi$ (by Yoneda it is $\Delta^p$). Finally, $\Lambda^n_j\subset\Delta^n$ is the union of the faces $d^i$, $i\neq j$, that is
-\[
-\Lambda^n_j([m])=\{f:[m]\to[n]\ :\ \exists\, i\neq j \text{ with } i\notin\operatorname{Im}(f)\}.
-\]
-\end{rema}
-
-\begin{rema}\label{rem:horn22}
-Let $p_1:[0]\to[1]$ be the map $0\mapsto 1$ and consider the diagram $D$
-\[
-\Delta^1 \overset{p_1 \circ \cdot}{\longleftarrow}
-\Delta^0\overset{p_1 \circ \cdot}{ \longrightarrow}
-\Delta^1 .
-\]
-One can prove that $\operatorname{colim}(D)=\Lambda^2_2$, with structure maps $p_{0,2}\circ\cdot$ and $p_{1,2}\circ\cdot$ (the two edges glued along the vertex $2$). 
-Hence
-\[
-\operatorname{Hom}(\Lambda^2_2, N(C))\cong \operatorname{Hom}(D, N(C)),
-\]
-and an element of the right-hand side is a pair $(\alpha,\beta)$ of natural transformations making the following diagram commute:
-\[
-\begin{tikzcd}[column sep=4em, row sep=3em]
-&  N(C)
-\\
-\Delta^1 \arrow[ur, "\alpha"] & 
-\Delta^0 \arrow[l, "p_1 \circ \cdot "'] \arrow[r, "p_1 \circ \cdot "] 
-& \Delta^1 \arrow[ul, "\beta "']
-\end{tikzcd}
-\]
-By the Yoneda lemma, for every simplicial set $X$ and every $m$ the map
-\[
-\operatorname{Hom}(\Delta^m,X)\xrightarrow{\ \cong\ }X([m]),
-\qquad
-\theta\longmapsto\theta_{[m]}(\mathrm{id}_{[m]})
-\]
-is a bijection, natural in $[m]$. Applying it with $X=N(C)$, a natural transformation
-$\alpha:\Delta^1\to N(C)$ corresponds to a morphism $u:=\alpha_{[1]}(\mathrm{id}_{[1]})$ of $C$,
-that is $u:x_0\to y$ (an element of $N(C)([1])$ is a functor $[1]\to C$), and similarly
-$\beta$ corresponds to $v:x_1\to y'$. Moreover $\operatorname{Hom}(\Delta^0,N(C))\cong N(C)([0])=\operatorname{Ob}(C)$.
-
-We now translate the commutativity of the diagram, i.e.\ the equality
-$\alpha\circ(p_1\circ\cdot)=\beta\circ(p_1\circ\cdot)$ of maps $\Delta^0\to N(C)$.
-Evaluating at $\mathrm{id}_{[0]}\in\Delta^0([0])$ we get:
-\begin{align*}
-\big(\alpha\circ(p_1\circ\cdot)\big)_{[0]}(\mathrm{id}_{[0]})
-&=
-\big(\alpha_{[0]} \circ(p_1\circ\cdot)_{[0]}\big)(\mathrm{id}_{[0]})
-\\ &=
-\alpha_{[0]} ((p_1\circ\cdot)_{[0]}\big(\mathrm{id}_{[0]}))
-\\ &=
-\alpha_{[0]} (p_1\circ\mathrm{id}_{[0]})
-\\ &=
-\alpha_{[0]}(p_1)
-\\ &=
-\alpha_{[0]}\big(p_1 \circ \mathrm{id}_{[1]} \big)
-\end{align*}
-Using the naturality of $\alpha$,
-\[
-\begin{tikzcd}[column sep=large, row sep=large]
-\Delta^1([1]) \arrow[r, "\alpha_{[1]}"] \arrow[d, "p_1 \circ -"'] & N(C)([1]) \arrow[d, "N(C)(p_1)"] \\
-\Delta^1([0]) \arrow[r, "\alpha_{[0]}"'] & N(C)([0])
-\end{tikzcd}
-\]
-we have
-\[
-\alpha_{[0]}\big(p_1 \circ \mathrm{id}_{[1]} \big)
-=
-\alpha_{[0]}\big((p_1 \circ - )(\mathrm{id}_{[1]}) \big)
-=
-N(C)(p_1)\big(\alpha_{[1]}(\mathrm{id}_{[1]})\big)
-=
-N(C)(p_1)(u).
-\]
-Now $N(C)(p_1)\colon N(C)([1])\to N(C)([0])$ sends a functor $u\colon [1]\to C$ to $u\circ p_1\colon [0]\to C$,
-that is, to the object $u(1)$: this is the codomain of the morphism $u$. Hence
-\[
-\big(\alpha\circ(p_1\circ\cdot)\big)_{[0]}(\mathrm{id}_{[0]})=\operatorname{cod}(u)=y,
-\qquad
-\big(\beta\circ(p_1\circ\cdot)\big)_{[0]}(\mathrm{id}_{[0]})=\operatorname{cod}(v)=y'.
-\]
-Thus, by the commutativity of the square defining $\Lambda^2_2$, we have
-\[
-y
-=
-\big(\alpha\circ(p_1\circ\cdot)\big)_{[0]}(\mathrm{id}_{[0]})
-=
-\big(\beta\circ(p_1\circ\cdot)\big)_{[0]}(\mathrm{id}_{[0]})
-=
-y'.
-\]
-Therefore, a map $\Lambda^2_2\to N(C)$ is a pair of morphisms of $C$ with the same codomain
-\[
-u\colon x_0\to x_2,\qquad v\colon x_1\to x_2 .
-\]
-\end{rema}
-
-
-
-\begin{exam}
-Changing the diagram into
-\[
-D':\quad \Delta^1 \overset{p_0 \circ \cdot}{\longleftarrow}
-\Delta^0\overset{p_1 \circ \cdot}{ \longrightarrow}
-\Delta^1
-\]
-one gets $\operatorname{colim}(D')=\Lambda^2_1$, with structure maps $p_{1,2}\circ\cdot$ and $p_{0,1}\circ\cdot$ (the edge $\{0,1\}$ is glued to the edge $\{1,2\}$ along the vertex $1$). Arguing as above, a map $\Lambda^2_1\to N(C)$ is a pair of composable morphisms $f:c_0\to c_1$, $g:c_1\to c_2$, and a map $\Delta^2\to N(C)$ extending it
-\[
-\begin{tikzcd}[column sep=4em, row sep=3em]
-\Lambda^2_1 \arrow[d, hook] \arrow[r, "{(f,g)}"] & N(C)
-\\
-\Delta^2 \arrow[ur, dashed]
-\end{tikzcd}
-\]
-corresponds to a morphism $a:c_0\to c_2$ such that the triangle
-\[
-\begin{tikzcd}[column sep=4em, row sep=3em]
-& c_1 \arrow[rd, "g"]
-\\
-  c_0 \arrow[ur, "f"] \arrow[rr, "a"']& & c_2  
-\end{tikzcd}
-\]
-commutes, i.e.\ $a=g\circ f$. In particular, this filler always exists and is unique: this is the fact that $N(C)$ has unique fillers for inner horns.
-\end{exam}
-
-\begin{rema}\label{rem:horn32}
-Let us now consider the diagram
-\[D:= \quad 
-\begin{tikzcd}[column sep=5.5em, row sep=4em]
-\Delta^2 & & \Delta^2 & & \Delta^2 
-\\
-& \Delta^1 \arrow[lu, "p_{1,2}\circ \cdot"'] \arrow[ru, "p_{1,2}\circ \cdot"] & & \Delta^1 \arrow[lu, "p_{0,1}\circ \cdot"'] \arrow[ru, "p_{0,2}\circ \cdot"] & 
-\\
-& & \Delta^1 \arrow[lluu, "p_{0,1}\circ \cdot"{pos=.3}, bend left=40] \arrow[rruu, "p_{1,2}\circ \cdot"'{pos=.3}, bend right=40] & &
-\end{tikzcd}
-\]
-Here the three copies of $\Delta^2$ stand for the faces $d^0,d^1,d^3$ of $\Delta^3$ (from left to right), and each $\Delta^1$ is the edge shared by two of them.
-We claim that $\operatorname{colim}(D)=(\Lambda^3_2, \iota_0, \iota_1, \iota_3)$, where
-\[
-\iota_0=p_{1,2,3}\circ\cdot,
-\qquad
-\iota_1=p_{0,2,3}\circ\cdot,
-\qquad
-\iota_3=p_{0,1,2}\circ\cdot .
-\]
-First, one checks directly that these maps form a cocone, e.g.\ $p_{1,2,3}\circ p_{0,1}=p_{0,1,2}\circ p_{1,2}$ (both are the map $[1]\to[3]$, $0\mapsto1,\ 1\mapsto2$, i.e.\ the edge $\{1,2\}$ of $\Delta^3$), and similarly for the other two edges.
-
-Let now $(A,T_0,T_1,T_3)$ be another cocone on $D$:
-\[
-\begin{tikzcd}[column sep=5.5em, row sep=4em]
-& & A
-\\
-& & \Lambda^3_2 \arrow[u, dashed, "j"]
-\\
-\Delta^2 \arrow[rru, "\iota_0"'] \arrow[rruu, red, "T_0"{pos=.35}]
-& & \Delta^2 \arrow[u, "\iota_1"] \arrow[uu, red, bend left=45, "T_1"{pos=.3}]
-& & \Delta^2 \arrow[llu, "\iota_3"] \arrow[lluu, red, "T_3"{pos=.35}]
-\\
-& \Delta^1 \arrow[lu, "p_{1,2}\circ \cdot"'] \arrow[ru, "p_{1,2}\circ \cdot"]
-& & \Delta^1 \arrow[lu, "p_{0,1}\circ \cdot"'] \arrow[ru, "p_{0,2}\circ \cdot"]
-\\
-& & \Delta^1 \arrow[lluu, "p_{0,1}\circ \cdot"{pos=.3}, bend left=40] \arrow[rruu, "p_{1,2}\circ \cdot"'{pos=.3}, bend right=40]
-\end{tikzcd}
-\]
-We have to find a unique $j$ such that $j\circ\iota_i=T_i$ for $i=0,1,3$.
-
-Let $m\in\mathbb N$ and $f\in \Lambda^3_2([m])$. By definition there is $n_f\in \{0,1,3\}$ with $n_f \notin \operatorname{Im}(f)$. Then $f$ factors through the face $d^{n_f}$, i.e.\ there is a (unique, since $\iota_{n_f}$ is injective) $\overline f\in \Delta^2([m])$ with $\iota_{n_f}(\overline f)=f$. We define
-\[
-\begin{matrix}
-    j_m:& \Lambda^3_2([m]) & \to & A([m])
-    \\
-    & f & \mapsto & T_{n_f}(\overline f).
-\end{matrix}
-\]
-\emph{$j$ is well defined.} The index $n_f$ is not unique in general, so we must check that $T_{n_f}(\overline f)$ does not depend on the choice. Suppose, for instance, that $f \in \operatorname{Im}(\iota_0) \cap \operatorname{Im}(\iota_3)$, i.e.\ there are $h,g\in\Delta^2([m])$ with
-\[
-p_{1,2,3} \circ h = f = p_{0,1,2} \circ g .
-\]
-Then $0,3\notin\operatorname{Im}(f)$, so $\operatorname{Im}(f)\subseteq\{1,2\}$. This implies $2\notin \operatorname{Im}(h)$ and $0\notin \operatorname{Im}(g)$, hence there exist $\overline h, \overline g \in \Delta^1([m])$ with $h=p_{0,1}\circ\overline h$ and $g=p_{1,2}\circ\overline g$. Moreover
-\[
-e\circ\overline h \;=\; p_{1,2,3}\circ p_{0,1}\circ\overline h \;=\; f \;=\; p_{0,1,2}\circ p_{1,2}\circ\overline g \;=\; e\circ \overline g,
-\]
-where $e:[1]\to[3]$ is the edge $0\mapsto1,\ 1\mapsto2$; since $e$ is injective, $\overline h=\overline g$. Using that $T$ is a cocone,
-\[
-T_0(h)
-=
-T_0\big((p_{0,1}\circ \cdot)(\overline h)\big)
-=T_3\big((p_{1,2}\circ \cdot)(\overline h)\big)
-=T_3\big((p_{1,2}\circ \cdot)(\overline g)\big)
-=
-T_3(g).
-\]
-The cases $f\in\operatorname{Im}(\iota_0)\cap\operatorname{Im}(\iota_1)$ and $f\in\operatorname{Im}(\iota_1)\cap\operatorname{Im}(\iota_3)$ are identical, using the edges $\{2,3\}$ and $\{0,2\}$ respectively; a simplex lying in all three faces lies in each pairwise intersection, so nothing new occurs.
-
-\emph{$j$ is natural.} If $\varphi:[m']\to[m]$ and $n_f\notin\operatorname{Im}(f)$, then also $n_f\notin\operatorname{Im}(f\circ\varphi)$, so by well-definedness we may compute $j(f\circ\varphi)$ using the same index $n_f$: $j(f\circ\varphi)=T_{n_f}(\overline f\circ\varphi)=T_{n_f}(\overline f)\circ\varphi=j(f)\circ\varphi$, since $T_{n_f}$ is natural.
-
-By construction $j\circ\iota_i=T_i$. \emph{Uniqueness.} If $k:\Lambda^3_2\to A$ also satisfies $k\circ\iota_i=T_i$, then $k(f)=k(\iota_{n_f}(\overline f))=T_{n_f}(\overline f)=j(f)$.
-
-Thus giving a map $\Lambda^3_2 \to C$ ($C$ a simplicial set) is the same as giving a map $D \to C$, that is a triple $(\alpha, \beta, \gamma)$ making the following diagram commute:
-\[
-\begin{tikzcd}[column sep=5.5em, row sep=4em]
-& & C
-\\
-\Delta^2 \arrow[rru, "\alpha"] & & \Delta^2 \arrow[u, "\beta"] & & \Delta^2 \arrow[llu, "\gamma"'] 
-\\
-& \Delta^1 \arrow[lu, "p_{1,2}\circ \cdot"'] \arrow[ru, "p_{1,2}\circ \cdot"] & & \Delta^1 \arrow[lu, "p_{0,1}\circ \cdot"'] \arrow[ru, "p_{0,2}\circ \cdot"] & 
-\\
-& & \Delta^1 \arrow[lluu, "p_{0,1}\circ \cdot"{pos=.3}, bend left=40] \arrow[rruu, "p_{1,2}\circ \cdot"'{pos=.3}, bend right=40] & &
-\end{tikzcd}
-\]
-By the Yoneda lemma, $(\alpha,\beta,\gamma)$ corresponds to a triple $(x,y,z)$ of $2$-simplices of $C$ (elements of $C([2])$), and the commutativity of the diagram translates (edge by edge, from left to right and bottom) into
-\[
-d_0(x)=d_0(y),
-\qquad
-d_2(y)=d_1(z),
-\qquad
-d_2(x)=d_0(z).
-\]
-\end{rema}
-
-\begin{rema}
-The diagram for $\Lambda^3_1$ is obtained in the same way, with the faces $d^0,d^2,d^3$:
-\[
-\begin{tikzcd}[column sep=5.5em, row sep=4em]
-\Delta^2 & & \Delta^2 & & \Delta^2 
-\\
-& \Delta^1 \arrow[lu, "p_{0,2}\circ \cdot"'] \arrow[ru, "p_{1,2}\circ \cdot"] & & \Delta^1 \arrow[lu, "p_{0,1}\circ \cdot"'] \arrow[ru, "p_{0,1}\circ \cdot"] &
-\\
-& & \Delta^1 \arrow[lluu, "p_{0,1}\circ \cdot"{pos=.3}, bend left=40] \arrow[rruu, "p_{1,2}\circ \cdot"'{pos=.3}, bend right=40] & &
-\end{tikzcd}
-\]
-\end{rema}
-
-We can generalize this argument to any $\Lambda_j^k$. First, the key identity:
+In this section we show that the horn $\Lambda^n_j$ is the colimit of an explicit diagram $D_{j,n}$ of standard simplices, and we use this to describe maps out of a horn.
 
 \begin{prop}\label{prop:cosimplicial}
-    Let $k\ge 2$, $0\le j\le k$, and let $\alpha<\beta$ be elements of $\{0,\dots,k\}\setminus\{j\}$.
-    Write $\delta^i:=d^i\circ\cdot$ for the map of simplicial sets induced by $d^i$, and let
-    $\lambda\colon\Lambda^k_j\hookrightarrow\Delta^k$ be the inclusion. For $a\neq j$ let
-    $\iota_a\colon\Delta^{k-1}\to\Lambda^k_j$ be the map
+    Let $n\ge 2$, $0\le j\le n$ and let $\alpha<\beta$ be elements of $\{0,\dots,n\}\setminus\{j\}$. Then
     \[
-        (\iota_a)_{[m]}\colon\Delta^{k-1}([m])\to\Lambda^k_j([m]),\qquad g\longmapsto d^a\circ g,
+        \iota_\alpha \circ \delta^{\beta-1} = \iota_\beta \circ \delta^{\alpha}
     \]
-    that is, the unique map such that $\lambda\circ\iota_a=\delta^a$, as in the diagram
-    \[
-    \begin{tikzcd}[column sep=4em, row sep=3em]
-        \Delta^{k-1} \arrow[r, "\iota_a"] \arrow[dr, "\delta^a"'] & \Lambda^k_j \arrow[d, hook, "\lambda"] \\
-        & \Delta^k
-    \end{tikzcd}
-    \]
-    Then
-    \[
-    \iota_\alpha \circ \delta^{\beta-1} = \iota_\beta \circ \delta^{\alpha}
-    \]
-    as maps $\Delta^{k-2}\to\Lambda^k_j$.
+    as maps $\Delta^{n-2}\to\Lambda^n_j$.
     \begin{proof}
     \begin{enumerate}
-        \item \emph{The maps $\iota_a$ are well defined.}
-        
-        \item \emph{Reduction to $\Delta^k$.}
-        We consider the diagram
+        \item \emph{Reduction to $\Delta^n$.}
+        Consider the diagram
         \[
         \begin{tikzcd}[column sep=4em, row sep=3em]
-            & \Lambda_j^k \arrow[d, hook, "\lambda"]
+            & \Lambda_j^n \arrow[d, hook, "\lambda"]
             \\
-            & \Delta^k
+            & \Delta^n
             \\
-            \Delta^{k-1} \arrow[uur, bend left=20, "\iota_\alpha"] \arrow[ur, "\delta^\alpha"'] &&
-            \Delta^{k-1} \arrow[uul, bend right=20, "\iota_\beta"'] \arrow[ul, "\delta^\beta"]
+            \Delta^{n-1} \arrow[uur, bend left=20, "\iota_\alpha"] \arrow[ur, "\delta^\alpha"'] &&
+            \Delta^{n-1} \arrow[uul, bend right=20, "\iota_\beta"'] \arrow[ul, "\delta^\beta"]
             \\
-            & \Delta^{k-2}\arrow[ul, "\delta^{\beta-1}"] \arrow[ur, "\delta^{\alpha}"']
+            & \Delta^{n-2}\arrow[ul, "\delta^{\beta-1}"] \arrow[ur, "\delta^{\alpha}"']
         \end{tikzcd}
         \]
-        where the two triangles with $\lambda$ commute by the previous point. Since $\lambda$ is a monomorphism (it is injective at every level), $\iota_\alpha\circ\delta^{\beta-1}=\iota_\beta\circ\delta^{\alpha}$ holds if and only if
+        where the two triangles with $\lambda$ commute by Proposition~\ref{prop:iota}. Since $\lambda$ is a monomorphism, $\iota_\alpha\circ\delta^{\beta-1}=\iota_\beta\circ\delta^{\alpha}$ holds if and only if
         \[
         \delta^\alpha\circ\delta^{\beta-1}=\lambda\circ\iota_\alpha\circ\delta^{\beta-1}=\lambda\circ\iota_\beta\circ\delta^{\alpha}=\delta^\beta\circ\delta^{\alpha}
         \]
-        as maps $\Delta^{k-2}\to\Delta^k$.
+        as maps $\Delta^{n-2}\to\Delta^n$.
 
-        \item \emph{Reduction to $\Delta$.}
-        By the Yoneda lemma, the map
+        \item \emph{Reduction to $\boldsymbol{\Delta}$.}
+        By the Corollary to Proposition~\ref{Yoneda for simplicial sets}, the map $\varphi\mapsto\varphi\circ\cdot$ is a bijection $\mathrm{Hom}_{\boldsymbol{\Delta}}([n-2],[n])\to\mathrm{Hom}_{\mathbf{sSet}}(\Delta^{n-2},\Delta^n)$, and
         \[
-        \operatorname{Hom}_{\mathbf{sSet}}(\Delta^{k-2},\Delta^k)\xrightarrow{\ \cong\ }\Delta^k([k-2])=\operatorname{Hom}_\Delta([k-2],[k]),
-        \qquad \theta\longmapsto\theta_{[k-2]}(\mathrm{id}_{[k-2]}),
-        \]
-        is a bijection. In particular, two maps $\Delta^{k-2}\to\Delta^k$ are equal if and only if they have the same image under this bijection, so we only need to compute the image of
-        $\delta^\alpha\circ\delta^{\beta-1}$ and of $\delta^\beta\circ\delta^{\alpha}$.
-        For the first one we have
-        \[
-        \big(\delta^\alpha\circ\delta^{\beta-1}\big)_{[k-2]}(\mathrm{id}_{[k-2]})
-        =\delta^\alpha_{[k-2]}\Big(\delta^{\beta-1}_{[k-2]}(\mathrm{id}_{[k-2]})\Big)
-        =\delta^\alpha_{[k-2]}\big(d^{\beta-1}\circ\mathrm{id}_{[k-2]}\big)
-        =d^\alpha\circ d^{\beta-1},
-        \]
-        and in the same way
-        \[
-        \big(\delta^\beta\circ\delta^{\alpha}\big)_{[k-2]}(\mathrm{id}_{[k-2]})=d^\beta\circ d^{\alpha}.
+        \delta^\alpha\circ\delta^{\beta-1}=(d^\alpha\circ d^{\beta-1})\circ\cdot,\qquad \delta^\beta\circ\delta^{\alpha}=(d^\beta\circ d^{\alpha})\circ\cdot .
         \]
         Hence the equality of the previous point is equivalent to
         \[
-        d^\alpha\circ d^{\beta-1}=d^\beta\circ d^{\alpha}\colon[k-2]\to[k],
+        d^\alpha\circ d^{\beta-1}=d^\beta\circ d^{\alpha}\colon[n-2]\to[n],
         \]
-        which is the cosimplicial identity $d^j d^i=d^i d^{j-1}$ for $i<j$, with $i=\alpha$ and $j=\beta$.
+        which is the cosimplicial identity $d^q d^p=d^p d^{q-1}$ for $p<q$, with $p=\alpha$ and $q=\beta$.
     \end{enumerate}
     \end{proof}
 \end{prop}
 
-Using this, we define the diagram $D_{j,k}$ as follows. Its objects are:
+Using this, we define the diagram $D_{j,n}$ as follows. Its objects are:
 \begin{itemize}
-    \item $k$ copies $\Delta^{k-1}_a$ of $\Delta^{k-1}$, indexed by $a\in\{0,\dots,k\}\setminus\{j\}$;
-    \item for each pair $\alpha<\beta$ in $\{0,\dots,k\}\setminus\{j\}$, a copy $\Delta^{k-2}_{\alpha\beta}$ of $\Delta^{k-2}$.
+    \item $n$ copies $\Delta^{n-1}_a$ of $\Delta^{n-1}$, indexed by $a\in\{0,\dots,n\}\setminus\{j\}$;
+    \item for each pair $\alpha<\beta$ in $\{0,\dots,n\}\setminus\{j\}$, a copy $\Delta^{n-2}_{\alpha\beta}$ of $\Delta^{n-2}$.
 \end{itemize}
 The only non-identity morphisms are
 \[
 \begin{tikzcd}[column sep=4em, row sep=3em]
-     \Delta^{k-1}_\alpha & & \Delta^{k-1}_\beta
+     \Delta^{n-1}_\alpha & & \Delta^{n-1}_\beta
      \\
-     & \Delta^{k-2}_{\alpha\beta}\arrow[ul,"d^{\beta-1}\circ\cdot"']\arrow[ur, "d^{\alpha}\circ\cdot"]
+     & \Delta^{n-2}_{\alpha\beta}\arrow[ul,"\delta^{\beta-1}"']\arrow[ur, "\delta^{\alpha}"]
 \end{tikzcd}
 \]
 
 \begin{prop}\label{prop:horncolimit}
-Let $k\ge 2$ and $0\le j\le k$. Then $\Lambda^k_j=\operatorname{colim}(D_{j,k})$, with structure maps $\iota_a=d^a\circ\cdot$, $a\neq j$.
+Let $n\ge 2$ and $0\le j\le n$. Then $\Lambda^n_j=\operatorname{colim}(D_{j,n})$, with structure maps $\iota_a$, $a\neq j$.
 \end{prop}
 \begin{proof}
-Recall that a cocone $(A,(T_a)_{a\neq j})$ on $D_{j,k}$ consists of a simplicial set $A$ and maps $T_a\colon\Delta^{k-1}\to A$, $a\neq j$, such that for all $\alpha<\beta$ in $\{0,\dots,k\}\setminus\{j\}$ the following diagram commutes:
-\[
-\begin{tikzcd}[column sep=4em, row sep=3em]
-    & A
-    \\
-    \Delta^{k-1} \arrow[ur, "T_\alpha"]&&\Delta^{k-1} \arrow[ul, "T_\beta"']
-    \\
-    & \Delta^{k-2}\arrow[ul, "d^{\beta-1}\circ\cdot"] \arrow[ur, "d^{\alpha}\circ\cdot"']
-\end{tikzcd}
-\]
-By Proposition~\ref{prop:cosimplicial}, $(\Lambda_j^k,(\iota_a)_{a\neq j})$ is a cocone on $D_{j,k}$.
-We have to show that it is universal, which means that for every cocone $(A,(T_a)_{a\neq j})$ on $D_{j,k}$ there is a unique map $\theta\colon\Lambda^k_j\to A$ with $\theta\circ\iota_a=T_a$ for all $a\neq j$, that is, making the following diagram commute:
-\[
-\begin{tikzcd}[column sep=4em, row sep=3em]
-    \Delta^{k-1} \arrow[r, "\iota_a"] \arrow[dr, "T_a"'] & \Lambda^k_j \arrow[d, dashed, "\theta"] \\
-    & A
-\end{tikzcd}
-\]
+A cocone $(A,(T_a)_{a\neq j})$ on $D_{j,n}$ consists of a simplicial set $A$ and maps $T_a\colon\Delta^{n-1}\to A$, $a\neq j$, such that $T_\alpha\circ\delta^{\beta-1}=T_\beta\circ\delta^{\alpha}$ for all $\alpha<\beta$ in $\{0,\dots,n\}\setminus\{j\}$.
+By Proposition~\ref{prop:cosimplicial}, $(\Lambda_j^n,(\iota_a)_{a\neq j})$ is a cocone. We show that for every cocone $(A,(T_a))$ there is a unique $\theta\colon\Lambda^n_j\to A$ with $\theta\circ\iota_a=T_a$ for all $a\neq j$.
 \begin{itemize}
     \item \emph{Definition of $\theta$.}
-    Let $(A,(T_a)_{a\neq j})$ be a cocone and let $f\in\Lambda^k_j([m])$. Then there is $a\neq j$ with $a\notin\operatorname{im}(f)$, and $f=d^a\circ\overline f_a$ for a unique $\overline f_a\in\Delta^{k-1}([m])$, because $d^a$ is injective with image $[k]\setminus\{a\}$. Define
+    Let $f\in\Lambda^n_j([m])$. Then there is $a\neq j$ with $a\notin\operatorname{im}(f)$, and $f=d^a\circ\overline f_a$ for a unique $\overline f_a\in\Delta^{n-1}_m$, because $d^a$ is injective with image $[n]\setminus\{a\}$. Define
     \[
-    \begin{matrix}
-    \theta_m\colon & \Lambda_j^k([m]) & \to & A([m])
-    \\
-    & f & \mapsto & T_{a,[m]}(\overline f_a).
-    \end{matrix}
+        \theta_m(f):=T_{a,m}(\overline f_a)\in A_m.
     \]
 
     \item \emph{$\theta_m$ is well defined.}
-    Suppose $f$ misses two indices $\alpha<\beta$, both different from $j$, and write
-    $f=d^\alpha\circ\overline f_\alpha=d^\beta\circ\overline f_\beta$.
-    Since $d^\beta(i)=i$ for $i<\beta$ and $\alpha<\beta$, if $\alpha\in\operatorname{im}(\overline f_\beta)$ then $\alpha=d^\beta(\alpha)\in\operatorname{im}(f)$, which is false. So $\alpha\notin\operatorname{im}(\overline f_\beta)$ and $\overline f_\beta=d^\alpha\circ w$ for a unique $w\colon[m]\to[k-2]$.
-    Similarly $d^\alpha(\beta-1)=\beta$ (because $\beta-1\ge\alpha$), and $\beta\notin\operatorname{im}(f)$ gives $\beta-1\notin\operatorname{im}(\overline f_\alpha)$, so $\overline f_\alpha=d^{\beta-1}\circ w'$ for a unique $w'\colon[m]\to[k-2]$.
-    The situation is summarized by the diagram
+    Suppose $f$ misses two indices $\alpha<\beta$, both different from $j$, and write $f=d^\alpha\circ\overline f_\alpha=d^\beta\circ\overline f_\beta$.
+    If $\alpha\in\operatorname{im}(\overline f_\beta)$, then $\alpha=d^\beta(\alpha)\in\operatorname{im}(f)$ (as $\alpha<\beta$), which is false. So $\overline f_\beta=d^\alpha\circ w$ for a unique $w\colon[m]\to[n-2]$.
+    Similarly $d^\alpha(\beta-1)=\beta$ (as $\beta-1\ge\alpha$), and $\beta\notin\operatorname{im}(f)$ gives $\beta-1\notin\operatorname{im}(\overline f_\alpha)$, so $\overline f_\alpha=d^{\beta-1}\circ w'$ for a unique $w'\colon[m]\to[n-2]$.
+    Then $d^\alpha d^{\beta-1}w'=f=d^\beta d^\alpha w$, and since $d^\alpha d^{\beta-1}=d^\beta d^\alpha$ is injective, $w=w'$.
+    Using the cocone condition,
     \[
-    \begin{tikzcd}[column sep=4em, row sep=3em]
-        {[m]} \arrow[dr, "w" description] \arrow[drr, bend left=15, "\overline f_\alpha"] \arrow[ddr, bend right=15, "\overline f_\beta"'] & & \\
-        & {[k-2]} \arrow[r, "d^{\beta-1}"] \arrow[d, "d^\alpha"'] & {[k-1]} \arrow[d, "d^\alpha"] \\
-        & {[k-1]} \arrow[r, "d^\beta"'] & {[k]}
-    \end{tikzcd}
+    T_{\alpha,m}(\overline f_\alpha)
+    =T_{\alpha,m}\big(\delta^{\beta-1}_m(w)\big)
+    =T_{\beta,m}\big(\delta^{\alpha}_m(w)\big)
+    =T_{\beta,m}(\overline f_\beta).
     \]
-    (with $w$ replaced by $w'$ in the arrow giving $\overline f_\alpha$). We have
-    \[
-    d^\alpha d^{\beta-1}w'=f=d^\beta d^\alpha w,
-    \]
-    and since $d^\alpha d^{\beta-1}=d^\beta d^\alpha$ is injective, $w=w'$.
-    Using the cocone condition on $\Delta^{k-2}$,
-    \[
-    T_{\alpha,[m]}(\overline f_\alpha)
-    =T_{\alpha,[m]}\big((d^{\beta-1}\circ\cdot)_{[m]}(w)\big)
-    =T_{\beta,[m]}\big((d^{\alpha}\circ\cdot)_{[m]}(w)\big)
-    =T_{\beta,[m]}(\overline f_\beta).
-    \]
-    So $T_{a,[m]}(\overline f_a)$ does not depend on the choice of $a$ (any two choices are compared pairwise).
+    So $T_{a,m}(\overline f_a)$ does not depend on the choice of $a$ (any two choices are compared pairwise).
 
-    \item \emph{$\theta$ is natural.}    
-Let $\varphi\colon[m']\to[m]$ and $f\in\Lambda^k_j([m])$, and let $a\neq j$ with $a\notin\operatorname{im}(f)$.
-Then $a\notin\operatorname{im}(f\circ\varphi)$, so we may compute $\theta_{m'}(f\circ\varphi)$ using the same index $a$.
-Since $f\circ\varphi=d^a\circ(\overline f_a\circ\varphi)$ and $d^a$ is injective, we have
-$\overline{(f\circ\varphi)}_a=\overline f_a\circ\varphi$. Hence, using the naturality of $T_a$,
-\begin{align*}
-\theta_{m'}(f\circ\varphi)
-&=T_{a,[m']}\big(\overline{(f\circ\varphi)}_a\big)
-\\&=T_{a,[m']}\big(\overline f_a\circ\varphi\big)
-\\&=T_{a,[m']}\big(\Delta^{k-1}(\varphi)(\overline f_a)\big)
-\\&=A(\varphi)\big(T_{a,[m]}(\overline f_a)\big)
-\\&=A(\varphi)\big(\theta_m(f)\big),
-\end{align*}
-    that is, the square
-    \[
-    \begin{tikzcd}[column sep=4em, row sep=3em]
-        \Lambda^k_j([m]) \arrow[r, "\theta_m"] \arrow[d, "\Lambda^k_j(\varphi)"'] & A([m]) \arrow[d, "A(\varphi)"] \\
-        \Lambda^k_j([m']) \arrow[r, "\theta_{m'}"'] & A([m'])
-    \end{tikzcd}
-    \]
-    commutes.
+    \item \emph{$\theta$ is natural.}
+    Let $\varphi\colon[m']\to[m]$, $f\in\Lambda^n_j([m])$ and $a\neq j$ with $a\notin\operatorname{im}(f)$. Then $a\notin\operatorname{im}(f\circ\varphi)$, and since $f\circ\varphi=d^a\circ(\overline f_a\circ\varphi)$ we have $\overline{(f\circ\varphi)}_a=\overline f_a\circ\varphi$. Hence, by naturality of $T_a$,
+    \begin{align*}
+    \theta_{m'}(f\circ\varphi)
+    =T_{a,m'}\big(\overline f_a\circ\varphi\big)
+    =T_{a,m'}\big(\Delta^{n-1}(\varphi)(\overline f_a)\big)
+    =A(\varphi)\big(T_{a,m}(\overline f_a)\big)
+    =A(\varphi)\big(\theta_m(f)\big).
+    \end{align*}
 
     \item \emph{Factorization.}
-    Let $a\neq j$ and $g\in\Delta^{k-1}([m])$. Then $(\iota_a)_{[m]}(g)=d^a\circ g$ misses $a$, and $\overline{(d^a\circ g)}_a=g$, so $\theta_m\big((\iota_a)_{[m]}(g)\big)=T_{a,[m]}(g)$. Hence $\theta\circ\iota_a=T_a$.
+    Let $a\neq j$ and $g\in\Delta^{n-1}_m$. Then $(\iota_a)_m(g)=d^a\circ g$ misses $a$ and $\overline{(d^a\circ g)}_a=g$, so $\theta_m\big((\iota_a)_m(g)\big)=T_{a,m}(g)$. Hence $\theta\circ\iota_a=T_a$.
 
     \item \emph{Uniqueness.}
-    Let $\theta'\colon\Lambda^k_j\to A$ be another map with $\theta'\circ\iota_a=T_a$ for all $a\neq j$. For $f\in\Lambda^k_j([m])$ and $a\notin\operatorname{im}(f)$, $a\neq j$, we have $f=(\iota_a)_{[m]}(\overline f_a)$, so
-    \[
-    \theta'_m(f)=\theta'_m\big((\iota_a)_{[m]}(\overline f_a)\big)=T_{a,[m]}(\overline f_a)=\theta_m(f).
-    \]
-    Hence $\theta'=\theta$.
+    Let $\theta'$ be another map with $\theta'\circ\iota_a=T_a$ for all $a\neq j$. For $f\in\Lambda^n_j([m])$ and $a\neq j$ with $a\notin\operatorname{im}(f)$ we have $f=(\iota_a)_m(\overline f_a)$, so $\theta'_m(f)=T_{a,m}(\overline f_a)=\theta_m(f)$. Hence $\theta'=\theta$.
 \end{itemize}
-Therefore $(\Lambda^k_j,(\iota_a)_{a\neq j})$ is a colimit of $D_{j,k}$.
+Therefore $(\Lambda^n_j,(\iota_a)_{a\neq j})$ is a colimit of $D_{j,n}$.
 \end{proof}
 
-Since $\Lambda_j^k$ is defined as a colimit, its universal property implies that a map $\Lambda_j^k \to C$ into a simplicial set $C$ corresponds to a compatible family of morphisms $(\tilde{f}_a : \Delta^{k-1} \to C)_{a \neq j}$ satisfying $\tilde{f}_\alpha \circ \delta^{\beta-1} = \tilde{f}_\beta \circ \delta^\alpha$ for all $\alpha < \beta$ (with $\alpha, \beta \neq j$). 
+\begin{coro}\label{coro:horn_maps}
+    Let $C$ be a simplicial set, $n\ge2$ and $0\le j\le n$. The assignment $f\mapsto (f_a)_{a\neq j}$, where
+    \[
+        f_a:=f_{n-1}(d^a)\in C_{n-1},
+    \]
+    is a bijection between morphisms $\Lambda^n_j\to C$ and families $(f_a)_{a\ne j}$ of $(n-1)$-simplices of $C$ such that
+    \[
+        d_{\beta-1}(f_\alpha)=d_\alpha(f_\beta)\qquad\text{for all }\alpha<\beta,\ \alpha,\beta\neq j.
+    \]
+    Moreover, if $\tilde f_a\colon\Delta^{n-1}\to C$ denotes the morphism with $(\tilde f_a)_{n-1}(\mathrm{id}_{[n-1]})=f_a$ (Proposition~\ref{Yoneda for simplicial sets}), then $\tilde f_a=f\circ\iota_a$.
+    \begin{proof}
+        Since $(\iota_a)_{n-1}(\mathrm{id}_{[n-1]})=d^a$, we have $(f\circ\iota_a)_{n-1}(\mathrm{id}_{[n-1]})=f_{n-1}(d^a)=f_a$, hence $f\circ\iota_a=\tilde f_a$ by Yoneda.
+        By Proposition~\ref{prop:horncolimit}, maps $f\colon\Lambda^n_j\to C$ correspond bijectively to cocones, i.e.\ families $(T_a)_{a\ne j}$ of maps $\Delta^{n-1}\to C$ with $T_\alpha\circ\delta^{\beta-1}=T_\beta\circ\delta^\alpha$, via $T_a=f\circ\iota_a$. By Yoneda, $T_a=\tilde f_a$ for a unique $f_a\in C_{n-1}$, and two maps $\Delta^{n-2}\to C$ agree if and only if they agree on $\mathrm{id}_{[n-2]}$. Now, using $d^{\beta-1}=d_{\beta-1}(\mathrm{id}_{[n-1]})$ and naturality of $\tilde f_\alpha$,
+        \[
+        (\tilde f_\alpha\circ\delta^{\beta-1})_{n-2}(\mathrm{id}_{[n-2]})
+        =(\tilde f_\alpha)_{n-2}(d^{\beta-1})
+        =(\tilde f_\alpha)_{n-2}\big(d_{\beta-1}(\mathrm{id}_{[n-1]})\big)
+        =d_{\beta-1}\big((\tilde f_\alpha)_{n-1}(\mathrm{id}_{[n-1]})\big)
+        =d_{\beta-1}(f_\alpha),
+        \]
+        and in the same way $(\tilde f_\beta\circ\delta^{\alpha})_{n-2}(\mathrm{id}_{[n-2]})=d_\alpha(f_\beta)$. Hence the cocone condition is equivalent to $d_{\beta-1}(f_\alpha)=d_\alpha(f_\beta)$.
+    \end{proof}
+\end{coro}
 
-By the Yoneda lemma, we can identify each morphism $\tilde{f}_a : \Delta^{k-1} \to C$ with a $(k-1)$-simplex $f_a := \tilde{f}_{\alpha,k-1}(\operatorname{Id}_{[k-1]}) \in C_{k-1}$. Under this identification, the compatibility condition translates directly into the face relations
+We write
 \[
-d_{\beta-1}(f_\alpha) = d_\alpha(f_\beta) \qquad \text{for all } \alpha < \beta \quad (\alpha, \beta \neq j).
+(f_0, \dots, f_{j-1}, \bullet, f_{j+1}, \dots, f_n) : \Lambda_j^n \to C
 \]
-(For $k=3$, $j=2$, and $(f_0,f_1,f_3)=(x,y,z)$, these are precisely the three relations of Remark~\ref{rem:horn32}.) We will write
-\[
-(f_0, \dots, f_{j-1}, \bullet, f_{j+1}, \dots, f_k) : \Lambda_j^k \to C
-\]
-for such a map.
-Using this notation, we can describe the horn-filling problem in 
-terms of face maps. 
+for the map corresponding to such a family.
+
 \begin{rema}
-    L'ordine dei simplessi $f_i$ non è per niente arbitrario. Infatti, le relazioni precedenti
-    dipendono strettamente da alpha minore di beta.
+The order of the simplices $f_a$ in the tuple notation is essential, as the compatibility relations $d_{\beta-1}(f_\alpha) = d_\alpha(f_\beta)$ depend on the condition $\alpha < \beta$.
 \end{rema}
+
 \begin{prop}\label{prop:horn_extension_faces}
-Let $C$ be a simplicial set, let $k \ge 1$ and $0 \le j \le k$, and let 
+Let $C$ be a simplicial set, let $n \ge 2$ and $0 \le j \le n$, and let
+$f = (f_0, \dots, f_{j-1}, \bullet, f_{j+1}, \dots, f_n) \colon \Lambda_j^n \to C$ be a horn in $C$. Extensions of $f$ along $\lambda\colon \Lambda_j^n \hookrightarrow \Delta^n$ are in canonical bijection with the $n$-simplices $\sigma \in C_n$ such that
 \[
-f = (f_0, \dots, f_{j-1}, \bullet, f_{j+1}, \dots, f_k) \colon \Lambda_j^k \to C
+d_a(\sigma) = f_a \qquad \text{for all } a \in \{0, \dots, n\} \setminus \{j\}.
 \]
-be a horn in $C$. Extensions of $f$ along the canonical inclusion $i\colon \Lambda_j^k \hookrightarrow \Delta^k$ are in canonical bijection with $k$-simplices $\sigma \in C_k$ such that
-\[
-d_a(\sigma) = f_a \qquad \text{for all } a \in \{0, \dots, k\} \setminus \{j\}.
-\]
-In other words, finding a filler for $(f_0, \dots, f_{j-1}, \bullet, f_{j+1}, \dots, f_k)$ amounts to finding a $k$-simplex $\sigma \in C_k$ whose boundary tuple
-\[
-\bigl(d_0(\sigma), \dots, d_{j-1}(\sigma), d_j(\sigma), d_{j+1}(\sigma), \dots, d_k(\sigma)\bigr)
-\]
-agrees with $f$ in every entry except possibly the $j$-th slot (which is filled by $d_j(\sigma)$).
+In other words, finding a filler for $(f_0, \dots, f_{j-1}, \bullet, f_{j+1}, \dots, f_n)$ amounts to finding $\sigma \in C_n$ whose face tuple $(d_0(\sigma), \dots, d_n(\sigma))$ agrees with $f$ in every entry except possibly the $j$-th (which is $d_j(\sigma)$).
 \end{prop}
 
 \begin{proof}
-By the Yoneda lemma, any morphism $\tilde{\sigma}\colon \Delta^k \to C$ is uniquely determined by the $k$-simplex $\sigma = \tilde{\sigma}_k(\mathrm{id}_{[k]}) \in C_k$. We need to check that the diagram
-\[
-\begin{tikzcd}[column sep=large]
-\Lambda_j^k \arrow[r, "f"] \arrow[d, hook, "i"'] & C \\
-\Delta^k \arrow[ur, "\tilde{\sigma}"'] &
-\end{tikzcd}
-\]
-commutes (i.e., $\tilde{\sigma} \circ i = f$) if and only if $d_a(\sigma) = f_a$ for all $a \neq j$.
+By Yoneda, a morphism $\Delta^n\to C$ is determined by the $n$-simplex $\sigma\in C_n$ it sends $\mathrm{id}_{[n]}$ to; we write $\tilde{\sigma}\colon \Delta^n \to C$ for the morphism with $\tilde{\sigma}_n(\mathrm{id}_{[n]}) = \sigma$. We must show that $\tilde{\sigma} \circ \lambda = f$ if and only if $d_a(\sigma) = f_a$ for all $a \neq j$.
 
-Recall that the horn $\Lambda_j^k \subseteq \Delta^k$ is the union of the images of the coface maps $\delta^a \colon \Delta^{k-1} \to \Delta^k$ for all $a \neq j$, where $\delta^a$ is induced by the strictly increasing injection $[k-1] \to [k]$ that misses $a$. Explicitly, as a simplicial subset of $\Delta^k$, $\Lambda_j^k$ is generated in degree $k-1$ by the elements $\delta^a(\mathrm{id}_{[k-1]}) = \delta^a \in (\Delta^k)_{k-1}$ for $a \neq j$.
-
-Since $\Delta^{k-1}$ is represented by $[k-1]$, two maps $\Lambda_j^k \to C$ are equal if and only if they agree on all generators $\delta^a \in (\Lambda_j^k)_{k-1}$ for $a \neq j$. By definition of the tuple notation $(f_0, \dots, \bullet, \dots, f_k)$, the map $f$ is characterized by the property that
+By Proposition~\ref{prop:horn_inclusion_generators}, $\Lambda_j^n$ is generated by the elements $d^a \in (\Lambda_j^n)_{n-1}$, $a \neq j$. By Proposition~\ref{prop:coincidence_on_generators}, $\tilde\sigma\circ\lambda=f$ if and only if
 \[
-f_{k-1}(\delta^a) = f_a \qquad \text{for all } a \neq j.
+(\tilde{\sigma} \circ \lambda)_{n-1}(d^a)=f_{n-1}(d^a)=f_a\qquad\text{for all }a\neq j.
 \]
-On the other hand, by the naturality of $\tilde{\sigma}\colon \Delta^k \to C$ with respect to the morphism $\delta^a\colon [k-1] \to [k]$ in $\Delta$, the following diagram commutes:
-\[
-\begin{tikzcd}[column sep=large]
-(\Delta^k)_k \arrow[r, "\tilde{\sigma}_k"] \arrow[d, "d_a"'] & C_k \arrow[d, "d_a"] \\
-(\Delta^k)_{k-1} \arrow[r, "\tilde{\sigma}_{k-1}"'] & C_{k-1}
-\end{tikzcd}
-\]
-Evaluating both paths on $\mathrm{id}_{[k]} \in (\Delta^k)_k$ and noting that $d_a(\mathrm{id}_{[k]}) = \mathrm{id}_{[k]} \circ \delta^a = \delta^a$, we obtain
-\[
-(\tilde{\sigma} \circ i)_{k-1}(\delta^a) = \tilde{\sigma}_{k-1}\bigl(d_a(\mathrm{id}_{[k]})\bigr) = d_a\bigl(\tilde{\sigma}_k(\mathrm{id}_{[k]})\bigr) = d_a(\sigma).
-\]
-Comparing the two expressions, we conclude that $(\tilde{\sigma} \circ i)_{k-1}(\delta^a) = f_{k-1}(\delta^a)$ for all $a \neq j$ if and only if $d_a(\sigma) = f_a$ for all $a \neq j$.
+By naturality of $\tilde{\sigma}$ with respect to $d^a$, and since $d_a(\mathrm{id}_{[n]}) = \mathrm{id}_{[n]} \circ d^a = d^a$,
+\begin{align*}
+(\tilde{\sigma} \circ \lambda)_{n-1}(d^a)
+&= \tilde{\sigma}_{n-1}(d^a)
+= \tilde{\sigma}_{n-1}\bigl(d_a(\mathrm{id}_{[n]})\bigr)
+= d_a\bigl(\tilde{\sigma}_n(\mathrm{id}_{[n]})\bigr)
+= d_a(\sigma).
+\end{align*}
+Hence $\tilde{\sigma} \circ \lambda = f$ if and only if $d_a(\sigma) = f_a$ for all $a \neq j$.
 \end{proof}
+
+\subsubsection*{Concrete examples in low dimensions}
+
+\begin{exam}[The outer horn $\Lambda^2_2$]\label{ex:horn22}
+For $n=2$ and $j=2$, the index set $\{0,1,2\}\setminus\{2\} = \{0,1\}$ has a single pair $\alpha = 0 < \beta = 1$. Since $d^{\beta-1} = d^0$ and $d^\alpha = d^0$, the diagram $D_{2,2}$ is
+\[
+\Delta^1_0 \overset{\delta^0}{\longleftarrow}
+\Delta^0_{01}\overset{\delta^0}{\longrightarrow}
+\Delta^1_1 .
+\]
+By Proposition~\ref{prop:horncolimit}, $\operatorname{colim}(D_{2,2}) = \Lambda^2_2$, with structure maps $\iota_0$ and $\iota_1$ (gluing the two $1$-simplices along their common terminal vertex).
+
+By Corollary~\ref{coro:horn_maps}, a morphism $(u, v, \bullet) \colon \Lambda^2_2 \to C$ corresponds to a pair $u, v \in C_1$ with $d_0(u) = d_0(v)$.
+By Proposition~\ref{prop:horn_extension_faces}, a filler is a $2$-simplex $\sigma \in C_2$ with $d_0(\sigma) = u$ and $d_1(\sigma) = v$; its remaining face $w := d_2(\sigma)$ satisfies $d_0(w) = d_0d_2(\sigma) = d_1d_0(\sigma) = d_1(u)$ and $d_1(w) = d_1d_2(\sigma) = d_1d_1(\sigma) = d_1(v)$.
+\end{exam}
+
+\begin{exam}[The inner horn $\Lambda^2_1$]\label{ex:horn21}
+For $n=2$ and $j=1$, the index set is $\{0,2\}$, with the single pair $\alpha = 0 < \beta = 2$. Here $d^{\beta-1} = d^1$ and $d^\alpha = d^0$, so $D_{1,2}$ is
+\[
+\Delta^1_0 \overset{\delta^1}{\longleftarrow}
+\Delta^0_{02}\overset{\delta^0}{\longrightarrow}
+\Delta^1_2 ,
+\]
+and $\operatorname{colim}(D_{1,2}) = \Lambda^2_1$ with structure maps $\iota_0$ and $\iota_2$.
+
+A morphism $(g, \bullet, f) \colon \Lambda^2_1 \to C$ corresponds to a pair $g, f \in C_1$ with $d_1(g) = d_0(f)$. A filler of
+\[
+\begin{tikzcd}[column sep=4em, row sep=3em]
+\Lambda^2_1 \arrow[d, hook] \arrow[r, "{(g,\bullet,f)}"] & C \\
+\Delta^2 \arrow[ur, dashed, "\sigma"'] &
+\end{tikzcd}
+\]
+is a $2$-simplex $\sigma \in C_2$ with $d_0(\sigma) = g$ and $d_2(\sigma) = f$; its inner face $h := d_1(\sigma)$ satisfies $d_1(h) = d_1(f)$ and $d_0(h) = d_0(g)$.
+\end{exam}
+
+\begin{exam}[The $3$-dimensional horns $\Lambda^3_2$ and $\Lambda^3_1$]\label{ex:horn32}
+For $n=3$ and $j=2$, the available indices are $\{0,1,3\}$, with pairs $(0,1)$, $(1,3)$, $(0,3)$. The diagram $D_{2,3}$ is
+\[
+D_{2,3} := \quad
+\begin{tikzcd}[column sep=5.5em, row sep=4em]
+\Delta^2_0 & & \Delta^2_1 & & \Delta^2_3
+\\
+& \Delta^1_{01} \arrow[lu, "\delta^0"'] \arrow[ru, "\delta^0"] & & \Delta^1_{13} \arrow[lu, "\delta^2"'] \arrow[ru, "\delta^1"] &
+\\
+& & \Delta^1_{03} \arrow[lluu, "\delta^2"{pos=.3}, bend left=40] \arrow[rruu, "\delta^0"'{pos=.3}, bend right=40] & &
+\end{tikzcd}
+\]
+and $\operatorname{colim}(D_{2,3}) = \Lambda^3_2$. A morphism $(x, y, \bullet, z) \colon \Lambda^3_2 \to C$ is a triple of $2$-simplices of $C$ satisfying
+\begin{align*}
+(\alpha=0,\, \beta=1): \quad & d_0(x) = d_0(y), \\
+(\alpha=1,\, \beta=3): \quad & d_2(y) = d_1(z), \\
+(\alpha=0,\, \beta=3): \quad & d_2(x) = d_0(z).
+\end{align*}
+A filler is a $3$-simplex $\sigma \in C_3$ with $d_0(\sigma) = x$, $d_1(\sigma) = y$, $d_3(\sigma) = z$; the remaining face $d_2(\sigma)$ fills the missing $2$-face.
+
+Similarly, for $n=3$ and $j=1$ (indices $\{0,2,3\}$, pairs $(0,2)$, $(2,3)$, $(0,3)$), the diagram is
+\[
+D_{1,3} := \quad
+\begin{tikzcd}[column sep=5.5em, row sep=4em]
+\Delta^2_0 & & \Delta^2_2 & & \Delta^2_3
+\\
+& \Delta^1_{02} \arrow[lu, "\delta^1"'] \arrow[ru, "\delta^0"] & & \Delta^1_{23} \arrow[lu, "\delta^2"'] \arrow[ru, "\delta^2"] &
+\\
+& & \Delta^1_{03} \arrow[lluu, "\delta^2"{pos=.3}, bend left=40] \arrow[rruu, "\delta^0"'{pos=.3}, bend right=40] & &
+\end{tikzcd}
+\]
+with colimit $\Lambda^3_1$. A morphism $(x, \bullet, y, z) \colon \Lambda^3_1 \to C$ is a triple of $2$-simplices with
+\begin{align*}
+(\alpha=0,\, \beta=2): \quad & d_1(x) = d_0(y), \\
+(\alpha=2,\, \beta=3): \quad & d_2(y) = d_2(z), \\
+(\alpha=0,\, \beta=3): \quad & d_2(x) = d_0(z),
+\end{align*}
+and a filler is $\sigma \in C_3$ with $d_0(\sigma) = x$, $d_2(\sigma) = y$, $d_3(\sigma) = z$.
+\end{exam}
