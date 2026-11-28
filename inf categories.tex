@@ -20,36 +20,60 @@
     In particular, every Kan complex is an $\infty$-category, since the inner horns
     ($0<i<n$) are among the horns considered in part~(1).
 \end{rema}
-\begin{exam}[The case $n=1$]
+\begin{exam}[The case $n=1$]\textcolor{red}{controlla}
     \label{exam: horn n=1}
-    For $n=1$ the horns are $\Lambda^1_0$ and $\Lambda^1_1$. By definition,
+    Let $i\in\{0,1\}$. For $m\geq 0$ let $c^m_i\colon[m]\to[1]$ be the constant map with value $i$,
+    and let $\sigma_m\colon[m]\to[0]$ be the unique map. By definition,
     \[
-        \Lambda^1_i([m])=\{p\colon[m]\to[1]\mid \{i\}\cup p([m])\neq[1]\},
+        \Lambda^1_i([m])=\{p\colon[m]\to[1]\mid \{i\}\cup p([m])\neq[1]\}=\{p\mid 1-i\notin p([m])\}=\{c^m_i\},
     \]
-    so a map $p$ lies in $\Lambda^1_i$ if and only if its image is the single point $\{i\}$ or
-    the single point $\{1-i\}$ and it misses a vertex different from $i$; this means that $p$ is
-    the constant map with value $1-i$. Hence
+    since $p([m])\subseteq\{i\}$ forces $p=c^m_i$. In particular $\Lambda^1_i([m])$ is a singleton
+    for every $m$, so $\Lambda^1_i\cong\Delta^0$ (and $\Lambda^1_0=\Delta^{\{0\}}$, $\Lambda^1_1=\Delta^{\{1\}}$).
+
+    \medskip
+    \noindent\textbf{Maps out of the horn.} Let $f_0\colon\Lambda^1_i\to K$ be a morphism and put
+    $x:=f_0([0])(p_i)\in K([0])$, where $p_i\colon[0]\to[1]$, $0\mapsto i$. Since
+    $c^m_i=p_i\circ\sigma_m$, naturality of $f_0$ gives
     \[
-        \Lambda^1_0=\Delta^{\{1\}}\cong\Delta^0,\qquad
-        \Lambda^1_1=\Delta^{\{0\}}\cong\Delta^0,
+        f_0([m])(c^m_i)=f_0([m])\big(\Lambda^1_i(\sigma_m)(p_i)\big)=K(\sigma_m)\big(f_0([0])(p_i)\big)=K(\sigma_m)(x).
     \]
-   
-    A morphism $f_0\colon\Lambda^1_i\to K$ is therefore the same as a vertex $x\in K_0$
-    (Proposition~\ref{Yoneda for simplicial sets} with $n=0$). A filler is a morphism
-    $\Delta^1\to K$, i.e.\ an edge $\sigma\in K_1$, whose restriction to the vertex of the horn
-    is $x$:
+    Hence $f_0$ is determined by $x$. Conversely, for every $x\in K([0])$ the family
+    $f_0([m])(c^m_i):=K(\sigma_m)(x)$ is natural, because $\sigma_m\circ\theta=\sigma_{m'}$ for every
+    $\theta\colon[m']\to[m]$. So morphisms $\Lambda^1_i\to K$ correspond bijectively to $K([0])$.
+
+    \medskip
+    \noindent\textbf{Fillers.} Let $f\colon\Delta^1\to K$ be natural. It extends $f_0$ if and only if
+    $f([m])(c^m_i)=K(\sigma_m)(x)$ for all $m$. By naturality of $f$,
     \[
-        \begin{aligned}
-            i=0&:\quad \sigma\in K_1 \text{ with } d_1(\sigma)=x \quad(\text{an edge with source } x),\\
-            i=1&:\quad \sigma\in K_1 \text{ with } d_0(\sigma)=x \quad(\text{an edge with target } x).
-        \end{aligned}
+        f([m])(c^m_i)=f([m])\big(\Delta^1(\sigma_m)(p_i)\big)=K(\sigma_m)\big(f([0])(p_i)\big),
     \]
-    The degenerate edge $\sigma=s_0(x)$ always works, because the simplicial identities give
-    $d_0s_0=d_1s_0=\mathrm{id}$, so $d_0(s_0(x))=d_1(s_0(x))=x$. Therefore, in every simplicial
-    set the horn-filling condition for $n=1$ is automatically satisfied. This is why
-    Definition~\ref{def: inf cat and kan compl} imposes a genuine condition only for $n\geq 2$,
-    and why the case $n=1$ plays no role in the definition of an $\infty$-category (inner
-    horns need $0<i<n$, hence $n\geq 2$).
+    so the condition holds for all $m$ as soon as it holds for $m=0$, where it reads
+    \[
+        f([0])(p_i)=x .
+    \]
+    (Here $f([0])(p_0)$ and $f([0])(p_1)$ are the ``source'' and the ``target'' of $f$.) So a filler is
+    exactly a natural transformation $f\colon\Delta^1\to K$ with
+    \[
+        i=0:\ f([0])(p_0)=x,\qquad\qquad i=1:\ f([0])(p_1)=x.
+    \]
+
+    \medskip
+    \noindent\textbf{Existence.} Define
+    \[
+        f([m])(g):=K(\sigma_m)(x)\qquad\text{for every } g\colon[m]\to[1].
+    \]
+    It is natural, since $\sigma_m\circ\theta=\sigma_{m'}$ for every $\theta\colon[m']\to[m]$:
+    \[
+        K(\theta)\big(f([m])(g)\big)=K(\theta)K(\sigma_m)(x)=K(\sigma_m\circ\theta)(x)=K(\sigma_{m'})(x)=f([m'])(g\circ\theta).
+    \]
+    Moreover $f([0])(p_i)=K(\sigma_0)(x)=x$ because $\sigma_0=\mathrm{id}_{[0]}$. Hence $f$ is a filler.
+    In the notation of Proposition~\ref{Yoneda for simplicial sets}, $f$ corresponds to
+    $f([1])(\mathrm{id}_{[1]})=K(\sigma_1)(x)=K(s^0)(x)=s_0(x)$, i.e.\ $f$ is the composite
+    $\Delta^1\to\Delta^0\xrightarrow{x}K$ induced by $s^0\colon[1]\to[0]$.
+
+    Therefore, in every simplicial set $K$, every map $\Lambda^1_i\to K$ extends to $\Delta^1$.
+    This is why Definition~\ref{def: inf cat and kan compl} imposes a genuine condition only for
+    $n\geq 2$: inner horns need $0<i<n$, hence $n\geq 2$.
 \end{exam}
 \begin{rema}
     \label{rema: horn filling in terms of simplices}

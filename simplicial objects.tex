@@ -36,10 +36,9 @@
     \[
         \mathrm{Hom}_{\mathbf{sSet}}(\Delta^{n}, S)\longrightarrow S_n,\qquad \tau\longmapsto\tau_n(\mathrm{id}_{[n]}),
     \]
-    is a bijection, natural in $S$. In other words, for every $x\in S_n$ there is a unique morphism $\tau\colon\Delta^n\to S$ with $\tau_n(\mathrm{id}_{[n]})=x$, and it is given by $\tau_m(g)=S(g)(x)$ for $g\in\Delta^n_m$.
-    \begin{proof}
-        This is the Yoneda lemma applied to the functor $S\colon\boldsymbol{\Delta}^{\mathrm{op}}\to\mathbf{Set}$ and the object $[n]$, since $\Delta^n=\mathrm{Hom}_{\boldsymbol{\Delta}}(-,[n])$. Explicitly: if $\tau\colon\Delta^n\to S$ is a morphism and $g\in\Delta^n_m$, naturality gives $\tau_m(g)=\tau_m\big(\Delta^n(g)(\mathrm{id}_{[n]})\big)=S(g)\big(\tau_n(\mathrm{id}_{[n]})\big)$, so $\tau$ is determined by $\tau_n(\mathrm{id}_{[n]})$. Conversely, for $x\in S_n$ the formula $\tau_m(g):=S(g)(x)$ is natural, because $\tau_{m'}(g\circ\theta)=S(\theta)\big(S(g)(x)\big)=S(\theta)\big(\tau_m(g)\big)$, and $\tau_n(\mathrm{id}_{[n]})=x$.
-    \end{proof}
+    is a bijection, natural in $S$.
+\begin{proof}
+        This is the Yoneda lemma applied to the functor $S\colon\boldsymbol{\Delta}^{\mathrm{op}}\to\mathbf{Set}$ and the object $[n]$, since $\Delta^n=\mathrm{Hom}_{\boldsymbol{\Delta}}(-,[n])$.    \end{proof}
 \end{prop}
 
 \begin{coro}
@@ -557,3 +556,5 @@ with colimit $\Lambda^3_1$. A morphism $(x, \bullet, y, z) \colon \Lambda^3_1 \t
 \end{align*}
 and a filler is $\sigma \in C_3$ with $d_0(\sigma) = x$, $d_2(\sigma) = y$, $d_3(\sigma) = z$.
 \end{exam}
+
+AGGIUNGI LA DEF DI LAMBDA PRIMA DELLA PROIP DOVE VIENE EMENZIONATA
