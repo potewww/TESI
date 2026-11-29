@@ -296,6 +296,39 @@ Using the notion of generated simplicial subsets, we characterize the faces and 
     \end{proof}
 \end{prop}
 
+
+\begin{defi}[\textit{Inclusione del corno e mappe $\delta^a$}]\label{defi:lambda_delta}
+    Siano $n \geq 1$ e $0 \leq j \leq n$.
+    \begin{itemize}
+        \item L'\textit{inclusione del corno} è il morfismo di insiemi simpliciali
+        \[
+            \lambda \colon \Lambda^n_j \hookrightarrow \Delta^n,
+            \qquad
+            \lambda_m \colon \Lambda^n_j([m]) \hookrightarrow \Delta^n([m]),
+            \quad p \longmapsto p,
+        \]
+        cioè $\lambda_m$ è l'inclusione insiemistica $\Lambda^n_j([m]) \subseteq \Delta^n_m$ (si veda la Remark~\ref{rem:horn_subfunctor}).
+        \item Per $a \in \{0,\dots,n\}$, la mappa $\delta^a \colon \Delta^{n-1} \to \Delta^n$ è il morfismo di insiemi simpliciali indotto dalla coface $d^a \colon [n-1] \to [n]$ tramite la Proposition~\ref{Yoneda for simplicial sets}, cioè
+        \[
+            \delta^a_m \colon \Delta^{n-1}_m \to \Delta^n_m,
+            \qquad
+            g \longmapsto d^a \circ g .
+        \]
+        Per Yoneda è l'unico morfismo $\Delta^{n-1} \to \Delta^n$ che manda $\mathrm{id}_{[n-1]}$ in $d^a \in \Delta^n_{n-1}$.
+    \end{itemize}
+\end{defi}
+
+\begin{lemm}\label{lemm:lambda_delta_mono}
+    Il morfismo $\lambda$ e ogni $\delta^a$ sono monomorfismi in $\mathbf{sSet}$. Inoltre, per $a \neq j$, l'immagine di $\delta^a$ è contenuta nell'immagine di $\lambda$.
+    \begin{proof}
+        \begin{itemize}
+            \item \emph{$\lambda$ è un monomorfismo.} Per ogni $m$, $\lambda_m$ è un'inclusione di insiemi, quindi è iniettiva. Concludiamo con la Proposition~\ref{prop:monomorphisms_sset}.
+            \item \emph{$\delta^a$ è un monomorfismo.} Siano $g, g' \in \Delta^{n-1}_m$ con $d^a \circ g = d^a \circ g'$. Poiché $d^a$ è iniettiva, $g = g'$, quindi $\delta^a_m$ è iniettiva per ogni $m$. Concludiamo ancora con la Proposition~\ref{prop:monomorphisms_sset}.
+            \item \emph{$\operatorname{im}\delta^a \subseteq \operatorname{im}\lambda$ per $a \neq j$.} Se $g \in \Delta^{n-1}_m$, allora $\operatorname{im}(d^a \circ g) \subseteq \operatorname{im}(d^a) = [n]\setminus\{a\}$. Quindi $a \notin \operatorname{im}(d^a \circ g)$ con $a \neq j$, cioè $d^a \circ g \in \Lambda^n_j([m])$.
+        \end{itemize}
+    \end{proof}
+\end{lemm}
+
 \begin{prop}\label{prop:iota}
     Let $n\geq 1$, $0\le j\le n$ and $a\in\{0,\dots,n\}\setminus\{j\}$. There exists a unique morphism of simplicial sets $\iota_a\colon\Delta^{n-1}\to\Lambda^n_j$ such that $\lambda\circ\iota_a=\delta^a$, as in the diagram
     \[
@@ -315,6 +348,8 @@ Using the notion of generated simplicial subsets, we characterize the faces and 
         \end{itemize}
     \end{proof}
 \end{prop}
+
+
 
 \subsection{Horns as colimits}
 
@@ -556,5 +591,3 @@ with colimit $\Lambda^3_1$. A morphism $(x, \bullet, y, z) \colon \Lambda^3_1 \t
 \end{align*}
 and a filler is $\sigma \in C_3$ with $d_0(\sigma) = x$, $d_2(\sigma) = y$, $d_3(\sigma) = z$.
 \end{exam}
-
-AGGIUNGI LA DEF DI LAMBDA PRIMA DELLA PROIP DOVE VIENE EMENZIONATA
