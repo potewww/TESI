@@ -627,41 +627,83 @@ Now, we are ready to prove the following caratterization of simplicial sets that
 
 
 
-\subsection{Homotopy cateogry and adjoinctin with respect to $N$.}
-Now we want to build a left adjoint functor with respect to the nerve functor $N$.
+\subsection{The homotopy category functor and the adjunction $\operatorname{h} \dashv N$}
 
+In this section we construct a left adjoint to the nerve functor
+$N \colon \mathbf{Cat} \to \mathbf{sSet}$. The idea is the same as for the
+geometric realization: every simplicial set is a colimit of standard
+simplices, so a colimit-preserving functor out of $\mathbf{sSet}$ is
+determined by its values on the $\Delta^n$.
 
-\begin{rema}
-    Let's consider $\operatorname{h}: \mathbf{sSet} \to \mathbf{Cat}$ a functor such that preserves the colimits and such that 
-    \[
-    \operatorname{h}(\Delta^n):=\mathbb N
-    \]
-    viewed as cateogry were the arrows are $\leq$. Now let $X$ be a simplicial set, since  we have that
-    \[
-    X = \operatorname{colim}(D) \, ( \text{directly from the definition of $D$ and of colimit, see }\ref{realization functor})
-    \]
-    and that $\operatorname{h}$ preserves the colimits, we have that
-    \[
-    \operatorname{h}(X)
-    =
-    \operatorname{h}(\operatorname{colim}(D))
-    =
-    \operatorname{colim}(\operatorname{h}(D))
-    \]
-    since we have that
-    \begin{center}
-        ``$D=(\{\Delta^n\}_{n\in \mathbb N}, E_{n,m})$
-    where the set $E_{n,m}$ is the set of morhpisms in $\Delta \downarrow X$ between $\Delta^n$ and $\Delta^m$, thus a morphism $\phi:\Delta ^n \to \Delta^m$ is in $E_{n,m}$ if there exist $\delta:\Delta^n \to X$ and $\omega:\Delta^m \to X$ such that
-    the diagram commutes.''
-    \end{center}
-    we have a definition for $\operatorname{h}(X)$.
+\begin{nota}
+For $n \geq 0$ we regard the linearly ordered set $[n]$ as a small category
+(objects $0,\dots,n$, a unique morphism $i \to j$ iff $i \leq j$). Every
+$\alpha \colon [m] \to [n]$ in $\boldsymbol{\Delta}$ is then a functor, so
+we get a cosimplicial object
+\[
+    [\bullet] \colon \boldsymbol{\Delta} \longrightarrow \mathbf{Cat}.
+\]
+\end{nota}
+
+\begin{rema}\label{rema:nerve-via-cosimplicial}
+By definition, $N(\mathcal{C})_n = \mathrm{Hom}_{\mathbf{Cat}}([n],\mathcal{C})$.
+Thus $N$ is the functor ``restriction along $[\bullet]$'', exactly as $\mathrm{Sing}$
+is obtained from the cosimplicial space $\lvert\Delta^\bullet\rvert$. In both
+cases the left adjoint is the unique colimit-preserving extension of the
+cosimplicial object.
 \end{rema}
-\begin{defi}
-    For any simplicial set $X$, the cateogry $\operatorname{h}(X)$ is the \textit{homotopy category for $X$} and the functor $\operatorname{h}$ is called \textit{functor of homotopical category.}
+
+\begin{defi}[\textit{Homotopy category of a simplicial set}]\label{defi:h}
+Let $X \in \mathbf{sSet}$ and let $\boldsymbol{\Delta}\downarrow X$ be its
+category of simplices. Let
+\[
+    D'_X \colon \boldsymbol{\Delta}\downarrow X \longrightarrow \mathbf{Cat},
+    \qquad ([n],\sigma) \longmapsto [n], \qquad \alpha \longmapsto \alpha,
+\]
+be the composite of the forgetful functor $\Pi_X \colon \boldsymbol{\Delta}\downarrow X \to \boldsymbol{\Delta}$
+with $[\bullet]$. The \emph{homotopy category} of $X$ is
+\[
+    \operatorname{h}(X) := \operatorname{colim}_{([n],\sigma)\in\boldsymbol{\Delta}\downarrow X} [n]
+    \quad \text{in } \mathbf{Cat}.
+\]
 \end{defi}
-\begin{rema}
-    $\operatorname{h}$ is left adjoint for $N$. \textcolor{red}{prova}
-\end{rema}
+
+\begin{prop}[\textit{Functoriality}]
+The assignment $X \mapsto \operatorname{h}(X)$ extends to a functor
+$\operatorname{h} \colon \mathbf{sSet} \to \mathbf{Cat}$, which preserves all
+small colimits and satisfies $\operatorname{h}(\Delta^n) = [n]$.
+\begin{proof}
+\textcolor{red}{da scrivere.} (Per $\Delta^n$ si usa che $\boldsymbol{\Delta}\downarrow\Delta^n$ ha oggetto terminale $([n],\mathrm{id}_{[n]})$, come nel calcolo di $\lvert\Delta^n\rvert$.)
+\end{proof}
+\end{prop}
+
+
+\begin{theo}[\textit{$\operatorname{h} \dashv N$}]\label{theo:h-N}
+The functor $\operatorname{h}$ is left adjoint to the nerve: for $X \in \mathbf{sSet}$
+and $\mathcal{C} \in \mathbf{Cat}$ there is a bijection
+\[
+    \mathrm{Hom}_{\mathbf{Cat}}(\operatorname{h}(X),\mathcal{C}) \cong \mathrm{Hom}_{\mathbf{sSet}}(X, N(\mathcal{C})),
+\]
+natural in $X$ and $\mathcal{C}$.
+\begin{proof}
+\textcolor{red}{da scrivere.} Idea: per la proprietà universale del colimite,
+\[
+\mathrm{Hom}_{\mathbf{Cat}}(\operatorname{h}(X),\mathcal{C})
+\cong \lim_{([n],\sigma)\in(\boldsymbol{\Delta}\downarrow X)^{\mathrm{op}}} \mathrm{Hom}_{\mathbf{Cat}}([n],\mathcal{C})
+= \lim_{(\boldsymbol{\Delta}\downarrow X)^{\mathrm{op}}} N(\mathcal{C})_n,
+\]
+e quest'ultimo è $\mathrm{Hom}_{\mathbf{sSet}}(X,N(\mathcal{C}))$ come nella dimostrazione dell'aggiunzione $\lvert{-}\rvert \dashv \mathrm{Sing}$.
+\end{proof}
+\end{theo}
+
+\begin{coro}
+$\operatorname{h}(N(\mathcal{C})) \cong \mathcal{C}$ naturally in $\mathcal{C}$. Equivalently, the counit
+$\operatorname{h}N \Rightarrow \mathrm{id}_{\mathbf{Cat}}$ is an isomorphism, which is
+consistent with the fact that $N$ is fully faithful.
+\begin{proof}
+\textcolor{red}{da scrivere.} Segue da $N$ pienamente fedele (vedi proposizione sopra) e dal fatto generale che il counit di un'aggiunzione è un isomorfismo se e solo se il funtore destro è pienamente fedele.
+\end{proof}
+\end{coro}
 
 
 
