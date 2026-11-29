@@ -1,4 +1,4 @@
-\subsection{$\infty$-categories, Kan complexes and $\infty$-groupoids}
+\subsection{$\infty$-categories and Kan complexes}
 
 \begin{defi}[\textit{Kan complex and $\infty$-category}]
     \label{def: inf cat and kan compl}
@@ -17,64 +17,77 @@
 \end{defi}
 
 \begin{rema}
-    In particular, every Kan complex is an $\infty$-category, since the inner horns
-    ($0<i<n$) are among the horns considered in part~(1).
+    In particular, every Kan complex is an $\infty$-category.
 \end{rema}
-\begin{exam}[The case $n=1$]\textcolor{red}{controlla}
+\begin{exam}[The case $n=1$]
     \label{exam: horn n=1}
     Let $i\in\{0,1\}$. For $m\geq 0$ let $c^m_i\colon[m]\to[1]$ be the constant map with value $i$,
-    and let $\sigma_m\colon[m]\to[0]$ be the unique map. By definition,
-    \[
-        \Lambda^1_i([m])=\{p\colon[m]\to[1]\mid \{i\}\cup p([m])\neq[1]\}=\{p\mid 1-i\notin p([m])\}=\{c^m_i\},
-    \]
-    since $p([m])\subseteq\{i\}$ forces $p=c^m_i$. In particular $\Lambda^1_i([m])$ is a singleton
-    for every $m$, so $\Lambda^1_i\cong\Delta^0$ (and $\Lambda^1_0=\Delta^{\{0\}}$, $\Lambda^1_1=\Delta^{\{1\}}$).
+    and let $\sigma_m\colon[m]\to[0]$ be the unique map. We also write $p_i\colon[0]\to[1]$, $0\mapsto i$.
+    \begin{itemize}[align=left, leftmargin=2.8em]
+        \item[\emph{Step 1} (the horn).] By definition,
+        \[
+            \Lambda^1_i([m])=\{p\colon[m]\to[1]\mid \{i\}\cup p([m])\neq[1]\}=\{p\mid 1-i\notin p([m])\}=\{c^m_i\},
+        \]
+        since $p([m])\subseteq\{i\}$ forces $p=c^m_i$. Moreover, the following triangle commutes in $\boldsymbol{\Delta}$:
+        \[
+        \begin{tikzcd}[column sep=large, row sep=large]
+            {[m]} \arrow[r, "\sigma_m"] \arrow[dr, swap, "c^m_i"] & {[0]} \arrow[d, "p_i"] \\
+             & {[1]}
+        \end{tikzcd}
+        \]
+        i.e.\ $c^m_i=p_i\circ\sigma_m$ (both send every element of $[m]$ to $i$).
 
-    \medskip
-    \noindent\textbf{Maps out of the horn.} Let $f_0\colon\Lambda^1_i\to K$ be a morphism and put
-    $x:=f_0([0])(p_i)\in K([0])$, where $p_i\colon[0]\to[1]$, $0\mapsto i$. Since
-    $c^m_i=p_i\circ\sigma_m$, naturality of $f_0$ gives
-    \[
-        f_0([m])(c^m_i)=f_0([m])\big(\Lambda^1_i(\sigma_m)(p_i)\big)=K(\sigma_m)\big(f_0([0])(p_i)\big)=K(\sigma_m)(x).
-    \]
-    Hence $f_0$ is determined by $x$. Conversely, for every $x\in K([0])$ the family
-    $f_0([m])(c^m_i):=K(\sigma_m)(x)$ is natural, because $\sigma_m\circ\theta=\sigma_{m'}$ for every
-    $\theta\colon[m']\to[m]$. So morphisms $\Lambda^1_i\to K$ correspond bijectively to $K([0])$.
+        \item[\emph{Step 2} (maps out of the horn).] Let $f_0\colon\Lambda^1_i\to K$ be a morphism and put
+        $x:=f_0([0])(p_i)\in K([0])$. Naturality of $f_0$ with respect to $\sigma_m\colon[m]\to[0]$ says that the square
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+    \Lambda^1_i([0]) \arrow[r, "{f_0([0])}"] \arrow[d, swap, "{\Lambda^1_i(\sigma_m)}"] & K([0]) \arrow[d, "{K(\sigma_m)}"] \\
+    \Lambda^1_i([m]) \arrow[r, "{f_0([m])}"'] & K([m])
+\end{tikzcd}
+\]
+        commutes. Evaluating it on $p_i$ and using Step 1, $\Lambda^1_i(\sigma_m)(p_i)=p_i\circ\sigma_m=c^m_i$, we get
+        \[
+            f_0([m])(c^m_i)=f_0([m])\big(\Lambda^1_i(\sigma_m)(p_i)\big)=K(\sigma_m)\big(f_0([0])(p_i)\big)=K(\sigma_m)(x).
+        \]
+        Hence $f_0$ is determined by $x$.
 
-    \medskip
-    \noindent\textbf{Fillers.} Let $f\colon\Delta^1\to K$ be natural. It extends $f_0$ if and only if
-    $f([m])(c^m_i)=K(\sigma_m)(x)$ for all $m$. By naturality of $f$,
-    \[
-        f([m])(c^m_i)=f([m])\big(\Delta^1(\sigma_m)(p_i)\big)=K(\sigma_m)\big(f([0])(p_i)\big),
-    \]
-    so the condition holds for all $m$ as soon as it holds for $m=0$, where it reads
-    \[
-        f([0])(p_i)=x .
-    \]
-    (Here $f([0])(p_0)$ and $f([0])(p_1)$ are the ``source'' and the ``target'' of $f$.) So a filler is
-    exactly a natural transformation $f\colon\Delta^1\to K$ with
-    \[
-        i=0:\ f([0])(p_0)=x,\qquad\qquad i=1:\ f([0])(p_1)=x.
-    \]
+        \item[\emph{Step 3} (the lifting problem).] A filler is a natural transformation $f\colon\Delta^1\to K$ making the triangle
+        \[
+        \begin{tikzcd}[column sep=large, row sep=large]
+            \Lambda^1_i \arrow[r, "f_0"] \arrow[d, hook] & K \\
+            \Delta^1 \arrow[ur, dashed, swap, "f"] &
+        \end{tikzcd}
+        \]
+        commute, that is, $f$ extends $f_0$ if and only if
+        \[
+            f([m])(c^m_i)=f_0([m])(c_i^m)=K(\sigma_m) (x)
+        \]
+        for all $m$.
 
-    \medskip
-    \noindent\textbf{Existence.} Define
-    \[
-        f([m])(g):=K(\sigma_m)(x)\qquad\text{for every } g\colon[m]\to[1].
-    \]
-    It is natural, since $\sigma_m\circ\theta=\sigma_{m'}$ for every $\theta\colon[m']\to[m]$:
-    \[
-        K(\theta)\big(f([m])(g)\big)=K(\theta)K(\sigma_m)(x)=K(\sigma_m\circ\theta)(x)=K(\sigma_{m'})(x)=f([m'])(g\circ\theta).
-    \]
-    Moreover $f([0])(p_i)=K(\sigma_0)(x)=x$ because $\sigma_0=\mathrm{id}_{[0]}$. Hence $f$ is a filler.
-    In the notation of Proposition~\ref{Yoneda for simplicial sets}, $f$ corresponds to
-    $f([1])(\mathrm{id}_{[1]})=K(\sigma_1)(x)=K(s^0)(x)=s_0(x)$, i.e.\ $f$ is the composite
-    $\Delta^1\to\Delta^0\xrightarrow{x}K$ induced by $s^0\colon[1]\to[0]$.
+        \item[\emph{Step 4} (existence of a filler).] Define
+        \[
+            f([m])(g):=K(\sigma_m)(x)\qquad\text{for every } g\colon[m]\to[1].
+        \]
+        \emph{Naturality.} For every $\theta\colon[m']\to[m]$ we have $\sigma_m\circ\theta=\sigma_{m'}$, hence the square
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+    \Delta^1([m]) \arrow[r, "{f([m])}"] \arrow[d, swap, "{\Delta^1(\theta)}"] & K([m]) \arrow[d, "{K(\theta)}"] \\
+    \Delta^1([m']) \arrow[r, "{f([m'])}"'] & K([m'])
+\end{tikzcd}
+\]
+        commutes, because
+        \[
+            K(\theta)\big(f([m])(g)\big)=K(\theta)K(\sigma_m)(x)=K(\sigma_m\circ\theta)(x)=K(\sigma_{m'})(x)=f([m'])(g\circ\theta).
+        \]
+        \emph{Extension.} Since $\sigma_0=\mathrm{id}_{[0]}$ we have $f([0])(p_i)=K(\sigma_0)(x)=x$, and for every $m$,
+        $f([m])(c^m_i)=K(\sigma_m)(x)=f_0([m])(c^m_i)$. By Step 3, $f$ extends $f_0$.
 
-    Therefore, in every simplicial set $K$, every map $\Lambda^1_i\to K$ extends to $\Delta^1$.
-    This is why Definition~\ref{def: inf cat and kan compl} imposes a genuine condition only for
-    $n\geq 2$: inner horns need $0<i<n$, hence $n\geq 2$.
+    \end{itemize}
+Therefore, in every simplicial set $K$, every map $\Lambda^1_i\to K$ extends to $\Delta^1$.
 \end{exam}
+
+        This is why Definition~\ref{def: inf cat and kan compl} imposes a genuine condition only for
+        $n\geq 2$: inner horns need $0<i<n$, hence $n\geq 2$.
 \begin{rema}
     \label{rema: horn filling in terms of simplices}
     Using corollary~\ref{coro:horn_maps} and Proposition~\ref{prop:horn_extension_faces},
@@ -98,15 +111,9 @@
 
 \subsection{Geometric realization and the singular functor}
 
-For each $n \geq 0$, let
-\[
-    \lvert\Delta^n\rvert := \Bigl\{ (t_0, \dots, t_n) \in [0,1]^{n+1} \;\Big|\; \sum_{i=0}^n t_i = 1 \Bigr\}
-\]
-denote the standard topological $n$-simplex, equipped with the subspace topology from $\mathbb{R}^{n+1}$, and let $e_0, \dots, e_n$ denote its standard basis vertices. Any order-preserving map $\alpha \colon [m] \to [n]$ in $\boldsymbol{\Delta}$ induces a continuous affine map $\lvert\alpha\rvert \colon \lvert\Delta^m\rvert \to \lvert\Delta^n\rvert$ defined by
-\[
-    \lvert\alpha\rvert\Bigl(\sum_{i=0}^m t_i e_i\Bigr) := \sum_{i=0}^m t_i e_{\alpha(i)},
-\]
-making $[n] \mapsto \lvert\Delta^n\rvert$ a cosimplicial topological space $\boldsymbol{\Delta} \to \mathbf{Top}$.
+In this section, we want to give a geometric interpretation
+to the simplicial sets. We will see that there are a lot of
+analogies with the topological objects defined in the chapter 2.
 
 \begin{defi}[\textit{Simplex category}]
     Let $X \in \mathbf{sSet}$ be a simplicial set. The \textit{category of simplices} $\boldsymbol{\Delta} \downarrow X$ is the category whose objects are pairs $([n], \sigma)$ consisting of an object $[n] \in \boldsymbol{\Delta}$ and a morphism $\sigma \colon \Delta^n \to X$ in $\mathbf{sSet}$ (equivalently, an $n$-simplex $\sigma \in X_n$ by Proposition~\ref{Yoneda for simplicial sets}), and whose morphisms $([m], \tau) \to ([n], \sigma)$ are maps $\alpha \colon [m] \to [n]$ in $\boldsymbol{\Delta}$ making the diagram
@@ -118,6 +125,9 @@ making $[n] \mapsto \lvert\Delta^n\rvert$ a cosimplicial topological space $\bol
     \]
     commute (equivalently, $X(\alpha)(\sigma) = \tau$).
 \end{defi}
+\textcolor{red}{Mostrare $D_X$ è
+un diagramma, visto che il funtore dimenticante è un funtore, vuol dire
+mostrare che $|\Delta^\bullet|$ è un funtore ....}
 
 \begin{defi}[\textit{Geometric realization}]
     Let $X \in \mathbf{sSet}$ be a simplicial set. Consider the forgetful functor $\Pi_X \colon \boldsymbol{\Delta} \downarrow X \to \boldsymbol{\Delta}$ sending $([n], \sigma) \mapsto [n]$, and compose it with the cosimplicial space $\lvert\Delta^\bullet\rvert \colon \boldsymbol{\Delta} \to \mathbf{Top}$ to obtain a diagram

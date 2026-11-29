@@ -120,7 +120,30 @@ The topology of $|K|_\phi$ does not depend on the affine embedding $\phi$.
     Then $T(\phi(v_i))=\psi(v_i)$ for all $i$. Since $T$ is affine, it preserves convex combinations, hence maps $|\sigma|_\phi$ onto $|\sigma|_\psi$ for every simplex $\sigma$, and therefore $T(|K|_\phi)=|K|_\psi$. As $T$ is a homeomorphism of $\mathbb R^n$ (affine with continuous inverse), its restriction $|K|_\phi\to|K|_\psi$ is a homeomorphism.
 \end{proof}
 \end{prop}
-We therefore write $|K|$ for the geometric realization and omit $\phi$. It is convenient to send the vertices to the standard basis vectors, which realizes $K$ inside $\mathbb R^{\# K_0}$.
+
+\begin{nota}[Standard simplex]\label{nota:standard-simplex}
+For $n\ge 0$ we fix the embedding $\phi\colon\{0,\dots,n\}\to\mathbb R^{n+1}$,
+$i\mapsto e_i$, where $e_0,\dots,e_n$ is the standard basis, and we write
+\[
+\lvert\Delta^n\rvert:=\Bigl\{(t_0,\dots,t_n)\in[0,1]^{n+1}\;\Big|\;\sum_{i=0}^n t_i=1\Bigr\}
+=\Bigl\{\sum_{i=0}^n t_ie_i\Bigr\}.
+\]
+This is the geometric realization $\lvert\Delta(n)\rvert_\phi$ of the solid simplex
+$\Delta(n)$, with the subspace topology of $\mathbb R^{n+1}$. The numbers $t_i$ are the
+\emph{barycentric coordinates} and $e_0,\dots,e_n$ the \emph{vertices}. Its interior is
+\[
+\mathring{\lvert\Delta^n\rvert}:=\{t\in\lvert\Delta^n\rvert\mid t_i>0\ \text{for all } i\},
+\]
+and for $\emptyset\neq\sigma\subseteq\{0,\dots,n\}$ the face $\lvert\sigma\rvert$ is the
+subset where $t_i=0$ for all $i\notin\sigma$. For every order-preserving map
+$\alpha\colon[m]\to[n]$ we write
+\[
+\lvert\alpha\rvert\colon\lvert\Delta^m\rvert\to\lvert\Delta^n\rvert,\qquad
+\lvert\alpha\rvert\Bigl(\sum_{i=0}^m t_ie_i\Bigr):=\sum_{i=0}^m t_ie_{\alpha(i)},
+\]
+which is the continuous affine map sending $e_i$ to $e_{\alpha(i)}$.
+\end{nota}
+
 \begin{exam}
     $|\Delta(k)|$ is homeomorphic to the $k$-dimensional disk, and $|\partial \Delta (k)|$ is homeomorphic to the $(k-1)$-sphere.
 \end{exam}
