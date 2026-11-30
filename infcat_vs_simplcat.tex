@@ -6,7 +6,9 @@ Let $J$ be a finite nonempty linearly ordered set. The simplicial category $\mat
 \[
 \operatorname{Map}_{\mathfrak{C}[\Delta^J]}(i,j) = \begin{cases} \emptyset & \text{if } j < i \\ \mathrm{N}(P_{i,j}) & \text{if } i \le j. \end{cases}
 \]
-Here $P_{i,j}$ denotes the category of partially ordered set $\{I \subseteq J : (i, j \in I) \wedge (\forall k \in I)[i \le k \le j]\}$.
+Here $P_{i,j}$ denotes 
+the category of partially ordered set 
+$\{I \subseteq [i,j]_J : \{i, j\} \subseteq I\}$, where  $[i,j]_j= \{ k \in J \, | \, i \leq k \leq j\}$.
 \end{itemize}
 
 \begin{itemize}
@@ -27,8 +29,9 @@ P_{i_0, i_1} \times \dots \times P_{i_{n-1}, i_n} \to P_{i_0, i_n}
 Let $\mathcal C$ be a simplicial category. The simplicial nerve
 $N(\mathcal C)$ is the simplicial set described by the formula
 $$
-Hom_{sSet}(\Delta^n,
-,N(\mathcal C)) = Hom_{Cat\Delta}(\mathfrak C[\Delta^n],\mathcal C).
+N(\mathcal C) 
+:= 
+Hom_{Cat\Delta}(\mathfrak C[\Delta^n],\mathcal C).
 $$
 \end{defi}
 \begin{rema}

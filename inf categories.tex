@@ -784,28 +784,8 @@ In the following lines, we will see that for an $\infty$-category $C$, the homot
         d_2(\tau) = d_2(d_2(\Theta)) = d_2(d_3(\Theta)) = d_2(s_0(f)) = s_0(d_1(f)) = \operatorname{id}_c.
         \]
         Thus $\tau$ witnesses $f \simeq_l g$. The converse implication follows symmetrically by filling an inner horn $\Lambda^3_1 \to C$ built out of $\tau$ and degenerate simplices.
-        
-        Henceforth, we write $f \simeq g$ for this common relation and verify that it is an equivalence relation on $\operatorname{Hom}_C(c,d)$:
-        \begin{itemize}
-            \item \textbf{Reflexivity:} For any morphism $f:c \to d$, the degenerate $2$-simplex $\sigma := s_1(f)$ satisfies $d_0(s_1(f)) = s_0(d_0(f)) = \operatorname{id}_d$, $d_1(s_1(f)) = f$, and $d_2(s_1(f)) = f$, so $f \simeq f$.
-            \item \textbf{Symmetry:} Suppose $f \simeq g$ via a $2$-simplex $\sigma$ with $d_0(\sigma)=\operatorname{id}_d$, $d_1(\sigma)=g$, and $d_2(\sigma)=f$. Consider the inner horn $\Lambda^3_1 \to C$ defined by the faces
-            \[
-            \alpha_0 := s_1(\operatorname{id}_d), \qquad \alpha_2 := \sigma, \qquad \alpha_3 := s_1(f).
-            \]
-            Since $C$ is an $\infty$-category, there exists a $3$-simplex $\Theta \in C([3])$ filling this horn. Then $\sigma' := d_1(\Theta)$ satisfies $d_0(\sigma') = d_0(s_1(\operatorname{id}_d)) = \operatorname{id}_d$, $d_1(\sigma') = d_1(s_1(f)) = f$, and $d_2(\sigma') = d_1(\sigma) = g$, proving that $g \simeq f$.
-            \item \textbf{Transitivity:} Suppose $f \simeq g$ via $\sigma_1$ (with $d_0(\sigma_1)=\operatorname{id}_d$, $d_1(\sigma_1)=g$, $d_2(\sigma_1)=f$) and $g \simeq h$ via $\sigma_2$ (with $d_0(\sigma_2)=\operatorname{id}_d$, $d_1(\sigma_2)=h$, $d_2(\sigma_2)=g$). Consider the inner horn $\Lambda^3_2 \to C$ given by
-            \[
-            \alpha_0 := s_1(\operatorname{id}_d), \qquad \alpha_1 := \sigma_2, \qquad \alpha_3 := \sigma_1.
-            \]
-            Let $\Theta \in C([3])$ be a filler for this horn. Then $\sigma_3 := d_2(\Theta)$ has faces $d_0(\sigma_3) = d_1(s_1(\operatorname{id}_d)) = \operatorname{id}_d$, $d_1(\sigma_3) = d_1(\sigma_2) = h$, and $d_2(\sigma_3) = d_2(\sigma_1) = f$, which gives $f \simeq h$.
-        \end{itemize}
-    \end{proof}
-\end{prop}
-
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[
+        \[
+        \begin{tikzpicture}[
     >=Stealth,
     vertex/.style={circle, fill=black, inner sep=1.6pt},
     edge/.style={->, thick},
@@ -911,9 +891,27 @@ In the following lines, we will see that for an $\infty$-category $C$, the homot
 \node[font=\small] at (8.65, -1.25) {Faces of $\Theta$ ($\Lambda^3_2$ in gray, filler $\tau$ in blue)};
 
 \end{tikzpicture}
-\caption{Geometric realization of the $3$-simplex $\Theta \in C([3])$ filling the inner horn $\Lambda^3_2 = (\alpha_0, \alpha_1, \bullet, \alpha_3)$ to obtain the left homotopy $\tau = d_2(\Theta)$ from the right homotopy $\sigma$.}
-\label{fig:horn_32_filler}
-\end{figure}
+        \]
+        Henceforth, we write $f \simeq g$ for this common relation and verify that it is an equivalence relation on $\operatorname{Hom}_C(c,d)$:
+        \begin{itemize}
+            \item \textbf{Reflexivity:} For any morphism $f:c \to d$, the degenerate $2$-simplex $\sigma := s_1(f)$ satisfies $d_0(s_1(f)) = s_0(d_0(f)) = \operatorname{id}_d$, $d_1(s_1(f)) = f$, and $d_2(s_1(f)) = f$, so $f \simeq f$.
+            \item \textbf{Symmetry:} Suppose $f \simeq g$ via a $2$-simplex $\sigma$ with $d_0(\sigma)=\operatorname{id}_d$, $d_1(\sigma)=g$, and $d_2(\sigma)=f$. Consider the inner horn $\Lambda^3_1 \to C$ defined by the faces
+            \[
+            \alpha_0 := s_1(\operatorname{id}_d), \qquad \alpha_2 := \sigma, \qquad \alpha_3 := s_1(f).
+            \]
+            Since $C$ is an $\infty$-category, there exists a $3$-simplex $\Theta \in C([3])$ filling this horn. Then $\sigma' := d_1(\Theta)$ satisfies $d_0(\sigma') = d_0(s_1(\operatorname{id}_d)) = \operatorname{id}_d$, $d_1(\sigma') = d_1(s_1(f)) = f$, and $d_2(\sigma') = d_1(\sigma) = g$, proving that $g \simeq f$.
+            \item \textbf{Transitivity:} Suppose $f \simeq g$ via $\sigma_1$ (with $d_0(\sigma_1)=\operatorname{id}_d$, $d_1(\sigma_1)=g$, $d_2(\sigma_1)=f$) and $g \simeq h$ via $\sigma_2$ (with $d_0(\sigma_2)=\operatorname{id}_d$, $d_1(\sigma_2)=h$, $d_2(\sigma_2)=g$). Consider the inner horn $\Lambda^3_2 \to C$ given by
+            \[
+            \alpha_0 := s_1(\operatorname{id}_d), \qquad \alpha_1 := \sigma_2, \qquad \alpha_3 := \sigma_1.
+            \]
+            Let $\Theta \in C([3])$ be a filler for this horn. Then $\sigma_3 := d_2(\Theta)$ has faces $d_0(\sigma_3) = d_1(s_1(\operatorname{id}_d)) = \operatorname{id}_d$, $d_1(\sigma_3) = d_1(\sigma_2) = h$, and $d_2(\sigma_3) = d_2(\sigma_1) = f$, which gives $f \simeq h$.
+        \end{itemize}
+    \end{proof}
+\end{prop}
+
+
+
+
 
 \begin{rema}
     Let $C$ be an $\infty$-category. In general, $C$ is not the nerve of an ordinary category, so the dotted lift in the horn-filling diagram
