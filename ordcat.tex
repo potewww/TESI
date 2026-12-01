@@ -1064,44 +1064,7 @@ such that the following conditions hold.
 \end{itemize}
 \end{defi}
 
-\begin{rema}[Naturality and the action of $\otimes$ on morphisms]\label{rema:otimes-morphisms}
-Since $\otimes\colon\mathcal{C}\times\mathcal{C}\to\mathcal{C}$ is a functor, it acts also on morphisms: for $f\colon A\to A'$ and $g\colon B\to B'$ there is $f\otimes g\colon A\otimes B\to A'\otimes B'$, with $(f'f)\otimes(g'g)=(f'\otimes g')(f\otimes g)$ and $\mathrm{id}_A\otimes\mathrm{id}_B=\mathrm{id}_{A\otimes B}$. Naturality of $\eta$, $\alpha$ and $\beta$ means explicitly that for all $f\colon A\to A'$, $g\colon B\to B'$, $h\colon C\to C'$ the diagrams
-\[
-\begin{fitcd}\begin{tikzcd}[column sep=huge]
-(A\otimes B)\otimes C \arrow[r, "\eta_{A,B,C}"] \arrow[d, "(f\otimes g)\otimes h"'] & A\otimes(B\otimes C) \arrow[d, "f\otimes(g\otimes h)"] \\
-(A'\otimes B')\otimes C' \arrow[r, "\eta_{A',B',C'}"'] & A'\otimes(B'\otimes C')
-\end{tikzcd}\end{fitcd}
-\]
-\[
-\begin{fitcd}\begin{tikzcd}[column sep=large]
-\mathbf{1}\otimes A \arrow[r, "\alpha_A"] \arrow[d, "\mathrm{id}_{\mathbf{1}}\otimes f"'] & A \arrow[d, "f"] \\
-\mathbf{1}\otimes A' \arrow[r, "\alpha_{A'}"'] & A'
-\end{tikzcd}
-\qquad
-\begin{tikzcd}[column sep=large]
-A\otimes\mathbf{1} \arrow[r, "\beta_A"] \arrow[d, "f\otimes\mathrm{id}_{\mathbf{1}}"'] & A \arrow[d, "f"] \\
-A'\otimes\mathbf{1} \arrow[r, "\beta_{A'}"'] & A'
-\end{tikzcd}\end{fitcd}
-\]
-commute. We stress two points that will be used for enriched categories.
-\begin{itemize}
-  \item The tensor product of morphisms is what gives meaning to expressions such as $F_{Y,Z}\otimes F_{X,Y}$ or $\circ\otimes\mathrm{id}$: these are morphisms of $\mathcal{C}$ obtained by applying the functor $\otimes$ to morphisms, and naturality of $\eta$ is what allows one to compare different bracketings of such morphisms.
-  \item In general $A\otimes B\not\cong B\otimes A$, so the \emph{order} of the factors matters and cannot be swapped: in the composition $\mathrm{Map}_{\mathcal{D}}(Y,Z)\otimes\mathrm{Map}_{\mathcal{D}}(X,Y)\to\mathrm{Map}_{\mathcal{D}}(X,Z)$ the factors appear in the same order as in $g\circ f$.
-\end{itemize}
-\end{rema}
 
-\begin{rema}[Coherence and strictness]
-Mac Lane's coherence theorem asserts that the commutativity of the pentagon and of the triangle implies the commutativity of \emph{all} diagrams that can be written using only the isomorphisms $\eta_{A,B,C}$, $\alpha_A$ and $\beta_A$. More precisely, every monoidal category is monoidally equivalent to a \emph{strict} monoidal category, that is, a monoidal category in which $\otimes$ is literally associative, $\mathbf{1}$ is literally a unit for $\otimes$, and the isomorphisms $\eta_{A,B,C}$, $\alpha_A$, $\beta_A$ are identities. \emph{Notation:} for this reason one usually omits parentheses and the isomorphisms $\eta,\alpha,\beta$ from the notation, writing for instance $A\otimes B\otimes C$ and $f\otimes g\otimes h$; we will do so only after saying it explicitly.
-\end{rema}
-
-\begin{exam}[Monoidal categories]\label{exam:monoidal}
-\begin{enumerate}
-  \item \emph{Cartesian examples.} The categories $(\mathbf{Set},\allowbreak\times,\allowbreak \{*\})$ and $(\mathbf{Top},\allowbreak\times,\allowbreak \{*\})$ are monoidal. More generally, every category with finite products is monoidal, with $\otimes=\prod$ and $\mathbf{1}$ a terminal object. Dually, every category with finite coproducts is monoidal, with $\otimes=\coprod$ and $\mathbf{1}$ an initial object; for instance $(\mathbf{Set},\sqcup,\varnothing)$. In these cases $\eta,\alpha,\beta$ are the canonical isomorphisms given by the universal properties.
-  \item \emph{Tensor products.} $(\mathbf{Ab},\otimes_{\mathbb{Z}},\mathbb{Z})$ and, for a field $k$, $(\mathbf{Vect}_k,\otimes_k,k)$ are monoidal, with $\eta$ the canonical associativity isomorphism $(A\otimes B)\otimes C\cong A\otimes(B\otimes C)$ and $\alpha,\beta$ the isomorphisms $k\otimes A\cong A\cong A\otimes k$. They are not cartesian.
-  \item \emph{Preorders.} Let $(P,\le)$ be a poset with all binary infima $\wedge$ and a greatest element $\top$. Then $(P,\wedge,\top)$ is a monoidal category, since $\eta,\alpha,\beta$ are unique morphisms (there is at most one morphism between two objects), so all diagrams commute. For $P=\{0<1\}$ one gets $(\{0<1\},\wedge,1)$. Another one is the poset $[0,\infty]$ with the \emph{reverse} order ($a\to b$ if $a\ge b$), $\otimes=+$ and $\mathbf{1}=0$; this is monoidal because $a\ge a'$ and $b\ge b'$ imply $a+b\ge a'+b'$ (functoriality of $\otimes$).
-  \item \emph{Strict example: endofunctors.} For a small category $\mathcal{C}$, the category $\mathrm{Fun}(\mathcal{C},\mathcal{C})$ of endofunctors is a strict monoidal category with $\otimes=\circ$ (composition of functors, which on natural transformations is the whiskering of Proposition~\ref{prop:nat-properties}) and $\mathbf{1}=\mathrm{id}_{\mathcal{C}}$. A monoid $M$, viewed as a discrete category (only identities), is strict monoidal with $\otimes$ the product of $M$.
-\end{enumerate}
-\end{exam}
 
 \subsubsection{Enriched categories}
 
@@ -1156,23 +1119,17 @@ subject to the following axioms.
 When $\mathcal{C}$ is strict the isomorphisms $\eta,\alpha,\beta$ are identities and these diagrams reduce to the usual ones. If $\mathrm{Ob}(\mathcal{D})$ is a set, $\mathcal{D}$ is called \emph{small}.
 \end{defi}
 
-\begin{prop}[Underlying category]\label{prop:underlying}
-A $\mathcal{C}$-enriched category $\mathcal{D}$ has an \emph{underlying category} $\mathcal{D}_0$ with the same objects and with $\mathrm{Hom}_{\mathcal{D}_0}(X,Y)=\mathrm{Hom}_{\mathcal{C}}(\mathbf{1},\mathrm{Map}_{\mathcal{D}}(X,Y))$, where the composition of $f\colon\mathbf{1}\to\mathrm{Map}_{\mathcal{D}}(X,Y)$ and $g\colon\mathbf{1}\to\mathrm{Map}_{\mathcal{D}}(Y,Z)$ is the composite
+\begin{rema}\label{rema:otimes-morphisms}
+Since the monoidal product $\otimes\colon\mathcal{C}\times\mathcal{C}\to\mathcal{C}$ is a functor, it acts not only on pairs of objects $(A,B)\mapsto A\otimes B$, but also on pairs of morphisms: given $f\colon A\to A'$ and $g\colon B\to B'$ in $\mathcal{C}$, their \emph{tensor product} is the morphism
 \[
-\begin{fitcd}\begin{tikzcd}[column sep=large]
-\mathbf{1} \arrow[r, "\alpha_{\mathbf{1}}^{-1}"] & \mathbf{1}\otimes\mathbf{1} \arrow[r, "g\otimes f"] & \mathrm{Map}_{\mathcal{D}}(Y,Z)\otimes\mathrm{Map}_{\mathcal{D}}(X,Y) \arrow[r, "\circ"] & \mathrm{Map}_{\mathcal{D}}(X,Z),
-\end{tikzcd}\end{fitcd}
+  f\otimes g\colon A\otimes B\to A'\otimes B'.
 \]
-and the identity of $X$ is $e_X$. It is locally small if $\mathcal{C}$ is. In this sense a $\mathcal{C}$-enriched category is in particular a category. A category in the ordinary sense is a $\mathbf{Set}$-enriched category, with $\otimes=\times$ and $\mathbf{1}$ a one-point set.
-\end{prop}
-
-\begin{proof}
-Hom-sets are sets because $\mathcal{C}$ is locally small. By the coherence theorem we may and do assume $\mathcal{C}$ strict (in general the same computation holds, inserting the isomorphisms $\eta,\alpha,\beta$, which cancel by coherence); then $\alpha_{\mathbf{1}}=\mathrm{id}$ and the composition reads $g\cdot f=\circ\,(g\otimes f)$. Associativity: for $k\colon\mathbf{1}\to M(Z,W)$,
+By functoriality of $\otimes$, this operation preserves identities and composition, meaning that $\mathrm{id}_A\otimes\mathrm{id}_B=\mathrm{id}_{A\otimes B}$ and
 \[
-  k\cdot(g\cdot f)=\circ(k\otimes\circ(g\otimes f))=\circ(\mathrm{id}\otimes\circ)(k\otimes g\otimes f)=\circ(\circ\otimes\mathrm{id})(k\otimes g\otimes f)=(k\cdot g)\cdot f,
+  (f'\circ f)\otimes(g'\circ g)=(f'\otimes g')\circ(f\otimes g)
 \]
-by functoriality of $\otimes$ and the associativity axiom of $\mathcal{D}$. Unitality: $e_Y\cdot f=\circ(e_Y\otimes f)=\circ(e_Y\otimes\mathrm{id})(\mathrm{id}_{\mathbf{1}}\otimes f)=f$ by the unitality axiom, and similarly $f\cdot e_X=f$.
-\end{proof}
+for all composable morphisms $f,f'$ and $g,g'$ in $\mathcal{C}$ (the \emph{interchange law}). In particular, when $\mathcal{C}=(\mathbf{Set},\times,\{*\})$, the morphism $f\otimes g$ is the usual Cartesian product of functions $(f\times g)(a,b)=(f(a),g(b))$.
+\end{rema}
 
 \begin{defi}
 Let $\mathcal{D},\mathcal{E}$ be $\mathcal{C}$-enriched categories. A \emph{$\mathcal{C}$-enriched functor} $F\colon\mathcal{D}\to\mathcal{E}$ consists of a map $X\mapsto F(X)$ on objects and, for every pair of objects $X,Y\in\mathcal{D}$, a morphism of $\mathcal{C}$
@@ -1192,28 +1149,14 @@ compatible with composition and units, that is, such that the diagrams
 \mathrm{Map}_{\mathcal{D}}(X,X) \arrow[rr, "F_{X,X}"'] & & \mathrm{Map}_{\mathcal{E}}(F(X),F(X))
 \end{tikzcd}\end{fitcd}
 \]
-commute. (The left vertical arrow of the first diagram is the tensor product of two morphisms, see Remark~\ref{rema:otimes-morphisms}.) In particular $F$ induces a functor $F_0\colon\mathcal{D}_0\to\mathcal{E}_0$ between the underlying categories, $f\mapsto F_{X,Y}\circ f$: indeed, in the strict case $F_{X,Z}\circ(g\cdot f)=F_{X,Z}\circ\circ(g\otimes f)=\circ(F_{Y,Z}\otimes F_{X,Y})(g\otimes f)=(F_{Y,Z}g)\cdot(F_{X,Y}f)$ and $F_{X,X}e_X=e_{F(X)}$.
+commute.
 \end{defi}
 
 \begin{defi}
 A $\mathcal{C}$-enriched functor $F\colon\mathcal{D}\to\mathcal{E}$ is an \emph{equivalence of $\mathcal{C}$-enriched categories} if the induced functor between the underlying categories is an equivalence of categories and every morphism $F_{X,Y}$ is an isomorphism in $\mathcal{C}$.
 \end{defi}
 
-\begin{exam}[Enriched categories]\label{exam:enriched}
-\begin{enumerate}
-  \item \emph{Ordinary categories.} A $\mathbf{Set}$-enriched category, with $\otimes=\times$ and $\mathbf{1}=\{*\}$, is an ordinary (locally small) category: composition is a function $\mathrm{Map}(Y,Z)\times\mathrm{Map}(X,Y)\to\mathrm{Map}(X,Z)$ and $e_X$ picks the identity.
 
-  \item \emph{Preadditive and linear categories.} An $\mathbf{Ab}$-enriched category (with $\otimes=\otimes_{\mathbb{Z}}$) is a category whose hom-sets are abelian groups and whose composition is bilinear: a map out of $A\otimes B$ is the same thing as a bilinear map out of $A\times B$. For a field $k$, $\mathbf{Vect}_k$-enriched categories are the $k$-linear categories. Examples: $\mathbf{Ab}$ itself, $\mathbf{Vect}_k$, the category of modules over a ring.
-
-  \item \emph{Preorders.} A $(\{0<1\},\wedge,1)$-enriched category is a preorder: $\mathrm{Map}(X,Y)\in\{0,1\}$ says whether $X\le Y$; the composition $\mathrm{Map}(Y,Z)\wedge\mathrm{Map}(X,Y)\to\mathrm{Map}(X,Z)$ exists exactly when $X\le Y$ and $Y\le Z$ imply $X\le Z$ (transitivity), and the unit $1\to\mathrm{Map}(X,X)$ exists exactly when $X\le X$ (reflexivity). The associativity and unitality diagrams commute automatically because $\{0<1\}$ is a poset. An enriched functor is a monotone map.
-
-  \item \emph{Generalised metric spaces.} A $([0,\infty],\ge,+,0)$-enriched category (Lawvere) is a set of points with $d(X,Y)=\mathrm{Map}(X,Y)\in[0,\infty]$ such that composition exists iff $d(Y,Z)+d(X,Y)\ge d(X,Z)$ (triangle inequality), and the unit exists iff $0\ge d(X,X)$, i.e.\ $d(X,X)=0$. An enriched functor is a non-expanding map: $d(F(X),F(Y))\le d(X,Y)$.
-
-  \item \emph{One-object categories.} A $\mathcal{C}$-enriched category with a single object $*$ is the same thing as a \emph{monoid object} in $\mathcal{C}$: an object $M=\mathrm{Map}(*,*)$ with $\circ\colon M\otimes M\to M$ and $e\colon\mathbf{1}\to M$ such that the associativity and unit diagrams commute. For $\mathcal{C}=\mathbf{Set}$ these are ordinary monoids, for $\mathcal{C}=\mathbf{Ab}$ they are (unital) rings.
-
-  \item \emph{Self-enrichment and $2$-categories.} If $\mathcal{C}$ is closed monoidal (that is, $-\otimes B$ has a right adjoint $\underline{\mathrm{Hom}}(B,-)$ for every $B$), then $\mathcal{C}$ is enriched over itself, with $\mathrm{Map}(X,Y)=\underline{\mathrm{Hom}}(X,Y)$. For instance, $\mathbf{Set}$ is enriched over itself with the sets $Y^X$, and $\mathbf{Ab}$ with the groups $\mathrm{Hom}(A,B)$. A category enriched over $(\mathbf{Cat},\times,\mathbf{1})$ (the category of small categories) is a (strict) $2$-category: objects, morphisms and $2$-morphisms between them, since $\mathrm{Map}(X,Y)$ is a category.
-\end{enumerate}
-\end{exam}
 
 \subsection{Cogroup objects}
 

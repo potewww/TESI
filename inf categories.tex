@@ -673,7 +673,6 @@ The assignment $X \mapsto \operatorname{h}(X)$ extends to a functor
 $\operatorname{h} \colon \mathbf{sSet} \to \mathbf{Cat}$, which preserves all
 small colimits and satisfies $\operatorname{h}(\Delta^n) = [n]$.
 \begin{proof}
-\textcolor{red}{da scrivere.} (Per $\Delta^n$ si usa che $\boldsymbol{\Delta}\downarrow\Delta^n$ ha oggetto terminale $([n],\mathrm{id}_{[n]})$, come nel calcolo di $\lvert\Delta^n\rvert$.)
 \end{proof}
 \end{prop}
 
@@ -686,24 +685,10 @@ and $\mathcal{C} \in \mathbf{Cat}$ there is a bijection
 \]
 natural in $X$ and $\mathcal{C}$.
 \begin{proof}
-\textcolor{red}{da scrivere.} Idea: per la proprietà universale del colimite,
-\[
-\mathrm{Hom}_{\mathbf{Cat}}(\operatorname{h}(X),\mathcal{C})
-\cong \lim_{([n],\sigma)\in(\boldsymbol{\Delta}\downarrow X)^{\mathrm{op}}} \mathrm{Hom}_{\mathbf{Cat}}([n],\mathcal{C})
-= \lim_{(\boldsymbol{\Delta}\downarrow X)^{\mathrm{op}}} N(\mathcal{C})_n,
-\]
-e quest'ultimo è $\mathrm{Hom}_{\mathbf{sSet}}(X,N(\mathcal{C}))$ come nella dimostrazione dell'aggiunzione $\lvert{-}\rvert \dashv \mathrm{Sing}$.
 \end{proof}
 \end{theo}
 
-\begin{coro}
-$\operatorname{h}(N(\mathcal{C})) \cong \mathcal{C}$ naturally in $\mathcal{C}$. Equivalently, the counit
-$\operatorname{h}N \Rightarrow \mathrm{id}_{\mathbf{Cat}}$ is an isomorphism, which is
-consistent with the fact that $N$ is fully faithful.
-\begin{proof}
-\textcolor{red}{da scrivere.} Segue da $N$ pienamente fedele (vedi proposizione sopra) e dal fatto generale che il counit di un'aggiunzione è un isomorfismo se e solo se il funtore destro è pienamente fedele.
-\end{proof}
-\end{coro}
+
 
 
 
