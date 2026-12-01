@@ -1,4 +1,9 @@
-In this section we want to define a list of simplicial categories.
+In this section we want to define a list of simplicial categories, that are
+categories enriched over $sSet$.
+In order to do this
+we have to show that $\mathbf{sSet}$ is a monoidal category (\textcolor{red}{metti in appendice}).
+The operation $\otimes$ is the cartesian product in each level and
+the unity (clearly) is the simplicial set $\Delta^0$.
 
 \begin{defi}
     A simplicial category is a category enriched over $\mathbf{sSet}$.
@@ -6,8 +11,73 @@ In this section we want to define a list of simplicial categories.
     and whose morphisms are functors of simplicial categories.
 \end{defi}
 
-In order to do this
-we have to show that $\mathbf{sSet}$ is a monoidal category (\textcolor{red}{metti in appendice}).
+Thus, for a
+simplicial category $\mathcal C$
+the unity map for any object $X$ is
+\[
+\begin{matrix}
+e_X: & {\Delta^0}_n & \to & Map_{\mathrm{Hom}_\mathcal C}(X,X)_n 
+\\
+& * & \mapsto & s_0^{n-1}(\cdots (s_0(\mathrm{id}_X)))
+\end{matrix}
+\]
+
+
+
+\begin{rema}
+    What kind of object is a functor between two simplicial categories? Let us specialize the general definition.
+    A \textit{simplicial functor} (that is, an $\mathbf{sSet}$-enriched functor) $F\colon A\to B$ between two simplicial categories
+    is the datum of
+    \begin{itemize}
+        \item a function on objects
+        \[
+            F_{\mathrm{Ob}}\colon \mathrm{Ob}(A)\longrightarrow\mathrm{Ob}(B),\qquad x\mapsto F(x);
+        \]
+        \item for every pair of objects $x,y\in A$, a morphism of simplicial sets
+        \[
+            F_{x,y}\colon \mathrm{Map}_A(x,y)\longrightarrow\mathrm{Map}_B(F(x),F(y)),
+        \]
+    \end{itemize}
+    such that the following conditions hold.
+    \begin{itemize}
+        \item \emph{Compatibility with composition.} For all $x,y,z\in Ob(A)$, every $n\ge0$ and all
+        $f\in\mathrm{Map}_A(x,y)_n$, $g\in\mathrm{Map}_A(y,z)_n$,
+        \[
+            (F_{x,z})_n(g\circ f)=(F_{y,z})_n(g)\circ(F_{x,y})_n(f)
+            \quad\text{in }\mathrm{Map}_B(F(x),F(z))_n .
+        \]
+        Equivalently, the diagram
+        \[
+        \begin{tikzcd}[column sep=huge]
+            \mathrm{Map}_A(y,z)\times\mathrm{Map}_A(x,y) \arrow[r,"\circ"] \arrow[d,"F_{y,z}\times F_{x,y}"'] & \mathrm{Map}_A(x,z) \arrow[d,"F_{x,z}"] \\
+            \mathrm{Map}_B(F(y),F(z))\times\mathrm{Map}_B(F(x),F(y)) \arrow[r,"\circ"'] & \mathrm{Map}_B(F(x),F(z))
+        \end{tikzcd}
+        \]
+        commutes in $\mathbf{sSet}$.
+       \item \emph{Compatibility with units.} For every $X\in\mathcal C$ the diagram
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+ & \Delta^0 \arrow[dl, "e_X"'] \arrow[dr, "e_{F(X)}"] & \\
+\mathrm{Map}_{\mathcal C}(X,X) \arrow[rr, "F_{X,X}"'] & & \mathrm{Map}_{\mathcal D}(F(X),F(X))
+\end{tikzcd}
+\]
+commutes in $\mathbf{sSet}$.
+Explicitly, commutativity of the diagram means that, for every $n\geq 0$,
+\[
+(F_{X,X})_n\bigl(e_{X,n}(*)\bigr)=e_{F(X),n}(*),
+\]
+that is,
+\[
+(F_{X,X})_n\bigl(s_0^{n-1}(\cdots (s_0(\mathrm{id}_X)))\bigr)=s_0^{n-1}(\cdots (s_0(\mathrm{id}_{F(X)}))).
+\]
+In degree $0$ this reads $(F_{X,X})_0(\mathrm{id}_X)=\mathrm{id}_{F(X)}$, and the condition in higher degrees follows from it, since $F_{X,X}$ is a morphism of simplicial sets and therefore commutes with the degeneracy maps:
+\[
+(F_{X,X})_n\bigl(s_0^{n-1}(\cdots (s_0(\mathrm{id}_X)))\bigr)=s_0^{n-1}(\cdots (s_0((F_{X,X})_0(\mathrm{id}_X)))).
+\]
+    \end{itemize}
+\end{rema}
+
+
 
 \begin{defi}
 Let $J$ be a finite nonempty linearly ordered set. The simplicial category $\mathfrak{C}[\Delta^J]$ is defined as follows:
@@ -35,21 +105,47 @@ $I_0 \subseteq I_1 \subseteq \dots \subseteq I_m$ of elements of $P_{i,j}$ (a ch
 \end{itemize}
 \end{defi}
 
+
 \begin{defi}
-Let $\mathcal C$ be a simplicial category. The \textit{simplicial nerve}
-$N_\Delta(\mathcal C)$ is the simplicial set defined, for any $n \geq 0$, by
+Let $\mathcal{C}$ be a simplicial category. The \emph{simplicial nerve} (or \emph{homotopy coherent nerve}) $\mathrm{N}_\Delta(\mathcal{C})$ is the simplicial set defined on $n$-simplices, for every $n \ge 0$, by
 \[
-N_\Delta(\mathcal C)_n
-:=
-\operatorname{Hom}_{\mathbf{Cat}_\Delta}\bigl(\mathfrak C[\Delta^n],\mathcal C\bigr),
+\mathrm{N}_\Delta(\mathcal{C})_n := \operatorname{Hom}_{\mathbf{Cat}_\Delta}\bigl(\mathfrak{C}[\Delta^n], \mathcal{C}\bigr),
 \]
-where $\mathfrak C[\Delta^n]:=\mathfrak C[\Delta^{[n]}]$. For $\alpha\colon[m]\to[n]$ in $\boldsymbol{\Delta}$,
-the induced map $N_\Delta(\mathcal C)_n \to N_\Delta(\mathcal C)_m$ is the precomposition with the simplicial functor
-$\mathfrak C[\Delta^m]\to\mathfrak C[\Delta^n]$ given by $\alpha$ on objects and, on mapping spaces, by
+where $\mathfrak{C}[\Delta^n] := \mathfrak{C}[\Delta^{[n]}]$.
+
+To define the simplicial structure on $\mathrm{N}_\Delta(\mathcal{C})$, let $\alpha \colon [m] \to [n]$ be a morphism in $\boldsymbol{\Delta}$. It induces a simplicial functor
 \[
-N(P_{i,j}) \to N(P_{\alpha(i),\alpha(j)}), \qquad (I_0\subseteq\dots\subseteq I_k)\mapsto(\alpha(I_0)\subseteq\dots\subseteq\alpha(I_k)).
+\overline{\alpha} \colon \mathfrak{C}[\Delta^m] \longrightarrow \mathfrak{C}[\Delta^n]
 \]
+defined as follows:
+\begin{itemize}
+    \item \emph{On objects:} $\overline{\alpha}_{\mathrm{Ob}} \colon \mathrm{Ob}(\mathfrak{C}[\Delta^m]) \to \mathrm{Ob}(\mathfrak{C}[\Delta^n])$ is given by $i \mapsto \alpha(i)$.
+    
+    \item \emph{On hom sets:} For every pair of objects $i, j \in [m]$, we need a morphism of simplicial sets
+    \[
+    \overline{\alpha}_{i,j} \colon \operatorname{Map}_{\mathfrak{C}[\Delta^m]}(i, j) \longrightarrow \operatorname{Map}_{\mathfrak{C}[\Delta^n]}(\alpha(i), \alpha(j)).
+    \]
+    If $j < i$, then $\operatorname{Map}_{\mathfrak{C}[\Delta^m]}(i, j) = \emptyset$, so $\overline{\alpha}_{i,j}$ is uniquely determined as the empty map. 
+    If $i \le j$, then $\alpha(i) \le \alpha(j)$ because $\alpha$ is order-preserving; in each degree $k \ge 0$, the map $(\overline{\alpha}_{i,j})_k$ sends a chain of inclusions to its direct image:
+   \[
+    \begin{matrix}
+    (\overline{\alpha}_{i,j})_k \colon & \mathrm{N}(P_{i,j})_k & \to & \mathrm{N}(P_{\alpha(i), \alpha(j)})_k \\
+    & (I_0 \subseteq \cdots \subseteq I_k) & \mapsto & \bigl(\alpha(I_0) \subseteq \cdots \subseteq \alpha(I_k)\bigr).
+    \end{matrix}
+    \]
+\end{itemize}
+Since taking direct images under $\alpha$ preserves unions and sends $\{i,j\}$ to $\{\alpha(i), \alpha(j)\}$, $\overline{\alpha}$ is compatible with composition and units, hence defines a simplicial functor.
+
+Finally, the simplicial action of $\alpha \colon [m] \to [n]$ on $\mathrm{N}_\Delta(\mathcal{C})$ is given by precomposition with $\overline{\alpha}$:
+\[
+\begin{aligned}
+\mathrm{N}_\Delta(\mathcal{C})(\alpha) \colon \mathrm{N}_\Delta(\mathcal{C})_n &\longrightarrow \mathrm{N}_\Delta(\mathcal{C})_m \\
+F &\longmapsto F \circ \overline{\alpha}.
+\end{aligned}
+\]
+
 \end{defi}
+
 
 The simplicial nerve has to be thought as a generalization
 of the nerve functor defined for ordinary categories.
@@ -59,16 +155,16 @@ of the nerve functor defined for ordinary categories.
     since $P_{0,0}=\{\{0\}\}$, $P_{1,1}=\{\{1\}\}$ and $P_{0,1}=\{\{0,1\}\}$ are posets with a single element,
     whose nerve is $\Delta^0$, we get
     \[
-    \operatorname{Map}_{\mathfrak C[\Delta^1]}(0,0)=\Delta^0,\quad
-    \operatorname{Map}_{\mathfrak C[\Delta^1]}(0,1)=\Delta^0,\quad
-    \operatorname{Map}_{\mathfrak C[\Delta^1]}(1,1)=\Delta^0,\quad
-    \operatorname{Map}_{\mathfrak C[\Delta^1]}(1,0)=\emptyset.
+    \operatorname{Hom}_{\mathfrak C[\Delta^1]}(0,0)\cong \Delta^0,\quad
+    \operatorname{Hom}_{\mathfrak C[\Delta^1]}(0,1)\cong \Delta^0,\quad
+    \operatorname{Map}_{\mathfrak C[\Delta^1]}(1,1)\cong \Delta^0,\quad
+    \operatorname{Map}_{\mathfrak C[\Delta^1]}(1,0)\cong \emptyset.
     \]
     Moreover, the composition maps are forced, since all the nonempty mapping spaces are $\Delta^0$.
-    Hence $\mathfrak C[\Delta^1]$ is isomorphic, as a simplicial category, to the ordinary category $[1]=\{0\to1\}$
-    regarded as a simplicial category with discrete (i.e.\ constant) mapping spaces. In general, for any $n$, the
-    simplicial category $\mathfrak C[\Delta^n]$ has the same objects as the category $[n]$, but its mapping spaces
-    are not discrete (for instance, $\operatorname{Map}(0,2)=N(P_{0,2})\cong\Delta^1$), so $\mathfrak C[\Delta^n]\not\cong[n]$ if $n\geq 2$.
+    Hence $\mathfrak C[\Delta^1]$ is isomorphic, as a simplicial category, to the ordinary category $[1]$
+    regarded as a simplicial category with discrete (i.e.\ constant) \textcolor{red}{aggiungi questa def da qualche parte} mapping spaces. 
+    In general, $\mathfrak C[\Delta^n]\not\cong[n]$ if $n\geq 2$
+    (for instance, $\operatorname{Map}(0,2)=N(P_{0,2})\cong\Delta^1$).
 \end{rema}
 
 \begin{prop}
@@ -80,14 +176,18 @@ of the nerve functor defined for ordinary categories.
     \]
     \begin{proof}
     \begin{itemize}
-        \item[Caso $n=0$.] $\mathfrak C[\Delta^0]$ has a single object $0$ and $\operatorname{Map}(0,0)=N(P_{0,0})=\Delta^0$, so it is the terminal simplicial category.
+        \item[Caso $n=0$.] $\mathfrak C[\Delta^0]$ has a single object $0$ and $\operatorname{Map}(0,0)=N(P_{0,0})\cong\Delta^0$.
         A simplicial functor out of it is the choice of an object of $\mathcal C$ (the identity must go to the identity),
         hence $N_\Delta(\mathcal C)_0\cong\operatorname{Ob}(\mathcal C)$.
-        \item[Caso $n=1$: dati di un funtore.] By the previous remark, a simplicial functor $F\colon\mathfrak C[\Delta^1]\to\mathcal C$
-        consists of two objects $x=F(0)$, $y=F(1)$ and simplicial maps
+        \item[Caso $n=1$: dati di un funtore.] 
+        By the previous remark, a simplicial functor 
+        $F\colon\mathfrak C[\Delta^1]\to\mathcal C$
+        consists of two objects $x=F(0)$, $y=F(1)$ 
+        and maps of simplicial sets
         $F_{0,0}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(x,x)$,
         $F_{0,1}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(x,y)$,
-        $F_{1,1}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(y,y)$.
+        $F_{1,1}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(y,y)$
+        that are compatible with the compositions and the identity.
         \item[Caso $n=1$: vincoli.] The maps $F_{0,0}$ and $F_{1,1}$ must pick the identities of $x$ and $y$, so they are determined.
         The map $F_{0,1}$ is, by Yoneda, the choice of a vertex of $\operatorname{Map}_{\mathcal C}(x,y)_0$.
         Compatibility with composition imposes no further condition, because the only nontrivial composites involve identities.
@@ -98,36 +198,97 @@ of the nerve functor defined for ordinary categories.
 
 
 \begin{defi}
-    The \emph{simplicial category} $\mathrm{Kan}$ is defined as follows.
-    \begin{itemize}
-        \item Objects: (small) Kan complexes.
-        \item Mapping spaces:
-        $\operatorname{Map}_{\mathrm{Kan}}(X,Y):=\operatorname{Fun}(X,Y)$.
-        \item Composition
-        $\operatorname{Fun}(Y,Z)\times\operatorname{Fun}(X,Y)\to\operatorname{Fun}(X,Z)$:
-        on $n$-simplices, $(\beta,\alpha)\mapsto\beta\ast\alpha$, where
-        \[
-            (\beta\ast\alpha)(x,t):=\beta\big(\alpha(x,t),\,t\big),
-        \]
-        i.e.\ $\beta\ast\alpha$ is the composite
-        $X\times\Delta^n\xrightarrow{(\alpha,\mathrm{pr})}Y\times\Delta^n\xrightarrow{\beta}Z$.
-        \item Identities: $\mathrm{id}_X\in\operatorname{Fun}(X,X)_0$ is the identity map
-        (its degenerate simplices are the projections $X\times\Delta^n\to X$).
-    \end{itemize}
-    In particular $\operatorname{Fun}(X,Y)_0=\operatorname{Hom}_{\mathrm{sSet}}(X,Y)$ and
-    $\operatorname{Fun}(X,Y)_1$ is the set of homotopies $X\times\Delta^1\to Y$.
+The \emph{simplicial category} $\mathbf{Kan}$ is defined as follows:
+\begin{itemize}
+    \item \emph{Objects:}
+    \[
+        \mathrm{Ob}(\mathbf{Kan}) := \{ \mathcal{C} \mid \mathcal{C} \text{ is a (small) Kan complex} \}.
+    \]
+    
+    \item \emph{Mapping spaces:} For every $X, Y \in \mathrm{Ob}(\mathbf{Kan})$,
+    \[
+        \operatorname{Map}_{\mathbf{Kan}}(X, Y) := \operatorname{Fun}(X, Y),
+    \]
+    where $\operatorname{Fun}(X, Y)_m := \operatorname{Hom}_{\mathbf{sSet}}(X \times \Delta^m, Y)$ for every $m \ge 0$.
+    
+    \item \emph{Composition:} For every $X, Y, Z \in \mathrm{Ob}(\mathbf{Kan})$, we need a morphism of simplicial sets
+    \[
+        \operatorname{Map}_{\mathbf{Kan}}(Y, Z) \times \operatorname{Map}_{\mathbf{Kan}}(X, Y) \longrightarrow \operatorname{Map}_{\mathbf{Kan}}(X, Z),
+    \]
+    that is,
+    \[
+        \operatorname{Fun}(Y, Z) \times \operatorname{Fun}(X, Y) \longrightarrow \operatorname{Fun}(X, Z).
+    \]
+    Thus, for every $m \in \mathbb{N}$, we must define a map
+    \[
+        \operatorname{Hom}_{\mathbf{sSet}}(Y \times \Delta^m, Z) \times \operatorname{Hom}_{\mathbf{sSet}}(X \times \Delta^m, Y) \longrightarrow \operatorname{Hom}_{\mathbf{sSet}}(X \times \Delta^m, Z).
+    \]
+    Given two morphisms of simplicial sets $F_m \colon Y \times \Delta^m \to Z$ and $G_m \colon X \times \Delta^m \to Y$, in each degree $n \in \mathbb{N}$ they consist of maps
+    \[
+        F_{m,n} \colon Y_n \times \Delta^m_n \longrightarrow Z_n, \qquad G_{m,n} \colon X_n \times \Delta^m_n \longrightarrow Y_n.
+    \]
+    We define their composite $F_{m,n} * G_{m,n}$ at level $n$ by
+    \[
+    \begin{matrix}
+        F_{m,n} * G_{m,n} \colon & X_n \times \Delta^m_n & \to & Z_n \\
+        & (x, t) & \mapsto & F_{m,n}\bigl(G_{m,n}(x, t),\, t\bigr).
+    \end{matrix}
+    \]
+    Hence, the composition at degree $m$ is given by
+    \[
+    \begin{matrix}
+        \operatorname{Fun}(Y, Z)_m \times \operatorname{Fun}(X, Y)_m & \to & \operatorname{Fun}(X, Z)_m \\
+        (F_m, G_m) & \mapsto & F_m * G_m,
+    \end{matrix}
+    \]
+    where $(F_m * G_m)_n := F_{m,n} * G_{m,n}$ for all $n \in \mathbb{N}$.
+    
+    \item \emph{Units:} For every $X \in \mathrm{Ob}(\mathbf{Kan})$, we need a morphism of simplicial sets
+    \[
+        e_X \colon \Delta^0 \longrightarrow \operatorname{Map}_{\mathbf{Kan}}(X, X) = \operatorname{Fun}(X, X).
+    \]
+    For every $m \in \mathbb{N}$, we define the component $e_{X,m}$ by
+    \[
+    \begin{matrix}
+        e_{X,m} \colon & \Delta^0_m & \to & \operatorname{Fun}(X, X)_m = \operatorname{Hom}_{\mathbf{sSet}}(X \times \Delta^m, X) \\
+        & * & \mapsto & \mathrm{pr}_X,
+    \end{matrix}
+    \]
+    where the projection $\mathrm{pr}_X \colon X \times \Delta^m \to X$ is defined in each degree $n \in \mathbb{N}$ by
+    \[
+    \begin{matrix}
+        (\mathrm{pr}_X)_n \colon & X_n \times \Delta^m_n & \to & X_n \\
+        & (x, \sigma) & \mapsto & x.
+    \end{matrix}
+    \]
+\end{itemize}
+In particular, $\operatorname{Fun}(X, Y)_0 = \operatorname{Hom}_{\mathbf{sSet}}(X, Y)$ (with $e_{X,0}(*) = \mathrm{id}_X$) and $\operatorname{Fun}(X, Y)_1 = \operatorname{Hom}_{\mathbf{sSet}}(X \times \Delta^1, Y)$ is the set of simplicial homotopies from $X$ to $Y$.
 \end{defi}
 
 
-
 \begin{rema}[The nerve of $\mathrm{Kan}$ in low degrees]\label{rmk:NKan}
-    Set $\mathcal S:=\mathrm N(\mathrm{Kan})$. A simplicial functor
-    $F\colon\mathfrak C[\Delta^n]\to\mathrm{Kan}$ consists of Kan complexes
+    Set $\mathcal S:=\mathrm N_{\Delta}(\mathrm{Kan})$. 
+    We want to study the 
+    simplicial nerve $N _\Delta $ for $Kan$ 
+    in the firsts $3$ degrees.
+    Thus, we want to study the simplicial set
+    \[
+    \operatorname{N}_{\Delta}(\operatorname{Kan})
+    \]
+    for $n $ is
+    \[
+    \operatorname{N}_{\Delta}(\operatorname{Kan})_n
+    =
+    \operatorname{Hom}_{\mathbf{Cat}_\Delta}\bigl(\mathfrak{C}[\Delta^n], \mathrm{Kan}\bigr)
+    \]
+    Thus, an element is a simplicial functor
+    $F\colon\mathfrak C[\Delta^n]\to\mathrm{Kan}$.
+    Such a functor consists of Kan complexes
     $X_0,\dots,X_n$ and simplicial maps
     \[
         F_{i,j}\colon\mathrm N(P_{i,j})\to\operatorname{Fun}(X_i,X_j)\qquad(i\le j),
     \]
-    with $F_{i,i}=\mathrm{id}_{X_i}$ and
+    with $F_{i,i} \circ e_i =e_{F(i)}$ and
     $F_{j,k}(T)\ast F_{i,j}(S)=F_{i,k}(S\cup T)$ (compatibility with composition).
     \begin{itemize}
         \item $n=0$: $\mathcal S_0=\operatorname{Ob}(\mathrm{Kan})$.
