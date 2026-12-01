@@ -115,25 +115,42 @@ Let $(\mathcal{C}, \otimes)$ be a monoidal category. A $\mathcal{C}$\textit{-enr
 \end{enumerate}
 \end{defi}
 It is clear that a $\mathcal C$-enriched category is also a category.
-\begin{defi}
-    A functor $F$ between two $\mathcal L$-enriched categories $\mathcal C $ and $\mathcal D$ is a functor (thought as functor between category) such that the map
+
+
+\begin{defi}[Enriched functor]
+Let $(\mathcal L,\otimes,\mathbf 1)$ be a monoidal category and let $\mathcal C$, $\mathcal D$ be
+$\mathcal L$-enriched categories, with composition maps $\circ$ and unit maps $e_X\colon\mathbf 1\to\mathrm{Map}(X,X)$.
+An \textit{$\mathcal L$-enriched functor} $F\colon\mathcal C\to\mathcal D$ consists of the following data:
+\begin{enumerate}
+    \item a function on objects $\mathrm{Ob}(\mathcal C)\to\mathrm{Ob}(\mathcal D)$, $X\mapsto F(X)$;
+    \item for every pair of objects $X,Y\in\mathcal C$, a morphism \emph{in $\mathcal L$}
     \[
-    \begin{matrix}
-        F_{X,Y} : & \mathrm{Hom}_{\mathcal C}(X,Y)
-        &
-        \to & 
-        \mathrm{Hom}_{\mathcal D}(F(X),F(Y))
-        \\
-        &
-        f & \mapsto & F_{X,Y}(f)
-    \end{matrix}
+        F_{X,Y}\colon \mathrm{Map}_{\mathcal C}(X,Y)\longrightarrow \mathrm{Map}_{\mathcal D}(F(X),F(Y)),
     \]
-    is a morphism in $\mathcal L$ in the sense that $F_{X,Y} \in \mathrm{Hom}_{\mathcal L}(\mathrm{Hom}_{\mathcal C}(X,Y)
-        ,
-        \mathrm{Hom}_{\mathcal D}(F(X),F(Y)))$
-\end{defi}
-\begin{defi}
-    A functor $F: \mathcal C \to \mathcal D$ is an equivalence of $\mathcal L$-enriched categories if it is an equivalence between categories and if the morphism $F_{X,Y}$ is an isomprhism in $\mathcal L$
+\end{enumerate}
+such that the following two conditions hold.
+\begin{itemize}
+    \item \emph{Compatibility with composition.} For all $X,Y,Z\in\mathcal C$ the diagram
+    \[
+    \begin{tikzcd}[column sep=huge]
+        \mathrm{Map}_{\mathcal C}(Y,Z)\otimes\mathrm{Map}_{\mathcal C}(X,Y)
+            \arrow[r,"\circ"] \arrow[d,"F_{Y,Z}\otimes F_{X,Y}"'] &
+        \mathrm{Map}_{\mathcal C}(X,Z) \arrow[d,"F_{X,Z}"] \\
+        \mathrm{Map}_{\mathcal D}(F(Y),F(Z))\otimes\mathrm{Map}_{\mathcal D}(F(X),F(Y))
+            \arrow[r,"\circ"'] &
+        \mathrm{Map}_{\mathcal D}(F(X),F(Z))
+    \end{tikzcd}
+    \]
+    commutes in $\mathcal L$.
+    \item \emph{Compatibility with units.} For every $X\in\mathcal C$ the diagram
+    \[
+    \begin{tikzcd}
+        & \mathbf 1 \arrow[dl,"e_X"'] \arrow[dr,"e_{F(X)}"] & \\
+        \mathrm{Map}_{\mathcal C}(X,X) \arrow[rr,"F_{X,X}"'] & & \mathrm{Map}_{\mathcal D}(F(X),F(X))
+    \end{tikzcd}
+    \]
+    commutes in $\mathcal L$.
+\end{itemize}
 \end{defi}
 
 \begin{defi}[\textit{Compactly generated}]

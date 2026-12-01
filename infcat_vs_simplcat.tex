@@ -1,3 +1,14 @@
+In this section we want to define a list of simplicial categories.
+
+\begin{defi}
+    A simplicial category is a category enriched over $\mathbf{sSet}$.
+    We will write $\mathbf{Cat}_\Delta$ for the category whose objects are simplicial categories
+    and whose morphisms are functors of simplicial categories.
+\end{defi}
+
+In order to do this
+we have to show that $\mathbf{sSet}$ is a monoidal category (\textcolor{red}{metti in appendice}).
+
 \begin{defi}
 Let $J$ be a finite nonempty linearly ordered set. The simplicial category $\mathfrak{C}[\Delta^J]$ is defined as follows:
 \begin{itemize}
@@ -6,71 +17,85 @@ Let $J$ be a finite nonempty linearly ordered set. The simplicial category $\mat
 \[
 \operatorname{Map}_{\mathfrak{C}[\Delta^J]}(i,j) = \begin{cases} \emptyset & \text{if } j < i \\ \mathrm{N}(P_{i,j}) & \text{if } i \le j. \end{cases}
 \]
-Here $P_{i,j}$ denotes 
-the category of partially ordered set 
-$\{I \subseteq [i,j]_J : \{i, j\} \subseteq I\}$, where  $[i,j]_j= \{ k \in J \, | \, i \leq k \leq j\}$.
+Here $P_{i,j}$ denotes
+the poset (viewed as a category, with arrows given by inclusion)
+$\{I \subseteq [i,j]_J : \{i, j\} \subseteq I\}$, where $[i,j]_J= \{ k \in J \, | \, i \leq k \leq j\}$.\footnote{Hence, an element of $\mathrm{N}(P_{i,j})_m$ is a chain of inclusions
+$I_0 \subseteq I_1 \subseteq \dots \subseteq I_m$ of elements of $P_{i,j}$ (a chain of length $m$, with $m+1$ terms).}
 \end{itemize}
 
 \begin{itemize}
-\item If $i_0 \le i_1 \le \dots \le i_n$, then the composition
-\[
-\operatorname{Map}_{\mathbf{C}[\Delta^J]}(i_0, i_1) \times \dots \times \operatorname{Map}_{\mathfrak{C}[\Delta^J]}(i_{n-1}, i_n) \to \operatorname{Map}_{\mathbf{C}[\Delta^J]}(i_0, i_n)
-\]
-is induced by the map of partially ordered sets
-\[
-P_{i_0, i_1} \times \dots \times P_{i_{n-1}, i_n} \to P_{i_0, i_n}
-\]
-\[
-(I_1, \dots, I_n) \mapsto I_1 \cup \dots \cup I_n.
-\]
+\item If $i_0 \le i_1 \le \dots \le i_n$, then for any $m \ge 0$ the composition
+\begin{align*}
+\operatorname{Map}_{\mathfrak{C}[\Delta^J]}(i_0, i_1)_m \times \dots \times \operatorname{Map}_{\mathfrak{C}[\Delta^J]}(i_{n-1}, i_n)_m
+&\to \operatorname{Map}_{\mathfrak{C}[\Delta^J]}(i_0, i_n)_m \\
+\bigl( (I_{(0,1)_0} \subseteq \dots \subseteq I_{(0,1)_m}), \dots, (I_{(n-1,n)_0} \subseteq \dots \subseteq I_{(n-1,n)_m}) \bigr)
+&\mapsto \bigl( (I_{(0,1)_0} \cup \dots \cup I_{(n-1,n)_0}) \subseteq \dots \\
+&\qquad \dots \subseteq (I_{(0,1)_m} \cup \dots \cup I_{(n-1,n)_m}) \bigr)
+\end{align*}
 \end{itemize}
 \end{defi}
+
 \begin{defi}
-Let $\mathcal C$ be a simplicial category. The simplicial nerve
-$N(\mathcal C)$ is the simplicial set described by the formula
-$$
-N(\mathcal C) 
-:= 
-Hom_{Cat\Delta}(\mathfrak C[\Delta^n],\mathcal C).
-$$
-\end{defi}
-\begin{rema}
-    If we consider the linearly ordered set $[n]$, we have that
-    $\operatorname{Ob}(\mathfrak C [\Delta^1])=\{0,1 \}$
-    and the map are
-    \[
-    \begin{cases}
-        \operatorname{Map}_{\mathbf{C}[\Delta^J]}(0,0)=\Delta^0
-        \\
-        \operatorname{Map}_{\mathbf{C}[\Delta^J]}(0,1)=\Delta^0
-        \\
-        \operatorname{Map}_{\mathbf{C}[\Delta^J]}(1,1)=\Delta^0
-        \\
-                \operatorname{Map}_{\mathbf{C}[\Delta^J]}(1,0)=\emptyset
-    \end{cases}
-    \]
-\end{rema}
-\begin{prop}
-Thus, using the Yoneda Lemma we have that
+Let $\mathcal C$ be a simplicial category. The \textit{simplicial nerve}
+$N_\Delta(\mathcal C)$ is the simplicial set defined, for any $n \geq 0$, by
 \[
-N(\mathcal{C})_1 \cong \mathrm{Hom}_{\mathbf{sSet}}(\Delta^1, N(\mathcal{C}))
-= \mathrm{Hom}_{\mathbf{Cat}_\Delta}(\mathfrak C[\Delta^1], \mathcal{C})
-\cong \coprod_{x, y \in \mathrm{Ob}(\mathcal{C})} \mathcal{C}(x, y)_0
+N_\Delta(\mathcal C)_n
+:=
+\operatorname{Hom}_{\mathbf{Cat}_\Delta}\bigl(\mathfrak C[\Delta^n],\mathcal C\bigr),
 \]
-\begin{proof}
-    The first bijection follows from
-    the Yoneda Lemma.
-    We only have to prove the seconf bijection.
-    In order to define a map $F: \mathfrak C[\Delta^1] \to \mathcal C$ we have to give:
+where $\mathfrak C[\Delta^n]:=\mathfrak C[\Delta^{[n]}]$. For $\alpha\colon[m]\to[n]$ in $\boldsymbol{\Delta}$,
+the induced map $N_\Delta(\mathcal C)_n \to N_\Delta(\mathcal C)_m$ is the precomposition with the simplicial functor
+$\mathfrak C[\Delta^m]\to\mathfrak C[\Delta^n]$ given by $\alpha$ on objects and, on mapping spaces, by
+\[
+N(P_{i,j}) \to N(P_{\alpha(i),\alpha(j)}), \qquad (I_0\subseteq\dots\subseteq I_k)\mapsto(\alpha(I_0)\subseteq\dots\subseteq\alpha(I_k)).
+\]
+\end{defi}
+
+The simplicial nerve has to be thought as a generalization
+of the nerve functor defined for ordinary categories.
+
+\begin{rema}
+    Let us consider the case $J=[1]=\{0,1\}$. Then $\operatorname{Ob}(\mathfrak C[\Delta^1])=\{0,1\}$ and,
+    since $P_{0,0}=\{\{0\}\}$, $P_{1,1}=\{\{1\}\}$ and $P_{0,1}=\{\{0,1\}\}$ are posets with a single element,
+    whose nerve is $\Delta^0$, we get
+    \[
+    \operatorname{Map}_{\mathfrak C[\Delta^1]}(0,0)=\Delta^0,\quad
+    \operatorname{Map}_{\mathfrak C[\Delta^1]}(0,1)=\Delta^0,\quad
+    \operatorname{Map}_{\mathfrak C[\Delta^1]}(1,1)=\Delta^0,\quad
+    \operatorname{Map}_{\mathfrak C[\Delta^1]}(1,0)=\emptyset.
+    \]
+    Moreover, the composition maps are forced, since all the nonempty mapping spaces are $\Delta^0$.
+    Hence $\mathfrak C[\Delta^1]$ is isomorphic, as a simplicial category, to the ordinary category $[1]=\{0\to1\}$
+    regarded as a simplicial category with discrete (i.e.\ constant) mapping spaces. In general, for any $n$, the
+    simplicial category $\mathfrak C[\Delta^n]$ has the same objects as the category $[n]$, but its mapping spaces
+    are not discrete (for instance, $\operatorname{Map}(0,2)=N(P_{0,2})\cong\Delta^1$), so $\mathfrak C[\Delta^n]\not\cong[n]$ if $n\geq 2$.
+\end{rema}
+
+\begin{prop}
+    For any simplicial category $\mathcal C$ we have
+    \[
+    N_\Delta(\mathcal C)_0 \cong \operatorname{Ob}(\mathcal C),
+    \qquad
+    N_\Delta(\mathcal C)_1 \cong \coprod_{x,y\in\operatorname{Ob}(\mathcal C)} \operatorname{Map}_{\mathcal C}(x,y)_0 .
+    \]
+    \begin{proof}
     \begin{itemize}
-        \item the immage for $0$ and $1$ in $\operatorname{Ob}(\mathcal C)$, let's say $F(0)=x$ and $F(1)=y$.
-        \item once fixed the immage for $0$ and $1$, we have to define also the maps between simplicial set on each Hom space:
-       \begin{itemize}
-            \item $F_{0,0}:$ \textcolor{red}{finisci, dovrebbe essere solo un conto}
-        \end{itemize}
+        \item[Caso $n=0$.] $\mathfrak C[\Delta^0]$ has a single object $0$ and $\operatorname{Map}(0,0)=N(P_{0,0})=\Delta^0$, so it is the terminal simplicial category.
+        A simplicial functor out of it is the choice of an object of $\mathcal C$ (the identity must go to the identity),
+        hence $N_\Delta(\mathcal C)_0\cong\operatorname{Ob}(\mathcal C)$.
+        \item[Caso $n=1$: dati di un funtore.] By the previous remark, a simplicial functor $F\colon\mathfrak C[\Delta^1]\to\mathcal C$
+        consists of two objects $x=F(0)$, $y=F(1)$ and simplicial maps
+        $F_{0,0}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(x,x)$,
+        $F_{0,1}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(x,y)$,
+        $F_{1,1}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(y,y)$.
+        \item[Caso $n=1$: vincoli.] The maps $F_{0,0}$ and $F_{1,1}$ must pick the identities of $x$ and $y$, so they are determined.
+        The map $F_{0,1}$ is, by Yoneda, the choice of a vertex of $\operatorname{Map}_{\mathcal C}(x,y)_0$.
+        Compatibility with composition imposes no further condition, because the only nontrivial composites involve identities.
+        \item[Conclusione.] The assignment $F\mapsto(x,y,F_{0,1})$ is therefore a bijection onto the stated coproduct.
     \end{itemize}
-\end{proof}
-\end{prop}
+    \end{proof}
+\end{prop}  
+
 
 \begin{defi}
     The \emph{simplicial category} $\mathrm{Kan}$ is defined as follows.
@@ -92,6 +117,9 @@ N(\mathcal{C})_1 \cong \mathrm{Hom}_{\mathbf{sSet}}(\Delta^1, N(\mathcal{C}))
     In particular $\operatorname{Fun}(X,Y)_0=\operatorname{Hom}_{\mathrm{sSet}}(X,Y)$ and
     $\operatorname{Fun}(X,Y)_1$ is the set of homotopies $X\times\Delta^1\to Y$.
 \end{defi}
+
+
+
 \begin{rema}[The nerve of $\mathrm{Kan}$ in low degrees]\label{rmk:NKan}
     Set $\mathcal S:=\mathrm N(\mathrm{Kan})$. A simplicial functor
     $F\colon\mathfrak C[\Delta^n]\to\mathrm{Kan}$ consists of Kan complexes
