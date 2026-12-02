@@ -102,6 +102,16 @@ $I_0 \subseteq I_1 \subseteq \dots \subseteq I_m$ of elements of $P_{i,j}$ (a ch
 &\mapsto \bigl( (I_{(0,1)_0} \cup \dots \cup I_{(n-1,n)_0}) \subseteq \dots \\
 &\qquad \dots \subseteq (I_{(0,1)_m} \cup \dots \cup I_{(n-1,n)_m}) \bigr)
 \end{align*}
+
+\item [Units] for any $i, m \in \mathbb N$, we define the map
+     \[
+     \begin{matrix}
+        e_i(m): & \Delta^0 _m& \to & \operatorname{Map}_{\mathfrak{C} [\Delta^n]}(i,i)_m=N(P_{i,i})_m
+        \\
+        & \star &  \mapsto & \{ i \} \subseteq \dots \subseteq \{i \} \text{ m volte }
+     \end{matrix}
+     \]
+
 \end{itemize}
 \end{defi}
 
@@ -262,7 +272,6 @@ The \emph{simplicial category} $\mathbf{Kan}$ is defined as follows:
     \end{matrix}
     \]
 \end{itemize}
-In particular, $\operatorname{Fun}(X, Y)_0 = \operatorname{Hom}_{\mathbf{sSet}}(X, Y)$ (with $e_{X,0}(*) = \mathrm{id}_X$) and $\operatorname{Fun}(X, Y)_1 = \operatorname{Hom}_{\mathbf{sSet}}(X \times \Delta^1, Y)$ is the set of simplicial homotopies from $X$ to $Y$.
 \end{defi}
 
 
@@ -275,7 +284,7 @@ In particular, $\operatorname{Fun}(X, Y)_0 = \operatorname{Hom}_{\mathbf{sSet}}(
     \[
     \operatorname{N}_{\Delta}(\operatorname{Kan})
     \]
-    for $n $ is
+    For an rbitrary $n \in \mathbb N$ it is
     \[
     \operatorname{N}_{\Delta}(\operatorname{Kan})_n
     =
@@ -283,14 +292,56 @@ In particular, $\operatorname{Fun}(X, Y)_0 = \operatorname{Hom}_{\mathbf{sSet}}(
     \]
     Thus, an element is a simplicial functor
     $F\colon\mathfrak C[\Delta^n]\to\mathrm{Kan}$.
-    Such a functor consists of Kan complexes
-    $X_0,\dots,X_n$ and simplicial maps
-    \[
-        F_{i,j}\colon\mathrm N(P_{i,j})\to\operatorname{Fun}(X_i,X_j)\qquad(i\le j),
-    \]
-    with $F_{i,i} \circ e_i =e_{F(i)}$ and
-    $F_{j,k}(T)\ast F_{i,j}(S)=F_{i,k}(S\cup T)$ (compatibility with composition).
+    Such a functor is of the datum of
     \begin{itemize}
+        
+        \item  map on object
+
+        \[
+        \begin{matrix}
+                F_{ob}: & Ob(\mathfrak{C}[\Delta^n])= [n] & \to & Ob(Kan)
+                \\
+                & i & \mapsto & F(i)
+        \end{matrix}
+        \]
+
+        \item  map on mapping spaces
+
+        \[
+        \begin{matrix}
+                F_{ob}: & N(P_{i,j})=Map_{\mathfrak{C}[\Delta^n]}(i,j)& \to & Map_{Kan}(i,j)=FUN(F(i),F(j))
+        \end{matrix}
+        \]
+    \end{itemize} 
+    such that the followung two diagrams commute
+    Per ogni $i \in [n]$, 
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+& \Delta^0 \arrow[dl, "e_i"'] \arrow[dr, "e_{F(i)}"] & \\
+\mathrm{N}(P_{i,i}) \arrow[rr, "F_{i,i}"'] & & \operatorname{Fun}(F(i), F(i))
+\end{tikzcd}
+\]
+Per ogni $i, j, k \in [n]$, il seguente quadrato commuta:
+\[
+\begin{tikzcd}[column sep=huge, row sep=large]
+\operatorname{Map}_{\mathfrak{C}[\Delta^n]}(j,k) \times \operatorname{Map}_{\mathfrak{C}[\Delta^n]}(i,j) \arrow[r, "\circ"] \arrow[d, "F_{j,k} \times F_{i,j}"'] & \operatorname{Map}_{\mathfrak{C}[\Delta^n]}(i,k) \arrow[d, "F_{i,k}"] \\
+\operatorname{Map}_{\mathrm{Kan}}(F(j), F(k)) \times \operatorname{Map}_{\mathrm{Kan}}(F(i), F(j)) \arrow[r, "\circ"'] & \operatorname{Map}_{\mathrm{Kan}}(F(i), F(k))
+\end{tikzcd}
+\]
+Explicitly, for any $m\in \mathbb N$ the commutativity of the diagrams can be written as
+\[
+pr_{F(i)}=(e_{F(i)}(m))(\star)=[(F_{i,i}(m))\circ e_i(m)](\star )=(F_{i,i}(m))(\{ i \} \subseteq \dots \subseteq \{ i\} \text{ m volte} )
+\]
+and for the composition
+\begin{align*}
+F_{j,k}^{(m)}(I_0 \le - \le I_m) * F_{i,j}^{(m)}(J_0 \le - \le J_m)
+&=
+\circ^{Kan}_m\big(F_{j,k}^{(m)}(I_0 \le - \le I_m), F_{i,j}^{(m)}(J_0 \le - \le J_m)\big) \\&
+=\circ^{Kan}_m\big[(F_{j,k} \times F_{i,j}){(m)}(I_0 \le - \le I_m, J_0 \le - \le J_m)\big] \\
+&= F_{j,k}^{(m)}\big[\circ^{\mathfrak C[\Delta^n]}_m(I_0 \le - \le I_m, J_0 \le - \le J_m)\big] \\
+&= F_{i,k}^{(m)}(I_0 \cup J_0 \le - \le I_m \cup J_m) \\
+\end{align*}
+        \begin{itemize}
         \item $n=0$: $\mathcal S_0=\operatorname{Ob}(\mathrm{Kan})$.
         \item $n=1$: since $P_{0,1}=\{\{0,1\}\}$, $\mathrm N(P_{0,1})=\Delta^0$, so $F$
         is a pair $X_0,X_1$ together with a vertex of $\operatorname{Fun}(X_0,X_1)$, i.e.\
