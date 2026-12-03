@@ -26,8 +26,7 @@
     \begin{itemize}
         \item We write $X_m := X([m])$, and for $\varphi\colon [m']\to[m]$ in $\boldsymbol{\Delta}$ we write $X(\varphi)\colon X_m\to X_{m'}$ for the induced map. If $\tau\colon X\to Y$ is a morphism of simplicial sets, we write $\tau_m:=\tau_{[m]}\colon X_m\to Y_m$ for its component, so that naturality reads $Y(\varphi)\circ\tau_m=\tau_{m'}\circ X(\varphi)$.
         \item If $J$ is a linearly ordered set, we let $\Delta^{J} \in \mathbf{sSet}$ denote the functor $\boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ given on objects by $[m] \mapsto \mathrm{Hom}_{\mathbf{LinOrd}}([m], J)$ and on morphisms by precomposition: it sends $\varphi \colon [m'] \to [m]$ to $g \mapsto g \circ \varphi$, where $\mathbf{LinOrd}$ is the category of linearly ordered sets and order-preserving maps. For each $n \geq 0$ we write $\Delta^{n}$ in place of $\Delta^{[n]}$, which coincides with the representable functor $\mathrm{Hom}_{\boldsymbol{\Delta}}({-}, [n])$. In particular $\Delta^n_m=\mathrm{Hom}_{\boldsymbol{\Delta}}([m],[n])$.
-        \item For $\varphi\colon[n]\to[m]$ in $\boldsymbol{\Delta}$ we write $\varphi\circ\cdot\colon\Delta^n\to\Delta^m$ for the morphism of simplicial sets given in each degree by $g\mapsto\varphi\circ g$. In particular, for the coface maps $d^i$ we set $\delta^i:=d^i\circ\cdot$.
-    \end{itemize}
+   \end{itemize}
 \end{nota}
 
 \begin{prop}
@@ -79,7 +78,7 @@ Thus, to define a morphism $\Delta^n \to \Delta^m$ between standard simplices, i
 \end{defi}
 
 \begin{rema}\label{rem:horn_subfunctor}
-    By construction, $\Lambda^n_j([m]) \subseteq \Delta^n([m])$ for every $m \geq 0$, and for every $\varphi$ in $\boldsymbol{\Delta}$, $\Lambda^n_j(\varphi)$ is the restriction of $\Delta^n(\varphi)$. Hence $\Lambda^n_j$ is a subfunctor of $\Delta^n$. We denote by $\lambda\colon\Lambda^n_j\hookrightarrow\Delta^n$ the inclusion.
+    By construction, $\Lambda^n_j([m]) \subseteq \Delta^n([m])$ for every $m \geq 0$, and for every $\varphi$ in $\boldsymbol{\Delta}$, $\Lambda^n_j(\varphi)$ is the restriction of $\Delta^n(\varphi)$. Hence $\Lambda^n_j$ is a subfunctor of $\Delta^n$.
 \end{rema}
 
 \begin{defi}[\textit{Boundary of the standard $n$-simplex}]
@@ -164,8 +163,25 @@ Let us compute these maps explicitly when $X = \Delta^n$. Since $\Delta^n_k = \m
     \end{aligned}
     \end{equation}
     \begin{proof}
-        Any monotone map $f \colon [m] \to [n]$ factors uniquely in $\mathbf{Set}$ as a surjection followed by an injection, $[m] \twoheadrightarrow f([m]) \hookrightarrow [n]$. Endowing the image $f([m]) \subseteq [n]$ with the induced linear order identifies it canonically with $[p]$ (where $p = |f([m])| - 1$) and makes both factors morphisms in $\boldsymbol{\Delta}$. If $[n] \setminus f([m]) = \{i_1 > i_2 > \dots > i_r\}$, then the inclusion $f([m]) \hookrightarrow [n]$ is precisely $d^{i_1} \circ \dots \circ d^{i_r}$. Similarly, if $\{j_1 < j_2 < \dots < j_t\}$ is the set of indices $j \in [m-1]$ where $f(j) = f(j+1)$, then the surjection $[m] \twoheadrightarrow f([m])$ is $s^{j_1} \circ \dots \circ s^{j_t}$.
-
+        Any monotone map $f \colon [m] \to [n]$ 
+        factors uniquely in $\mathbf{Set}$ as a surjection followed by an 
+        injection, $[m] \twoheadrightarrow f([m]) \hookrightarrow [n]$. 
+        Fizxing now $p = |f([m])| - 1$, we have a 
+        isomorphism $\varphi$ in $Set$ between $f([m])$ and $[p]$, 
+        such that preserve the order.
+        If $[n] \setminus f([m]) = \{i_1 > i_2 > \dots > i_r\}$, 
+        then the inclusion $f([m]) \hookrightarrow [n]$ can be written as 
+        precisely $d^{i_1} \circ \dots \circ d^{i_r} \circ \varphi$. 
+        Similarly, if $\{j_1 < j_2 < \dots < j_t\}$ 
+        is the set of indices $j \in [m-1]$ where 
+        $f(j) = f(j+1)$, then the surjection $[m] 
+        \twoheadrightarrow f([m])$ is $\varphi ^{-1} \circ s^{j_1} \circ \dots \circ s^{j_t}$.
+Hence we have that 
+\[
+f=\iota \circ \pi =  (d^{i_1} \circ \dots \circ d^{i_r} \circ \varphi) \circ (\varphi ^{-1} \circ s^{j_1} \circ \dots \circ s^{j_t})
+=
+d^{i_1} \circ \dots \circ d^{i_r}  \circ s^{j_1} \circ \dots \circ s^{j_t}
+\]
         For the identities in \eqref{eq:cosimplicial_relations}:
         \begin{itemize}
             \item For $i < j$, both $d^j d^i$ and $d^i d^{j-1}$ are the unique strictly increasing injection $[n-2] \to [n]$ whose image omits $\{i, j\}$; hence they are equal.
@@ -181,11 +197,27 @@ Let us compute these maps explicitly when $X = \Delta^n$. Since $\Delta^n_k = \m
     \end{proof}
 \end{prop}
 
+
+
 \subsection{Simplicial subsets, generated simplicial sets, and limits}
 
 \begin{defi}
     A simplicial set $Y$ is a \textit{simplicial subset} of a simplicial set $X$ if there is a monomorphism $j \colon Y \hookrightarrow X$ in $\mathbf{sSet}$.
 \end{defi}
+
+\begin{rema}[Limits, colimits, and products in $\mathbf{sSet}$]\label{rem:limits_colimits_sset}
+    In the functor category $\mathbf{sSet} = \mathbf{Fun}(\boldsymbol{\Delta}^{\mathrm{op}}, \mathbf{Set})$, all small limits and colimits exist and are computed degreewise in $\mathbf{Set}$. Explicitly, given any small diagram $F \colon \mathcal{I} \to \mathbf{sSet}$, its limit and colimit are defined in each degree $n \geq 0$ by
+    \[
+        \Bigl(\lim_{i \in \mathcal{I}} F(i)\Bigr)_n = \lim_{i \in \mathcal{I}} \bigl(F(i)_n\bigr), \qquad
+        \Bigl(\operatorname{colim}_{i \in \mathcal{I}} F(i)\Bigr)_n = \operatorname{colim}_{i \in \mathcal{I}} \bigl(F(i)_n\bigr),
+    \]
+    with structure maps induced degreewise via the universal properties in $\mathbf{Set}$. In particular:
+    \begin{itemize}
+        \item \emph{Products:} $(X \times Y)_n = X_n \times Y_n$, with $(X \times Y)(\varphi) = X(\varphi) \times Y(\varphi)$ (so that $d_i(x,y) = (d_i x, d_i y)$ and $s_i(x,y) = (s_i x, s_i y)$).
+        \item \emph{Terminal and initial objects:} The terminal simplicial set is $\Delta^0$, with $(\Delta^0)_n = \{\ast\}$ for all $n$, while the initial one is the empty simplicial set $\emptyset$.
+        \item \emph{Coproducts and quotients:} The coproduct $\bigsqcup_{i} X^{(i)}$ is given degreewise by the disjoint union, and the quotient $X / A$ by a simplicial subset $A \subseteq X$ is computed degreewise as $(X/A)_n = X_n / A_n$.
+    \end{itemize}
+\end{rema}
 
 \begin{prop}\label{prop:monomorphisms_sset}
     A morphism $j \colon Y \to X$ in $\mathbf{sSet}$ is a monomorphism if and only if $j_n \colon Y_n \to X_n$ is injective for every $n \geq 0$. Equivalently, up to canonical isomorphism, $Y$ is a simplicial subset of $X$ if and only if $Y_n \subseteq X_n$ for all $n \geq 0$ and for every $\varphi \colon [m] \to [n]$ in $\boldsymbol{\Delta}$, the map $X(\varphi) \colon X_n \to X_m$ restricts to $Y(\varphi) \colon Y_n \to Y_m$, i.e., $X(\varphi) \circ j_n = j_m \circ Y(\varphi)$.
@@ -202,19 +234,7 @@ Let us compute these maps explicitly when $X = \Delta^n$. Since $\Delta^n_k = \m
     \end{proof}
 \end{prop}
 
-\begin{rema}[Limits, colimits, and products in $\mathbf{sSet}$]\label{rem:limits_colimits_sset}
-    In the functor category $\mathbf{sSet} = \mathbf{Fun}(\boldsymbol{\Delta}^{\mathrm{op}}, \mathbf{Set})$, all small limits and colimits exist and are computed degreewise in $\mathbf{Set}$. Explicitly, given any small diagram $F \colon \mathcal{I} \to \mathbf{sSet}$, its limit and colimit are defined in each degree $n \geq 0$ by
-    \[
-        \Bigl(\lim_{i \in \mathcal{I}} F(i)\Bigr)_n = \lim_{i \in \mathcal{I}} \bigl(F(i)_n\bigr), \qquad
-        \Bigl(\operatorname{colim}_{i \in \mathcal{I}} F(i)\Bigr)_n = \operatorname{colim}_{i \in \mathcal{I}} \bigl(F(i)_n\bigr),
-    \]
-    with structure maps induced degreewise via the universal properties in $\mathbf{Set}$. In particular:
-    \begin{itemize}
-        \item \emph{Products:} $(X \times Y)_n = X_n \times Y_n$, with $(X \times Y)(\varphi) = X(\varphi) \times Y(\varphi)$ (so that $d_i(x,y) = (d_i x, d_i y)$ and $s_i(x,y) = (s_i x, s_i y)$).
-        \item \emph{Terminal and initial objects:} The terminal simplicial set is $\Delta^0$, with $(\Delta^0)_n = \{\ast\}$ for all $n$, while the initial one is the empty simplicial set $\emptyset$.
-        \item \emph{Coproducts and quotients:} The coproduct $\bigsqcup_{i} X^{(i)}$ is given degreewise by the disjoint union, and the quotient $X / A$ by a simplicial subset $A \subseteq X$ is computed degreewise as $(X/A)_n = X_n / A_n$.
-    \end{itemize}
-\end{rema}
+
 
 \begin{defi}\label{def:generated_sset}
     Let $X$ be a simplicial set and let $\{Y_n\}_{n \geq 0}$ be a family of subsets $Y_n \subseteq X_n$. The \textit{simplicial subset generated} by $\{Y_n\}_{n \geq 0}$ is the smallest simplicial subset $S \subseteq X$ containing $Y_n$ in each degree $n$; explicitly,
@@ -272,9 +292,21 @@ Finally, we record an equivalent algebraic formulation of simplicial sets in ter
     \end{proof}
 \end{prop}
 
+
+
 \begin{rema}
     Equivalently, Proposition~\ref{prop:simplicial_set_algebraic} means that a family of subsets $\{Y_n\}_{n \geq 0}$ with $Y_n \subseteq X_n$ forms a simplicial subset $Y \subseteq X$ if and only if it is closed under all face maps $d_i$ and degeneracy maps $s_i$. In particular, the simplicial subset generated by $\{Y_n\}_{n \geq 0}$ is the smallest family of subsets of $\{X_n\}_{n \geq 0}$ containing $\{Y_n\}$ and closed under all $d_i$ and $s_i$.
 \end{rema}
+
+Using the simplicial identities,
+we can show that a morphism of simplicial sets is determined by its values on non-degenerate simplices:
+\begin{prop}
+    Two morphims of simplicial sets
+    are eual if and only if they are equal on non degenerate simplices.
+    \begin{proof}
+        
+    \end{proof}
+\end{prop}
 
 Using the notion of generated simplicial subsets, we characterize the faces and horns of $\Delta^n$ as simplicial subsets:
 
@@ -295,7 +327,9 @@ Using the notion of generated simplicial subsets, we characterize the faces and 
         A monotone map $p \colon [m] \to [n]$ misses $a$ if and only if it factors through the injection $d^a$ (whose image is $[n]\setminus\{a\}$), i.e.\ $p = d^a \circ \overline{p} = \Delta^n(\overline{p})(d^a)$ for some $\overline{p} \colon [m] \to [n-1]$. By Proposition~\ref{prop:simplex_faces}, this holds if and only if $p \in (\partial_a \Delta^n)_m$. Taking the union over $a \neq j$ gives $(\Lambda^n_j)_m = \bigcup_{a \neq j} (\partial_a \Delta^n)_m$, which by Definition~\ref{def:generated_sset} is the simplicial subset generated by $\{d^a \mid a \neq j\}$.
     \end{proof}
 \end{prop}
-
+We now introduce some morphisms of simplicial sets that will be useful in the next section.
+and using the remark \ref{rem:horn_subfunctor},
+the definition of the inclusion of the horn in teh simplex
 
 \begin{defi}[\textit{Inclusione del corno e mappe $\delta^a$}]\label{defi:lambda_delta}
     Siano $n \geq 1$ e $0 \leq j \leq n$.
