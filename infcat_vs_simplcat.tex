@@ -177,34 +177,6 @@ of the nerve functor defined for ordinary categories.
     (for instance, $\operatorname{Map}(0,2)=N(P_{0,2})\cong\Delta^1$).
 \end{rema}
 
-\begin{prop}
-    For any simplicial category $\mathcal C$ we have
-    \[
-    N_\Delta(\mathcal C)_0 \cong \operatorname{Ob}(\mathcal C),
-    \qquad
-    N_\Delta(\mathcal C)_1 \cong \coprod_{x,y\in\operatorname{Ob}(\mathcal C)} \operatorname{Map}_{\mathcal C}(x,y)_0 .
-    \]
-    \begin{proof}
-    \begin{itemize}
-        \item[Caso $n=0$.] $\mathfrak C[\Delta^0]$ has a single object $0$ and $\operatorname{Map}(0,0)=N(P_{0,0})\cong\Delta^0$.
-        A simplicial functor out of it is the choice of an object of $\mathcal C$ (the identity must go to the identity),
-        hence $N_\Delta(\mathcal C)_0\cong\operatorname{Ob}(\mathcal C)$.
-        \item[Caso $n=1$: dati di un funtore.] 
-        By the previous remark, a simplicial functor 
-        $F\colon\mathfrak C[\Delta^1]\to\mathcal C$
-        consists of two objects $x=F(0)$, $y=F(1)$ 
-        and maps of simplicial sets
-        $F_{0,0}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(x,x)$,
-        $F_{0,1}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(x,y)$,
-        $F_{1,1}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(y,y)$
-        that are compatible with the compositions and the identity.
-        \item[Caso $n=1$: vincoli.] The maps $F_{0,0}$ and $F_{1,1}$ must pick the identities of $x$ and $y$, so they are determined.
-        The map $F_{0,1}$ is, by Yoneda, the choice of a vertex of $\operatorname{Map}_{\mathcal C}(x,y)_0$.
-        Compatibility with composition imposes no further condition, because the only nontrivial composites involve identities.
-        \item[Conclusione.] The assignment $F\mapsto(x,y,F_{0,1})$ is therefore a bijection onto the stated coproduct.
-    \end{itemize}
-    \end{proof}
-\end{prop}  
 
 
 \begin{defi}
@@ -261,115 +233,194 @@ The \emph{simplicial category} $\mathbf{Kan}$ is defined as follows:
     \[
     \begin{matrix}
         e_{X,m} \colon & \Delta^0_m & \to & \operatorname{Fun}(X, X)_m = \operatorname{Hom}_{\mathbf{sSet}}(X \times \Delta^m, X) \\
-        & * & \mapsto & \mathrm{pr}_X,
+        & * & \mapsto & \mathrm{pr}_X^{(m)},
     \end{matrix}
     \]
-    where the projection $\mathrm{pr}_X \colon X \times \Delta^m \to X$ is defined in each degree $n \in \mathbb{N}$ by
+    where the projection $\mathrm{pr}_X^{(m)} \colon X \times \Delta^m \to X$ is defined in each degree $n \in \mathbb{N}$ by
     \[
     \begin{matrix}
-        (\mathrm{pr}_X)_n \colon & X_n \times \Delta^m_n & \to & X_n \\
+        (\mathrm{pr}_X^{(m)})_n \colon & X_n \times \Delta^m_n & \to & X_n \\
         & (x, \sigma) & \mapsto & x.
     \end{matrix}
     \]
 \end{itemize}
 \end{defi}
-
-
+\begin{nota}
+In order to
+use a more compact notation, for
+a morphisms of simplicial set $F$
+we will write $F^{(m)}$ instead of $F(m)$.
+\end{nota}
 \begin{rema}[The nerve of $\mathrm{Kan}$ in low degrees]\label{rmk:NKan}
-    Set $\mathcal S:=\mathrm N_{\Delta}(\mathrm{Kan})$. 
-    We want to study the 
-    simplicial nerve $N _\Delta $ for $Kan$ 
-    in the firsts $3$ degrees.
-    Thus, we want to study the simplicial set
+    Set $\mathcal{S} := \operatorname{N}_{\Delta}(\mathrm{Kan})$. We want to study the simplicial nerve $\operatorname{N}_{\Delta}$ for $\mathrm{Kan}$ in the first $3$ degrees. Thus, we consider the simplicial set
     \[
-    \operatorname{N}_{\Delta}(\operatorname{Kan})
+    \operatorname{N}_{\Delta}(\mathrm{Kan}).
     \]
-    For an rbitrary $n \in \mathbb N$ it is
+    For an arbitrary $n \in \mathbb{N}$, we have
     \[
-    \operatorname{N}_{\Delta}(\operatorname{Kan})_n
+    \operatorname{N}_{\Delta}(\mathrm{Kan})_n
     =
-    \operatorname{Hom}_{\mathbf{Cat}_\Delta}\bigl(\mathfrak{C}[\Delta^n], \mathrm{Kan}\bigr)
+    \operatorname{Hom}_{\mathbf{Cat}_\Delta}\bigl(\mathfrak{C}[\Delta^n], \mathrm{Kan}\bigr).
     \]
-    Thus, an element is a simplicial functor
-    $F\colon\mathfrak C[\Delta^n]\to\mathrm{Kan}$.
-    Such a functor is of the datum of
+    Hence, an $n$-simplex is a simplicial functor $F \colon \mathfrak{C}[\Delta^n] \to \mathrm{Kan}$. Such a functor consists of the following data:
     \begin{itemize}
-        
-        \item  map on object
-
+        \item a map on objects
         \[
         \begin{matrix}
-                F_{ob}: & Ob(\mathfrak{C}[\Delta^n])= [n] & \to & Ob(Kan)
-                \\
-                & i & \mapsto & F(i)
+            F_{\mathrm{ob}} \colon & \operatorname{Ob}\bigl(\mathfrak{C}[\Delta^n]\bigr) = [n] & \longrightarrow & \operatorname{Ob}(\mathrm{Kan}) \\
+            & i & \longmapsto & F(i)
         \end{matrix}
         \]
-
-        \item  map on mapping spaces
-
+        \item maps on mapping spaces for all $i,j \in [n]$
         \[
-        \begin{matrix}
-                F_{ob}: & N(P_{i,j})=Map_{\mathfrak{C}[\Delta^n]}(i,j)& \to & Map_{Kan}(i,j)=FUN(F(i),F(j))
-        \end{matrix}
+        F_{i,j} \colon \operatorname{N}(P_{i,j}) = \operatorname{Map}_{\mathfrak{C}[\Delta^n]}(i,j) \longrightarrow \operatorname{Map}_{\mathrm{Kan}}\bigl(F(i),F(j)\bigr) = \operatorname{Fun}\bigl(F(i),F(j)\bigr)
         \]
-    \end{itemize} 
-    such that the followung two diagrams commute
-    Per ogni $i \in [n]$, 
-\[
-\begin{tikzcd}[column sep=large, row sep=large]
-& \Delta^0 \arrow[dl, "e_i"'] \arrow[dr, "e_{F(i)}"] & \\
-\mathrm{N}(P_{i,i}) \arrow[rr, "F_{i,i}"'] & & \operatorname{Fun}(F(i), F(i))
-\end{tikzcd}
-\]
-Per ogni $i, j, k \in [n]$, il seguente quadrato commuta:
-\[
-\begin{tikzcd}[column sep=huge, row sep=large]
-\operatorname{Map}_{\mathfrak{C}[\Delta^n]}(j,k) \times \operatorname{Map}_{\mathfrak{C}[\Delta^n]}(i,j) \arrow[r, "\circ"] \arrow[d, "F_{j,k} \times F_{i,j}"'] & \operatorname{Map}_{\mathfrak{C}[\Delta^n]}(i,k) \arrow[d, "F_{i,k}"] \\
-\operatorname{Map}_{\mathrm{Kan}}(F(j), F(k)) \times \operatorname{Map}_{\mathrm{Kan}}(F(i), F(j)) \arrow[r, "\circ"'] & \operatorname{Map}_{\mathrm{Kan}}(F(i), F(k))
-\end{tikzcd}
-\]
-Explicitly, for any $m\in \mathbb N$ the commutativity of the diagrams can be written as
-\[
-pr_{F(i)}=(e_{F(i)}(m))(\star)=[(F_{i,i}(m))\circ e_i(m)](\star )=(F_{i,i}(m))(\{ i \} \subseteq \dots \subseteq \{ i\} \text{ m volte} )
-\]
-and for the composition
-\begin{align*}
-F_{j,k}^{(m)}(I_0 \le - \le I_m) * F_{i,j}^{(m)}(J_0 \le - \le J_m)
-&=
-\circ^{Kan}_m\big(F_{j,k}^{(m)}(I_0 \le - \le I_m), F_{i,j}^{(m)}(J_0 \le - \le J_m)\big) \\&
-=\circ^{Kan}_m\big[(F_{j,k} \times F_{i,j}){(m)}(I_0 \le - \le I_m, J_0 \le - \le J_m)\big] \\
-&= F_{j,k}^{(m)}\big[\circ^{\mathfrak C[\Delta^n]}_m(I_0 \le - \le I_m, J_0 \le - \le J_m)\big] \\
-&= F_{i,k}^{(m)}(I_0 \cup J_0 \le - \le I_m \cup J_m) \\
-\end{align*}
-        \begin{itemize}
-        \item $n=0$: $\mathcal S_0=\operatorname{Ob}(\mathrm{Kan})$.
-        \item $n=1$: since $P_{0,1}=\{\{0,1\}\}$, $\mathrm N(P_{0,1})=\Delta^0$, so $F$
-        is a pair $X_0,X_1$ together with a vertex of $\operatorname{Fun}(X_0,X_1)$, i.e.\
-        a map $f\colon X_0\to X_1$. Hence the $1$-simplices of $\mathcal S$ from
-        $X$ to $Y$ are $\operatorname{Fun}(X,Y)_0=\operatorname{Hom}_{\mathrm{sSet}}(X,Y)$.
-        \item $n=2$: $F$ consists of maps $f_{01}\colon X_0\to X_1$,
-        $f_{12}\colon X_1\to X_2$, $f_{02}\colon X_0\to X_2$ and an edge of
-        $\operatorname{Fun}(X_0,X_2)$, since $P_{0,2}=\{\{0,2\}\subset\{0,1,2\}\}$ and
-        $\mathrm N(P_{0,2})=\Delta^1$. By compatibility, $\{0,2\}\mapsto f_{02}$ and
-        $\{0,1,2\}\mapsto f_{12}\circ f_{01}$, so the edge is a homotopy
-        $f_{02}\simeq f_{12}\circ f_{01}$ (a homotopy
-        $X_0\times\Delta^1\to X_2$). With this orientation of $P_{0,2}$ the edge
-        goes from $f_{02}$ to $f_{12}\circ f_{01}$.
     \end{itemize}
-    Consequently, in $\mathrm h\mathcal S$ two maps $f,g\colon X\to Y$ are identified
-    iff they are connected by a homotopy, and
-    $\operatorname{Hom}_{\mathrm h\mathcal S}(X,Y)=\pi_0\operatorname{Fun}(X,Y)$.
+    such that the following two diagrams commute:
+    \begin{enumerate}
+        \item For every $i \in [n]$,
+        \[
+        \begin{tikzcd}[column sep=large, row sep=large]
+        & \Delta^0 \arrow[dl, "e_i"'] \arrow[dr, "e_{F(i)}"] & \\
+        \operatorname{N}(P_{i,i}) \arrow[rr, "F_{i,i}"'] & & \operatorname{Fun}\bigl(F(i), F(i)\bigr)
+        \end{tikzcd}
+        \]
+        \item For every $i, j, k \in [n]$,
+        \[
+        \begin{tikzcd}[column sep=huge, row sep=large]
+        \operatorname{Map}_{\mathfrak{C}[\Delta^n]}(j,k) \times \operatorname{Map}_{\mathfrak{C}[\Delta^n]}(i,j) \arrow[r, "\circ^{\mathfrak C[\Delta^n]}"] \arrow[d, "F_{j,k} \times F_{i,j}"'] & \operatorname{Map}_{\mathfrak{C}[\Delta^n]}(i,k) \arrow[d, "F_{i,k}"] \\
+        \operatorname{Map}_{\mathrm{Kan}}\bigl(F(j), F(k)\bigr) \times \operatorname{Map}_{\mathrm{Kan}}\bigl(F(i), F(j)\bigr) \arrow[r, "\circ^{\mathrm{Kan}}"'] & \operatorname{Map}_{\mathrm{Kan}}\bigl(F(i), F(k)\bigr)
+        \end{tikzcd}
+        \]
+    \end{enumerate}
+
+    Explicitly, for any $m \in \mathbb{N}$, the commutativity of the first diagram (compatibility with identities) can be written as
+    \[
+    \mathrm{pr}_{F(i)}^{(m)} = \bigl(e_{F(i)}^{(m)}\bigr)(\star) = \bigl[F_{i,i}^{(m)} \circ e_i^{(m)}\bigr](\star) = F_{i,i}^{(m)}\bigl(\underbrace{\{i\} \subseteq \dots \subseteq \{i\}}_{m\text{ times}}\bigr),
+    \]
+    while the commutativity of the second diagram (compatibility with composition) translates to
+    \begin{align*}
+    F_{j,k}^{(m)}(I_0 \subseteq \dots \subseteq I_m) * F_{i,j}^{(m)}(J_0 \subseteq \dots \subseteq J_m)
+    &= \circ^{\mathrm{Kan}}_m\bigl(F_{j,k}^{(m)}(I_0 \subseteq \dots \subseteq I_m),\, F_{i,j}^{(m)}(J_0 \subseteq \dots \subseteq J_m)\bigr) \\
+    &= \circ^{\mathrm{Kan}}_m\bigl[(F_{j,k} \times F_{i,j})^{(m)}(I_0 \subseteq \dots \subseteq I_m,\, J_0 \subseteq \dots \subseteq J_m)\bigr] \\
+    &= F_{i,k}^{(m)}\bigl[\circ^{\mathfrak{C}[\Delta^n]}_m(I_0 \subseteq \dots \subseteq I_m,\, J_0 \subseteq \dots \subseteq J_m)\bigr] \\
+    &= F_{i,k}^{(m)}(I_0 \cup J_0 \subseteq \dots \subseteq I_m \cup J_m).
+    \end{align*}
+
+    Let us now analyze the low degrees:
+    \begin{itemize}
+        \item {Degree $n=0$:} We have
+        \[
+        \operatorname{N}_\Delta(\mathrm{Kan})_0 = \operatorname{Hom}_{\mathbf{Cat}_\Delta}\bigl(\mathfrak{C}[\Delta^0], \mathrm{Kan}\bigr).
+        \]
+        Let $F \in \operatorname{N}_\Delta(\mathrm{Kan})_0$. Since $\operatorname{Ob}\bigl(\mathfrak{C}[\Delta^0]\bigr) = \{0\}$, the map on objects is determined by a single choice:
+        \begin{align*}
+        F_{\mathrm{ob}} \colon \{0\} &\longrightarrow \operatorname{Ob}(\mathrm{Kan}) \\
+        0 &\longmapsto F(0).
+        \end{align*}
+        Since $0$ is the unique object, we only need to define, for every $m \in \mathbb{N}$, the map on mapping spaces
+        \begin{align*}
+        F_{0,0}^{(m)} \colon \operatorname{N}(P_{0,0})_m = \operatorname{Map}_{\mathfrak{C}[\Delta^0]}(0,0)_m &\longrightarrow \operatorname{Map}_{\mathrm{Kan}}\bigl(F(0),F(0)\bigr)_m = \operatorname{Fun}\bigl(F(0), F(0)\bigr)_m \\
+        \bigl(\{0\} \subseteq \dots \subseteq \{0\}\bigr) &\longmapsto F_{0,0}^{(m)}\bigl(\{0\} \subseteq \dots \subseteq \{0\}\bigr).
+        \end{align*}
+        By the identity compatibility condition, for every $m \in \mathbb{N}$ this map is forced to be the projection:
+        \[
+        F_{0,0}^{(m)}\bigl(\{0\} \subseteq \dots \subseteq \{0\}\bigr) = \mathrm{pr}_{F(0)}^{(m)}.
+        \]
+        That is, for every $k \in \mathbb{N}$,
+        \begin{align*}
+        F_{0,0}^{(m)}\bigl(\{0\} \subseteq \dots \subseteq \{0\}\bigr)_k = \mathrm{pr}_{F(0), k}^{(m)} \colon F(0)_k \times \Delta^m_k &\longrightarrow F(0)_k \\
+        (x, t) &\longmapsto x.
+        \end{align*}
+        We must check that this assignment is compatible with composition, i.e., for every $k \in \mathbb{N}$, we need
+        \[
+        \eta := \Bigl[ F_{0,0}^{(m)}\bigl(\{0\} \subseteq \dots \subseteq \{0\}\bigr) * F_{0,0}^{(m)}\bigl(\{0\} \subseteq \dots \subseteq \{0\}\bigr) \Bigr]_k = F_{0,0}^{(m)}\bigl(\{0\} \subseteq \dots \subseteq \{0\}\bigr)_k.
+        \]
+        Explicitly, evaluating $\eta$ at $(x, t) \in F(0)_k \times \Delta^m_k$ gives
+        \[
+        \eta(x, t) = F_{0,0}^{(m)}\bigl(\{0\} \subseteq \dots \subseteq \{0\}\bigr)_k \Bigl( F_{0,0}^{(m)}\bigl(\{0\} \subseteq \dots \subseteq \{0\}\bigr)_k (x, t),\, t \Bigr) = \mathrm{pr}_{F(0),k}^{(m)}(x, t) = x,
+        \]
+        which coincides with $F_{0,0}^{(m)}\bigl(\{0\} \subseteq \dots \subseteq \{0\}\bigr)_k(x, t) = x$. 
+
+        Thus, composition is automatically compatible and there is no freedom in choosing $F_{0,0}$; a $0$-simplex $F$ is uniquely determined by the choice of the Kan complex $F(0)$. Consequently,
+        \[
+        \operatorname{N}_\Delta(\mathrm{Kan})_0 \cong \operatorname{Ob}(\mathrm{Kan}).
+        \]
+
+        \item {Degree $n=1$:} We have
+        \[
+        \operatorname{N}_\Delta(\mathrm{Kan})_1 = \operatorname{Hom}_{\mathbf{Cat}_\Delta}\bigl(\mathfrak{C}[\Delta^1], \mathrm{Kan}\bigr).
+        \]
+        Let $F \in \operatorname{N}_\Delta(\mathrm{Kan})_1$. The map on objects is given by choosing two Kan complexes:
+        \begin{align*}
+        F_{\mathrm{ob}} \colon \{0, 1\} &\longrightarrow \operatorname{Ob}(\mathrm{Kan}) \\
+        0 &\longmapsto F(0), \\
+        1 &\longmapsto F(1).
+        \end{align*}
+        Since $\operatorname{Map}_{\mathfrak{C}[\Delta^1]}(1, 0) = \emptyset$, there is no map to specify from $1$ to $0$. Moreover, as in degree $0$, the maps $F_{0,0}$ and $F_{1,1}$ on endomorphism spaces are uniquely forced by the identity compatibility condition to be the projections $\mathrm{pr}_{F(0)}^{(m)}$ and $\mathrm{pr}_{F(1)}^{(m)}$.
+        
+        Thus, the only non-trivial datum on mapping spaces is the simplicial map
+        \[
+        F_{0,1} \colon \operatorname{N}(P_{0,1}) = \operatorname{Map}_{\mathfrak{C}[\Delta^1]}(0, 1) \longrightarrow \operatorname{Map}_{\mathrm{Kan}}\bigl(F(0), F(1)\bigr) = \operatorname{Fun}\bigl(F(0), F(1)\bigr).
+        \]
+        Since $P_{0,1} = \{\{0, 1\}\}$ has a single element, its nerve is isomorphic to the terminal simplicial set:
+        \[
+        \operatorname{N}(P_{0,1}) \cong \Delta^0.
+        \]
+        By the Yoneda lemma, specifying the simplicial map $F_{0,1}$ is equivalent to picking a $0$-simplex of $\operatorname{Fun}\bigl(F(0), F(1)\bigr)$, i.e., a morphism of simplicial sets:
+        \begin{align*}
+        \operatorname{Hom}_{\mathbf{sSet}}\bigl(\operatorname{N}(P_{0,1}),\, \operatorname{Fun}(F(0), F(1))\bigr)
+        &\cong \operatorname{Hom}_{\mathbf{sSet}}\bigl(\Delta^0,\, \operatorname{Fun}(F(0), F(1))\bigr) \\
+        &\cong \operatorname{Fun}\bigl(F(0), F(1)\bigr)_0 \\
+        &= \operatorname{Hom}_{\mathbf{sSet}}\bigl(F(0) \times \Delta^0,\, F(1)\bigr) \\
+        &\cong \operatorname{Hom}_{\mathbf{sSet}}\bigl(F(0),\, F(1)\bigr).
+        \end{align*}
+        Since composition with the identity maps $F_{0,0}$ and $F_{1,1}$ is automatically compatible with $F_{0,1}$, there are no further conditions to check. Therefore, a $1$-simplex $F \in \operatorname{N}_\Delta(\mathrm{Kan})_1$ is uniquely determined by a pair of Kan complexes $(X_0, X_1) = \bigl(F(0), F(1)\bigr)$ and a simplicial map $T \colon X_0 \to X_1$, yielding a bijection
+        \[
+        \operatorname{N}_\Delta(\mathrm{Kan})_1 \cong \coprod_{X_0, X_1 \in \operatorname{Ob}(\mathrm{Kan})} \operatorname{Hom}_{\mathbf{sSet}}(X_0, X_1).
+        \]
+    \end{itemize}
 \end{rema}
+
+More in general,
+the previous result hold for an arbitrary
+simplicial category:
+
+\begin{prop}
+    For any simplicial category $\mathcal C$ we have
+    \[
+    N_\Delta(\mathcal C)_0 \cong \operatorname{Ob}(\mathcal C),
+    \qquad
+    N_\Delta(\mathcal C)_1 \cong \coprod_{x,y\in\operatorname{Ob}(\mathcal C)} \operatorname{Map}_{\mathcal C}(x,y)_0 .
+    \]
+    \begin{proof}
+    \begin{itemize}
+        \item[Caso $n=0$.] $\mathfrak C[\Delta^0]$ has a single object $0$ and $\operatorname{Map}(0,0)=N(P_{0,0})\cong\Delta^0$.
+        A simplicial functor out of it is the choice of an object of $\mathcal C$ (the identity must go to the identity),
+        hence $N_\Delta(\mathcal C)_0\cong\operatorname{Ob}(\mathcal C)$.
+        \item[Caso $n=1$: dati di un funtore.] 
+        By the previous remark, a simplicial functor 
+        $F\colon\mathfrak C[\Delta^1]\to\mathcal C$
+        consists of two objects $x=F(0)$, $y=F(1)$ 
+        and maps of simplicial sets
+        $F_{0,0}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(x,x)$,
+        $F_{0,1}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(x,y)$,
+        $F_{1,1}\colon\Delta^0\to\operatorname{Map}_{\mathcal C}(y,y)$
+        that are compatible with the compositions and the identity.
+        \item[Caso $n=1$: vincoli.] The maps $F_{0,0}$ and $F_{1,1}$ must pick the identities of $x$ and $y$, so they are determined.
+        The map $F_{0,1}$ is, by Yoneda, the choice of a vertex of $\operatorname{Map}_{\mathcal C}(x,y)_0$.
+        Compatibility with composition imposes no further condition, because the only nontrivial composites involve identities.
+        \item[Conclusione.] The assignment $F\mapsto(x,y,F_{0,1})$ is therefore a bijection onto the stated coproduct.
+    \end{itemize}
+    \end{proof}
+\end{prop}  
 \begin{prop}
     The simplicial set
     $\mathbf S$ is an
     $\infty$-category.
-    \begin{proof}
-        See
-        Lurie Higher Topoi 
-        Remark 1.2.16.2.
-    \end{proof}
 \end{prop}
+\textcolor{red}{scrivi che forma hanno i due simplessi
+per capire come agiusce la relazione sugli uni simplessi nella def dopo}
 \begin{defi}[Homotopic $\infty$-category of spaces]
     The catgory 
     of 
