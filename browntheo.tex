@@ -236,16 +236,14 @@ QUESTI sono lemmi che sono mostrati dentro la dimostrazione.
         $Hom_{hC}(S_\alpha, C) \to Hom_{hC}(S_\alpha, C')$
         is an isomorphism, for every index $\alpha$. Then $f$ is an
         equivalence in $C$.
-    \begin{proof}
-    If we suppose that     
-    the map $f$ induces an isomorphism $\phi_X : Map_C(X,C) \to Map_C(X,C')$,
-    then \\
-            To prove (*), it will suﬃce to show that for every object $X \in\mathcal C$, 
-            the map $f$ induces a homotopy
-equivalence $\phi_X : Map_C(X,C) \to Map_C(X,C')$.
-        \textcolor{red}{mostra che data l'equivalenza sopra allora si ha l'isomorfismo della tesi}.
-    Let $\mathcal C'$ the full sub-$\infty$-category of $\mathcal C$ spanned by
-    $\{ X \in \mathcal C_0\, | \, \phi_X \text{ is an equivalence}  \}$.
+\end{lemm}
+IDEA DIMOSTRAZIONE
+\begin{proof}
+  If we prove that $f$ induces an isomorphism 
+  $[\phi_X]:Map(X,C) \to Map(X,C')$ in $\mathcal H$
+  then we have the thesis. 
+   Let $\mathcal C'$ the full sub-$\infty$-category of $\mathcal C$ spanned by
+    $\{ X \in \mathcal C_0\, | \, [\phi_X] \text{ is an isomorphism}  \}$.
     We wish to prove that $\mathcal C = \mathcal C'$.
     Since $\mathcal C'$ is \textcolor{red}{stable under colimits} and 
     from $(iii)$ we have that
@@ -253,22 +251,51 @@ equivalence $\phi_X : Map_C(X,C) \to Map_C(X,C')$.
     $S_\alpha \in \mathcal C_0'$ we have that $\mathcal C =\mathcal C'$.
     Using the previous lemmas and the fact that
     $S_\alpha$ are cogroup objects and that
-    the functors preserve the cogroup objects, we have that
+    the functors preserve the group objects, we have that
     we have that $Map_C(S_\alpha,C)$
-    and $Map_C(S_\alpha,C')$ are cogroup objects in $\mathcal H$.
+    and $Map_C(S_\alpha,C')$ are group objects in $\mathcal H$.
     Thi means that
-    $\phi_{S_\alpha}:Map_C(S_\alpha,C)\to Map_C(S_\alpha,C')$
-    is a map between group objects.
-    Since $Sing$ and $|\cdot|$ are adjoint functors,
-    we have that $\phi_{s_\alpha}$ is
-    an equivalnce if and only if
-    the induced map $\pi_n(Map_C(S_\alpha,C), x) \to \pi_n(Map_C(S_\alpha,C'),y)$
-    is isomorphism for any $n\geq 0$ ($x$ and $y$ are the neutral elements of the reosctevely groups).
-    For $n=0$ is easy since we have that $\pi_0(Map_C(S_\alpha,C), x)=Map_{h\mathcal C}(S_\alpha,C)$ and
-    it suffices to use the hypothesy.
-    \end{proof}
-\end{lemm}
-
+    $[\phi_{S_\alpha}]:Map_C(S_\alpha,C)\to Map_C(S_\alpha,C')$
+    is a map between group objects, hence a group homomorphism.
+    Recall that $\mathrm{Map}(S_\alpha,C)$ and $\mathrm{Map}(S_\alpha,C')$ are
+Kan complexes, and that a map of Kan complexes is an isomorphism in
+$\mathcal H$ if and only if it induces a bijection on $\pi_0$ and
+isomorphisms on $\pi_n$ for all $n\ge 1$ and all base points
+(Whitehead's theorem for Kan complexes, see e.g.\ Goerss--Jardine, Ch.~I).
+Hence $[\phi_{S_\alpha}]$ is an isomorphism in $\mathcal H$ if and only if
+\[
+  (\phi_{S_\alpha})_*\colon \pi_n(\mathrm{Map}(S_\alpha,C),x)\to
+  \pi_n(\mathrm{Map}(S_\alpha,C'),\phi_{S_\alpha}(x))
+\]
+is an isomorphism for all $n\ge 1$ and all $x$, and a bijection for $n=0$.
+    Hence we have to prove that, for any $n\geq 1$
+    and $x$ base point, the homomorphism
+    \[
+    \begin{matrix}
+      \phi_{S_\alpha}*: 
+    \pi_n(|Map(S_\alpha,C)|, x)
+    \to
+    \pi_n(|Map(S_\alpha,C')|, F(x))
+    \end{matrix}
+    \]
+is an isomorphism (and for $n=0$ we have the bijection).
+Since $Map(S_\alpha,C)$ and $C'$ are group objects,
+it suffices to prove the argument only for $x = e$ neutral element of the group.
+Moreover, since $\mathrm{Map}(S_\alpha,C)$ is a group object in $\mathcal H$,
+we have a natural identification
+\[
+  \pi_n(|\mathrm{Map}(S_\alpha,C)|,e)\;\cong\;
+  \pi_0\,\Omega^n|\mathrm{Map}(S_\alpha,C)|\;\cong\;
+  \pi_0\,\mathrm{Map}(\Sigma^n S_\alpha,C),
+\]
+and similarly for $C'$, compatibly with $\phi_*$. Since $\Sigma^n S_\alpha$
+is again one of the generators (or lies in the subcategory they generate,
+where the claim is already known), the map
+$\pi_n(\phi_{S_\alpha})$ is identified with
+$\pi_0\mathrm{Map}(\Sigma^nS_\alpha,C)\to\pi_0\mathrm{Map}(\Sigma^nS_\alpha,C')$,
+which is a bijection by hypothesis. Hence it suffices to show the bijection
+for $n=0$, which is exactly the hypothesis on $f$.
+\end{proof}
 
 
 

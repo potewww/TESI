@@ -461,34 +461,16 @@ per capire come agiusce la relazione sugli uni simplessi nella def dopo}
     \]
 \end{rema}
 \begin{rema}
-    Let's suppose twe have $f:C \to C'$ a morphism in an $\infty$-category $\mathcal C $.
-    And an object $X \in \mathcal C_0$. We celarly have a map
-    \[
-    \begin{matrix}
-        ({\phi_X})_0: & \operatorname{Map}_{\mathcal{C}}(X,C)_0 & \to & \operatorname{Map}_{\mathcal{C}}(X,C')_0
-        \\
-        & \alpha & \mapsto & f \circ \alpha 
-    \end{matrix}
-    \]
-    In higher degrees $n > 0$, an element $\sigma \in \operatorname{Map}^L_{\mathcal{C}}(X,C)_n$ is an $(n+1)$-simplex ending at the vertex $C$. Post-composing with $f$ amounts to solving an inner horn-filling problem in $\mathcal{C}$ to find an $(n+2)$-simplex $\Sigma$ that contains $\sigma$ and $f$ as adjacent faces. The appropriate face $d_{n+1}(\Sigma)$ is an $(n+1)$-simplex bypassing $C$ and ending at $C'$, yielding an element in $\operatorname{Map}^L_{\mathcal{C}}(X,C')_n$.
-    Once can prove that $ \operatorname{Map}_{\mathcal{C}}(X,C)$ is an object in $\mathcal H$ (indeed, it is a Kan complex !! \textcolor{red}{PROVA!}).
-    This homotopy-coherent composition ensures that $f$ induces a well-defined morphism in the homotopy category of spaces $\mathcal{H}$:
-    \[
-        \phi_X: \operatorname{Map}_{\mathcal{C}}(X,C) \longrightarrow \operatorname{Map}_{\mathcal{C}}(X,C')
-    \]
-\end{rema}
-\begin{rema}
-    For every object $Z \in \mathcal{C}_0$, there exists a well-defined contravariant functor between ordinary categories:
-    \begin{align*}
-        \operatorname{Map}_{\mathcal{C}}(- , Z) : (\mathrm{h}\mathcal{C})^{\mathrm{op}} &\longrightarrow \mathcal{H} \\
-        X &\longmapsto \operatorname{Map}_{\mathcal{C}}(X , Z) \\
-        (\alpha : X \to Y) &\longmapsto \left( \alpha^* : \operatorname{Map}_{\mathcal{C}}(Y , Z) \to \operatorname{Map}_{\mathcal{C}}(X , Z) \right),
-    \end{align*}
-    where $\alpha^*$ is the homotopy class of maps induced by pre-composition with a representative of $\alpha$ (which is independent of the choice of representative up to homotopy, and hence defines a unique morphism in $\mathcal{H}$).
+    \textcolor{red}{fallo}
+Let $f \colon C \to C'$ be a morphism in an $\infty$-category $\mathcal{C}$, and let $X \in \mathcal{C}_0$ be an object. Post-composition with $f$ induces a map of mapping spaces
+\[
+\phi_X \colon \operatorname{Map}_{\mathcal{C}}(X, C) \longrightarrow \operatorname{Map}_{\mathcal{C}}(X, C').
+\]
+More precisely, $\phi_X$ can be constructed by choosing a section of the trivial Kan fibration $\operatorname{Fun}(\Delta^2, \mathcal{C}) \times_{\operatorname{Fun}(\Delta^{\{1,2\}}, \mathcal{C})} \{f\} \to \operatorname{Map}_{\mathcal{C}}(X, C)$ (given by restricting along $\Delta^{\{0,1\}}$) and composing with the restriction along $\Delta^{\{0,2\}}$. Although this map in $\mathrm{sSet}$ depends on the choice of section, it determines a unique, well-defined morphism in the homotopy category $\mathcal{H}$.
 
-    Moreover, a morphism $f : C \to C'$ in $\mathcal{C}$ induces a natural transformation of functors
-    \[
-        \phi : \operatorname{Map}_{\mathcal{C}}(-, C) \Longrightarrow \operatorname{Map}_{\mathcal{C}}(-, C'),
-    \]
-    whose component at each $X \in \mathrm{h}\mathcal{C}$ is the morphism $\phi_X = f_* : \operatorname{Map}_{\mathcal{C}}(X, C) \to \operatorname{Map}_{\mathcal{C}}(X, C')$ given by post-composition with $f$.
+Applying the functor $\pi_0 \colon \mathcal{H} \to \mathrm{Set}$ and using the canonical identification $\pi_0 \operatorname{Map}_{\mathcal{C}}(X, Y) \cong \operatorname{Hom}_{h\mathcal{C}}(X, Y)$, we obtain a well-defined map of sets
+\[
+\pi_0(\phi_X) \colon \operatorname{Hom}_{h\mathcal{C}}(X, C) \longrightarrow \operatorname{Hom}_{h\mathcal{C}}(X, C')
+\]
+given explicitly by $[\alpha] \mapsto [f \circ \alpha]$ for every homotopy class $[\alpha] \in \operatorname{Hom}_{h\mathcal{C}}(X, C)$. In particular, if $f$ is an isomorphism in $h\mathcal{C}$, then $\pi_0(\phi_X)$ is a bijection for every $X \in \mathcal{C}_0$.
 \end{rema}

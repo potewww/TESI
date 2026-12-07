@@ -1,7 +1,9 @@
+\subsection{Ordinary categories}
 
-\subsection{Ordanary cateogry}
 \begin{defi}
-Let $\mathcal{C}$ be an ordinary category and $X \in \mathcal{C}$ an object. The \emph{overcategory} $\mathcal{C}_{/X}$ is defined as follows: the objects of $\mathcal{C}_{/X}$ are morphisms $Y \to X$ in $\mathcal{C}$ having target $X$. Morphisms are given by commutative triangles
+Let $\mathcal{C}$ be an ordinary category and $X \in \mathcal{C}$ an object.
+The \emph{overcategory} $\mathcal{C}_{/X}$ is defined as follows: the objects of $\mathcal{C}_{/X}$ are
+morphisms $Y \to X$ in $\mathcal{C}$ with target $X$. Morphisms are given by commutative triangles
 \[
 \begin{tikzcd}
 Y \arrow[rr] \arrow[rd] & & Z \arrow[ld] \\
@@ -9,60 +11,107 @@ Y \arrow[rr] \arrow[rd] & & Z \arrow[ld] \\
 \end{tikzcd}
 \]
 and composition is defined in the obvious way.
+
+Dually, the \emph{undercategory} $\mathcal{C}_{X/}$ has as objects the morphisms $X \to Y$ in $\mathcal{C}$
+with source $X$, and as morphisms the commutative triangles
+\[
+\begin{tikzcd}
+& X \arrow[ld] \arrow[rd] & \\
+Y \arrow[rr] & & Z
+\end{tikzcd}
+\]
+\end{defi}
+
+In order to rephrase these definitions in a way that generalizes to
+$\infty$-categories, we need the join of two categories.
+
+\begin{defi}
+Let $\mathcal{C}$ and $\mathcal{C}'$ be ordinary categories. The \emph{join}
+$\mathcal{C} \star \mathcal{C}'$ is the category with
+\[
+\operatorname{Ob}(\mathcal{C}\star\mathcal{C}')=\operatorname{Ob}(\mathcal{C})\sqcup\operatorname{Ob}(\mathcal{C}'),
+\]
+and morphisms
+\[
+\operatorname{Hom}_{\mathcal{C}\star\mathcal{C}'}(a,b)=
+\begin{cases}
+\operatorname{Hom}_{\mathcal{C}}(a,b) & a,b\in\mathcal{C},\\
+\operatorname{Hom}_{\mathcal{C}'}(a,b) & a,b\in\mathcal{C}',\\
+\{*\} & a\in\mathcal{C},\ b\in\mathcal{C}',\\
+\emptyset & a\in\mathcal{C}',\ b\in\mathcal{C},
+\end{cases}
+\]
+with the obvious composition. In other words, we add exactly one arrow from every object of
+$\mathcal{C}$ to every object of $\mathcal{C}'$, and none in the opposite direction.
 \end{defi}
 
 \begin{rema}
-    We can rephrase the previous definition in the
-    following way.
-    Given an object $X \in Ob(C)$, we can build a functor
-    $x:[0]\to C$ such that maps $0 \mapsto X$.
-    In this sense we can define also
-    \[
-    Hom_x(C' \star [0], C)
-    \]
-    as the functors $f:C' \star [0] \to C$
-    such that the restriction on $[0]$
-    is the functor $x$.\textcolor{red}{CHE VUOL DIRE IN QUESTO CASO RESTRIZIONE}
-    \\
-    \textcolor{red}{Deifnisci lo star per categorie ordinarie}
+Both $\mathcal{C}$ and $\mathcal{C}'$ are full subcategories of $\mathcal{C}\star\mathcal{C}'$.
+Given an object $X \in \mathcal{C}$, it determines a functor $x:[0]\to\mathcal{C}$ with $0\mapsto X$.
+For a category $\mathcal{C}'$ we write
+\[
+\operatorname{Hom}_x(\mathcal{C}'\star[0],\mathcal{C})
+\]
+for the set of functors $F:\mathcal{C}'\star[0]\to\mathcal{C}$ whose \emph{restriction}
+to the full subcategory $[0]\subseteq\mathcal{C}'\star[0]$, i.e.\ the composite
+$[0]\hookrightarrow\mathcal{C}'\star[0]\xrightarrow{F}\mathcal{C}$, is $x$. Equivalently, $F(\ast)=X$,
+where $\ast$ is the added object. Similarly we define $\operatorname{Hom}_x([0]\star\mathcal{C}',\mathcal{C})$.
 \end{rema}
 
 \begin{prop}
-    For ay category $C$  and $C'$, and for any object $X$ in $C$,
-    holds
-    \[
-    Hom(C', C_{/X})
-    \cong
-       Hom_x(C' \star [0], C)
-    \]
+For any categories $\mathcal{C}$ and $\mathcal{C}'$, and any object $X \in \mathcal{C}$, we have natural bijections
+\[
+\operatorname{Hom}(\mathcal{C}', \mathcal{C}_{/X})
+\cong
+\operatorname{Hom}_x(\mathcal{C}' \star [0], \mathcal{C}),
+\qquad
+\operatorname{Hom}(\mathcal{C}', \mathcal{C}_{X/})
+\cong
+\operatorname{Hom}_x([0] \star \mathcal{C}', \mathcal{C}).
+\]
 \end{prop}
 
+\begin{proof}
+We prove the first one; the second is dual.
+A functor $F:\mathcal{C}'\star[0]\to\mathcal{C}$ with $F(\ast)=X$ consists of a functor
+$G=F|_{\mathcal{C}'}:\mathcal{C}'\to\mathcal{C}$ together with, for each $y\in\mathcal{C}'$, the
+morphism $F(y\to\ast):G(y)\to X$, and functoriality of $F$ says exactly that for every $u:y\to y'$
+in $\mathcal{C}'$ we have $F(y'\to\ast)\circ G(u)=F(y\to\ast)$. This is the datum of a functor
+$\mathcal{C}'\to\mathcal{C}_{/X}$, sending $y$ to $(G(y)\to X)$ and $u$ to $G(u)$ (a morphism of
+$\mathcal{C}_{/X}$ because the triangle commutes). The construction is clearly invertible.
+\end{proof}
 
-\subsection{The Construction}
-In order to give this definition of limit
-we have to generalize these previous
-definitions in the case of $\infty$-categories.
 
+\subsection{The join of simplicial sets and the slice $\infty$-categories}
+In order to define limits and colimits in an $\infty$-category, we generalize
+the previous constructions to simplicial sets.
 
 \begin{defi}
-If $S$ and $S'$ are simplicial sets, then the simplicial set $S \star S'$ is defined as follows: for each nonempty finite linearly ordered set $J$, we set
+If $S$ and $S'$ are simplicial sets, the simplicial set $S \star S'$ is defined as follows: for each nonempty finite linearly ordered set $J$, we set
 \[
-(S \star S')(J) = \coprod_{J = I \cup I'} S(I) \times S'(I'),
+(S \star S')(J) = \coprod_{J = I \sqcup I'} S(I) \times S'(I'),
 \]
-where the union is taken over all decompositions of $J$ into disjoint subsets $I$ and $I'$, satisfying $i < i'$ for all $i \in I$, $i' \in I'$. Here we allow the possibility that either $I$ or $I'$ is empty, in which case we agree to the convention that $S(\emptyset) = S'(\emptyset) = *$.
+where the coproduct is taken over all decompositions of $J$ into disjoint subsets $I$ and $I'$ such that $i < i'$ for all $i \in I$, $i' \in I'$. Here we allow either $I$ or $I'$ to be empty, with the convention $S(\emptyset) = S'(\emptyset) = *$.
 
-More concretely, we have
+More concretely,
 \[
-(S \star S')_n = S_n \cup S'_n \cup \bigcup_{i+j=n-1} S_i \times S'_j.
+(S \star S')_n = S_n \sqcup S'_n \sqcup \coprod_{i+j=n-1} S_i \times S'_j.
 \]
 \end{defi}
+
+\begin{rema}
+For ordinary categories, $\operatorname{N}(\mathcal{C}\star\mathcal{C}')\cong\operatorname{N}(\mathcal{C})\star\operatorname{N}(\mathcal{C}')$,
+so this is the natural extension of the previous definition. Moreover $S$ and $S'$ are subcomplexes of $S\star S'$,
+and the functor $(-)\star S'$ (resp.\ $S\star(-)$) preserves colimits, since colimits in $\mathrm{Set}$ commute with
+coproducts and with products by a fixed set.
+\end{rema}
 
 \begin{prop}[Joyal]
 If $S$ and $S'$ are $\infty$-categories, then $S \star S'$ is an $\infty$-category.
 \end{prop}
 
 \begin{proof}
-Let $p : \Lambda^n_i \to S \star S'$ be a map, with $0 < i < n$. If $p$ carries $\Lambda^n_i$ entirely into $S \subseteq S \star S'$ or into $S' \subseteq S \star S'$, then we deduce the existence of an extension of $p$ to $\Delta^n$ using the assumption that $S$ and $S'$ are $\infty$-categories. Otherwise, we may suppose that $p$ carries the vertices $\{0, \dots, j\}$ into $S$, and the vertices $\{j+1, \dots, n\}$ into $S'$. We may now restrict $p$ to obtain maps
+Let $p : \Lambda^n_i \to S \star S'$ be a map, with $0 < i < n$. If $p$ carries $\Lambda^n_i$ entirely into $S \subseteq S \star S'$ or into $S' \subseteq S \star S'$, then $p$ extends to $\Delta^n$ because $S$ and $S'$ are $\infty$-categories. Otherwise, since the vertices of $S$ precede those of $S'$ in the join, we may suppose that $p$ carries the vertices $\{0, \dots, j\}$ into $S$ and $\{j+1, \dots, n\}$ into $S'$. Restricting $p$ we obtain maps
 \[
 \Delta^{\{0,\dots,j\}} \to S,
 \qquad
@@ -71,78 +120,103 @@ Let $p : \Lambda^n_i \to S \star S'$ be a map, with $0 < i < n$. If $p$ carries 
 which together determine a map $\Delta^n \to S \star S'$ extending $p$.
 \end{proof}
 
-
-\begin{prop}
-Let $S$ and $K$ be simplicial sets, and $p : K \to S$ an arbitrary map. There exists a simplicial set $S_{/p}$ with the following universal property:
+\begin{prop}\label{prop:slice}
+Let $S$ and $K$ be simplicial sets, and $p : K \to S$ a map. There exist simplicial sets $S_{/p}$ and $S_{p/}$ with the following universal properties: for every simplicial set $Y$,
 \[
-\mathrm{Hom}_{\mathrm{Set}_\Delta}(Y, S_{/p}) = \mathrm{Hom}_p(Y \star K, S),
+\operatorname{Hom}_{\mathrm{sSet}}(Y, S_{/p}) \cong \operatorname{Hom}_p(Y \star K, S),
+\qquad
+\operatorname{Hom}_{\mathrm{sSet}}(Y, S_{p/}) \cong \operatorname{Hom}_p(K \star Y, S),
 \]
-where the subscript on the right hand side indicates that we consider only those morphisms $f : Y \star K \to S$ such that $f|_K = p$.
+where the subscript $p$ means that we consider only the morphisms $f$ whose restriction to $K$ is $p$.
 \end{prop}
 
-
 \begin{proof}
-One defines $(S_{/p})_n$ to be $\mathrm{Hom}_p(\Delta^n \star K, S)$. The universal property holds by definition when $Y$ is a simplex. It holds in general because both sides are compatible with the formation of colimits in $Y$.
+We treat $S_{/p}$. Define $(S_{/p})_n = \operatorname{Hom}_p(\Delta^n \star K, S)$, with simplicial structure induced by the maps $\Delta^m\star K\to\Delta^n\star K$ coming from $[m]\to[n]$.
+The universal property holds by definition when $Y=\Delta^n$ (by the Yoneda lemma). It holds for every $Y$ because $Y$ is a colimit of simplices, and both sides turn colimits in $Y$ into limits: the left one by definition of colimit, the right one because $(-)\star K$ preserves colimits. The case $S_{p/}$ is identical.
 \end{proof}
 
-We can deduce the form of the simplicial set $S_{/p}$.
-Indeed, if the property is universal,
-should also holds for $Y=\Delta^n$ for any $n\in \mathbb N$.
-Using the Yoneda lemma, this means that
+\begin{rema}
+By the Yoneda lemma, the universal property forces
 \[
-(S_{/p})_n
-\cong
-Hom_{Set_{\Delta}}(Y ,S_{/p})
-\cong
-Hom_p(\Delta^n \star K , S)
+(S_{/p})_n \cong \operatorname{Hom}_{\mathrm{sSet}}(\Delta^n,S_{/p}) \cong \operatorname{Hom}_p(\Delta^n \star K, S),
 \]
+and this is how $S_{/p}$ was constructed. In particular the vertices of $S_{/p}$ are the maps $\Delta^0\star K\to S$ extending $p$, i.e.\ the \emph{cones} over $p$, and the vertices of $S_{p/}$ are the \emph{cocones}.
+\end{rema}
 
 \begin{rema}
-Let $p : K \to S$ be as in the previous proposition. If $S$ is an $\infty$-category, we will refer to $S_{/p}$ as an \emph{overcategory} of $S$ or as the \emph{$\infty$-category of objects of $S$ over $p$}. The following result guarantees that the operation of passing to overcategories is well-behaved:
+If $S$ is an $\infty$-category, we call $S_{/p}$ the \emph{overcategory} of $S$ (or the \emph{$\infty$-category of objects of $S$ over $p$}), and $S_{p/}$ the \emph{undercategory}. For $K=\Delta^0$ and $p$ the vertex $X$, we recover the construction of the previous subsection for the nerve of an ordinary category. The following result guarantees that these constructions are well-behaved (see Lurie, \emph{Higher Topos Theory}, \S 1.2.9):
 \end{rema}
 
 \begin{prop}
-Let $p : K \to \mathcal{C}$ be a map of simplicial sets and suppose that $\mathcal{C}$ is an $\infty$-category. Then $\mathcal{C}_{/p}$ is an $\infty$-category. Moreover, if $q : \mathcal{C} \to \mathcal{C}'$ is a categorical equivalence of $\infty$-categories, then the induced map $\mathcal{C}_{/p} \to \mathcal{C}'_{/qp}$ is a categorical equivalence as well.
+Let $p : K \to \mathcal{C}$ be a map of simplicial sets with $\mathcal{C}$ an $\infty$-category. Then $\mathcal{C}_{/p}$ and $\mathcal{C}_{p/}$ are $\infty$-categories. Moreover, if $q : \mathcal{C} \to \mathcal{C}'$ is a categorical equivalence of $\infty$-categories, then the induced maps $\mathcal{C}_{/p} \to \mathcal{C}'_{/qp}$ and $\mathcal{C}_{p/} \to \mathcal{C}'_{qp/}$ are categorical equivalences.
 \end{prop}
+
+
+\subsection{Contractible spaces, initial objects and limits}
+
 \begin{defi}
-    An object $x \in C_0$ is an initial (final) object for
-    an $\infty$-cat if for any $y \in C_0$
-    the mapping space
-    $Map_C(x,y)$ (risp $Map_C(y,x)$) is contraible.
+A simplicial set $M$ is \emph{contractible} if the unique map $M \to \Delta^0$ is a weak homotopy equivalence, i.e.\ if the geometric realization $|M| \to |\Delta^0|$ is a weak homotopy equivalence of topological spaces.
 \end{defi}
-A space $M$ is contraible if the unique map
-$f:M \to \Delta^0$ is a weak homotpy equivalence between 
-simplicial sets, which means that
-the map induced by the geometric realization functor
-$|f|: |M| \to |\Delta^0|$
-is a weak homotopy equivalence
-in the topological sense.
-We can see also another definition for final objects:
+
 \begin{defi}
-    An object $x \in C_0$
-    is \textit{final} for an $\infty$-category $C$ if
-    it is final in the category $hC$.
+Let $\mathcal{C}$ be an $\infty$-category. An object $x \in \mathcal{C}_0$ is \emph{initial} (resp.\ \emph{final}) if for every $y \in \mathcal{C}_0$ the mapping space $\operatorname{Map}_{\mathcal{C}}(x,y)$ (resp.\ $\operatorname{Map}_{\mathcal{C}}(y,x)$) is contractible.
 \end{defi}
+
+\begin{rema}
+If $x$ is initial (resp.\ final) in $\mathcal{C}$, then it is initial (resp.\ final) in the homotopy category $h\mathcal{C}$, since $\pi_0$ of a contractible space is a point. The converse is false in general: if $\mathcal{C}=\operatorname{Sing}(S^2)$, then $h\mathcal{C}$ is equivalent to the point, so every object is final in $h\mathcal{C}$, but $\operatorname{Map}_{\mathcal{C}}(y,x)\simeq\Omega S^2$ is not contractible.
+\end{rema}
+
 \begin{defi}
-    Let $C$ be an $\infty$-category and let
-    $p: K \to C$
-be an arbitrary map of simplicial sets. 
-A colimit for $p$ is an initial object of
-$C_{p/}$, and a limit for $p$ is a final object of 
-$C_{/p}$.
+Let $\mathcal{C}$ be an $\infty$-category and $p: K \to \mathcal{C}$ a map of simplicial sets. A \emph{colimit} of $p$ is an initial object of $\mathcal{C}_{p/}$, and a \emph{limit} of $p$ is a final object of $\mathcal{C}_{/p}$.
 \end{defi}
-Now we want to compute a limit with this new definition.
-If we consider a discrete $\infty$-cat $K$
-we recover the definition of product. Let's comput the limit
-in the case of
-$K_0=\{c_1, c_2\}$
-and
-$K_i=\{*\}$ for any $i >0$ 
-(the $i$-simplices are alle degenreate).
+
+\begin{defi}
+A simplicial set $K$ is \emph{discrete} if every simplex of positive dimension
+is degenerate. Equivalently, $K$ is the \emph{constant} simplicial set on a set $A$:
+\[
+K_n = A \quad \text{for all } n\ge 0,
+\]
+with all face and degeneracy maps equal to $\operatorname{id}_A$. In this case
+$K=\coprod_{a\in A}\Delta^0$, and $K=\operatorname{N}(I)$ where $I$ is the discrete
+category (only identity morphisms) with set of objects $A$.
+\end{defi}
 
 
 
+\begin{rema}
+Unwinding the definitions, a limit of $p$ is a cone $\Delta^0\star K\to\mathcal{C}$ extending $p$ which is universal among all cones, and a colimit is a universal cocone $K\star\Delta^0\to\mathcal{C}$. The \emph{limit object} (resp.\ colimit object) is the image of the cone point under the projection $\mathcal{C}_{/p}\to\mathcal{C}$ (resp.\ $\mathcal{C}_{p/}\to\mathcal{C}$).
+If $K$ is the discrete simplicial set on a set of vertices, we recover the notions of product (for limits) and coproduct (for colimits).
+We now compute a limit in the case where $K$ has two vertices and all higher simplices are degenerate: we expect to find the product.
+\end{rema}
 
+\begin{defi}
+Let $\mathcal{C}$ be an $\infty$-category and $p:K\to\mathcal{C}$ a map of simplicial sets.
+The inclusion $\Delta^n\hookrightarrow\Delta^n\star K$ induces, by restriction, a map
+\[
+\pi\colon(\mathcal{C}_{/p})_n=\operatorname{Hom}_p(\Delta^n\star K,\mathcal{C})
+\longrightarrow\operatorname{Hom}(\Delta^n,\mathcal{C})=\mathcal{C}_n,
+\]
+which is compatible with faces and degeneracies, hence is a map of simplicial sets
+$\pi\colon\mathcal{C}_{/p}\to\mathcal{C}$ (and is a morphism of $\infty$-categories).
+If $f\in(\mathcal{C}_{/p})_0$ is a limit of $p$, i.e.\ a final object of $\mathcal{C}_{/p}$,
+the \emph{limit object} of $p$ is the vertex
+\[
+\lim p := \pi(f)=f|_{\Delta^0}\in\mathcal{C}_0,
+\]
+that is, the image of the cone point $v\in\Delta^0\subseteq\Delta^0\star K$.
+Dually, the \emph{colimit object} is the image of the cone point under
+$\mathcal{C}_{p/}\to\mathcal{C}$ of a colimit $f\in(\mathcal{C}_{p/})_0$.
+\end{defi}
+
+\begin{rema}
+The vertex $f$ is a whole cone, i.e.\ the object $\lim p$ together with the morphisms
+$f(v,k):\lim p\to p(k)$ and all the higher coherences; the limit object only remembers
+the apex. Since final objects of $\mathcal{C}_{/p}$ are unique up to equivalence
+(the full subcategory they span is contractible) and $\pi$ preserves equivalences,
+$\lim p$ is well defined up to equivalence in $\mathcal{C}$. This is the sense in which
+one speaks of ``the'' limit as an object of $\mathcal{C}$. In the example below,
+$\lim p=f(v)=P$.
+\end{rema}
 \subsection{A former example}
 Let's consider the $\infty$-category
 $C = \operatorname{N}(\mathcal C)$ where
@@ -347,3 +421,4 @@ are degenerate, which is what we had assumed. The unique vertex is $f$.
     $f_0(v)=P$, which means that
     $\lim p=P= c_1\prod c_2$.
 \end{rema}
+
