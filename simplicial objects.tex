@@ -25,7 +25,10 @@
     Let $X, Y$ be simplicial sets.
     \begin{itemize}
         \item We write $X_m := X([m])$, and for $\varphi\colon [m']\to[m]$ in $\boldsymbol{\Delta}$ we write $X(\varphi)\colon X_m\to X_{m'}$ for the induced map. If $\tau\colon X\to Y$ is a morphism of simplicial sets, we write $\tau_m:=\tau_{[m]}\colon X_m\to Y_m$ for its component, so that naturality reads $Y(\varphi)\circ\tau_m=\tau_{m'}\circ X(\varphi)$.
-        \item If $J$ is a linearly ordered set, we let $\Delta^{J} \in \mathbf{sSet}$ denote the functor $\boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ given on objects by $[m] \mapsto \mathrm{Hom}_{\mathbf{LinOrd}}([m], J)$ and on morphisms by precomposition: it sends $\varphi \colon [m'] \to [m]$ to $g \mapsto g \circ \varphi$, where $\mathbf{LinOrd}$ is the category of linearly ordered sets and order-preserving maps. For each $n \geq 0$ we write $\Delta^{n}$ in place of $\Delta^{[n]}$, which coincides with the representable functor $\mathrm{Hom}_{\boldsymbol{\Delta}}({-}, [n])$. In particular $\Delta^n_m=\mathrm{Hom}_{\boldsymbol{\Delta}}([m],[n])$.
+        \item If $[n]$ is a linearly ordered set, we let $\Delta^{[n]} \in \mathbf{sSet}$ denote the functor $\boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ given on objects by $[m] \mapsto \mathrm{Hom}_{\mathbf{\Delta}}([m], [n])$ 
+        and on morphisms by precomposition: it sends $\varphi \colon [m'] \to [m]$ to $g \mapsto g \circ \varphi$.
+        For each $n \geq 0$ we write $\Delta^{n}$ in place of $\Delta^{[n]}$, 
+        in particular we can write $\Delta^n_m=\mathrm{Hom}_{\boldsymbol{\Delta}}([m],[n])$.
    \end{itemize}
 \end{nota}
 
@@ -276,22 +279,48 @@ Finally, we record an equivalent algebraic formulation of simplicial sets in ter
     Under this correspondence, a morphism of simplicial sets $\tau \colon X \to Y$ is a sequence of maps $\{\tau_n \colon X_n \to Y_n\}_{n \geq 0}$ commuting with all face and degeneracy operators.
     \begin{proof}\
         \begin{itemize}[align=left, leftmargin=2.8em]
-            \item[$(\implies)$] Given a functor $X$, setting $X_n := X([n])$, $d_i := X(d^i)$, $s_i := X(s^i)$ produces maps satisfying~\eqref{eq:simplicial_relations} by applying the contravariant functor $X$ to~\eqref{eq:cosimplicial_relations}.
+            \item[$(\implies)$] Given a functor $X$, setting $X_n := X([n])$, $d_i := X(d^i)$, and $s_i := X(s^i)$ produces maps satisfying~\eqref{eq:simplicial_relations} by applying the contravariant functor $X$ to~\eqref{eq:cosimplicial_relations}.
 
-            \item[$(\impliedby)$] Conversely, suppose we are given $\{X_n\}$ and operators $d_i, s_i$ satisfying~\eqref{eq:simplicial_relations}. We construct a functor $X \colon \boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ as follows. On objects, $X([n]) := X_n$. On morphisms, let $\varphi \colon [m] \to [n]$ be any morphism in $\boldsymbol{\Delta}$, written uniquely as
+            \item[$(\impliedby)$] Conversely, suppose we are given $\{X_n\}_{n \geq 0}$ and operators $d_i, s_i$ satisfying~\eqref{eq:simplicial_relations}. We define a functor $X \colon \boldsymbol{\Delta}^{\mathrm{op}} \to \mathbf{Set}$ by setting $X([n]) := X_n$ on objects, and for any morphism $\varphi \colon [m] \to [n]$ in $\boldsymbol{\Delta}$ written in its unique canonical form
             \[
-                \varphi = d^{i_1} \cdots d^{i_r} s^{j_1} \cdots s^{j_t}, \qquad i_1 > \dots > i_r,\ j_1 < \dots < j_t.
+                \varphi = d^{i_1} \cdots d^{i_r} s^{j_1} \cdots s^{j_t}, \qquad i_1 > \dots > i_r,\ j_1 < \dots < j_t,
             \]
-            Since $X$ must be contravariant, we define
+            we set
             \[
                 X(\varphi) := s_{j_t} \cdots s_{j_1} d_{i_r} \cdots d_{i_1} \colon X_n \to X_m.
             \]
-            Because the canonical factorization is unique, $X(\varphi)$ is well-defined, and $X(\mathrm{id}_{[n]}) = \mathrm{id}_{X_n}$. For functoriality, the composite $\psi \circ \varphi$ is brought into canonical form by repeatedly applying~\eqref{eq:cosimplicial_relations}; since~\eqref{eq:simplicial_relations} are the exact duals, the same reductions applied to $X(\varphi) \circ X(\psi)$ give $X(\psi \circ \varphi)$. (A full verification can be found in Goerss--Jardine, Chapter~I.) The two constructions are mutually inverse.
+            Uniqueness of the canonical factorization ensures that $X(\varphi)$ is well-defined with 
+            $X(\mathrm{id}_{[n]}) = \mathrm{id}_{X_n}$, 
+            while functoriality 
+            \textcolor{red}{mettireferenza}.
         \end{itemize}
-        Finally, for a family of maps $\{\tau_n \colon X_n \to Y_n\}$, the naturality condition holds for every $\varphi$ if and only if $\tau_n$ commutes with each $d_i$ and $s_j$ individually.
+
+        Now let $\{\tau_n \colon X_n \to Y_n\}_{n \geq 0}$ be a family of maps. If $\tau \colon X \to Y$ is a morphism of simplicial sets, then for every morphism $\varphi \colon [m] \to [n]$ in $\boldsymbol{\Delta}$ we have the naturality square
+        \[
+        \begin{tikzcd}[column sep=large, row sep=large]
+            X_n \arrow[r, "\tau_n"] \arrow[d, "X(\varphi)"'] & Y_n \arrow[d, "Y(\varphi)"] \\
+            X_m \arrow[r, "\tau_m"'] & Y_m
+        \end{tikzcd}
+        \]
+        Specializing to $\varphi = d^i$ and $\varphi = s^j$, we obtain that $\tau_n$ commutes with all face and degeneracy operators:
+        \[
+        \begin{tikzcd}[column sep=large, row sep=large]
+            X_n \arrow[r, "\tau_n"] \arrow[d, "d_i"'] & Y_n \arrow[d, "d_i"] \\
+            X_{n-1} \arrow[r, "\tau_{n-1}"'] & Y_{n-1}
+        \end{tikzcd}
+        \qquad \text{and} \qquad
+        \begin{tikzcd}[column sep=large, row sep=large]
+            X_n \arrow[r, "\tau_n"] \arrow[d, "s_j"'] & Y_n \arrow[d, "s_j"] \\
+            X_{n+1} \arrow[r, "\tau_{n+1}"'] & Y_{n+1}
+        \end{tikzcd}
+        \]
+        Conversely, suppose the sequence $\{\tau_n\}_{n \geq 0}$ commutes with all $d_i$ and $s_j$. Given an arbitrary morphism $\varphi \colon [m] \to [n]$ in $\boldsymbol{\Delta}$, writing $\varphi = d^{i_1} \cdots d^{i_r} s^{j_1} \cdots s^{j_t}$ in canonical form gives
+        \[
+            \tau_m \circ X(\varphi) = \tau_m \circ s_{j_t} \cdots s_{j_1} d_{i_r} \cdots d_{i_1} = s_{j_t} \cdots s_{j_1} d_{i_r} \cdots d_{i_1} \circ \tau_n = Y(\varphi) \circ \tau_n
+        \]
+        by repeatedly commuting $\tau$ past each face and degeneracy operator, so $\tau$ is a natural transformation.
     \end{proof}
 \end{prop}
-
 
 
 \begin{rema}
@@ -299,66 +328,106 @@ Finally, we record an equivalent algebraic formulation of simplicial sets in ter
 \end{rema}
 
 Using the simplicial identities,
-we can show that a morphism of simplicial sets is determined by its values on non-degenerate simplices:
-\begin{prop}
-    Two morphims of simplicial sets
-    are eual if and only if they are equal on non degenerate simplices.
-    \begin{proof}
-        
+we can show that a morphism of simplicial sets is determined by its values on non-degenerate simplices.
+Recall that $x \in X_n$ is \emph{degenerate} if $x = s_i x'$ for some $x' \in X_{n-1}$ and some $0 \le i \le n-1$, and \emph{non-degenerate} otherwise.
+
+\begin{prop}\label{prop:equal_on_nondegenerate}
+    Let $\varphi, \psi \colon X \to Z$ be two morphisms of simplicial sets. Then $\varphi = \psi$ if and only if
+    \[
+        \varphi_n(y) = \psi_n(y) \qquad \text{for all } n \geq 0 \text{ and all non-degenerate } y \in X_n.
+    \]
+    \begin{proof}\
+        \begin{itemize}[align=left, leftmargin=2.8em]
+            \item[$(\implies)$] If $\varphi = \psi$, then $\varphi_n = \psi_n$ for every $n$, in particular on non-degenerate simplices.
+
+            \item[$(\impliedby)$] We show by induction on $n \geq 0$ that $\varphi_n(x) = \psi_n(x)$ for every $x \in X_n$.
+
+            If $n = 0$, every $0$-simplex is non-degenerate (there are no degeneracy maps $X_{-1} \to X_0$), so the claim holds by hypothesis.
+
+            Let $n \geq 1$ and assume $\varphi_{n-1} = \psi_{n-1}$. Let $x \in X_n$. If $x$ is non-degenerate, then $\varphi_n(x) = \psi_n(x)$ by hypothesis. Otherwise $x = s_i x'$ for some $x' \in X_{n-1}$ and $0 \le i \le n-1$. Since $\varphi$ and $\psi$ commute with degeneracy operators (Proposition~\ref{prop:simplicial_set_algebraic}),
+            \[
+                \varphi_n(x) = \varphi_n(s_i x') = s_i \varphi_{n-1}(x') = s_i \psi_{n-1}(x') = \psi_n(s_i x') = \psi_n(x).
+            \]
+            This completes the induction, hence $\varphi = \psi$.
+        \end{itemize}
     \end{proof}
 \end{prop}
 
-Using the notion of generated simplicial subsets, we characterize the faces and horns of $\Delta^n$ as simplicial subsets:
+We now introduce some morphisms of simplicial sets that will be useful in the next section: the inclusion of the horn into the simplex (see Remark~\ref{rem:horn_subfunctor}) and the maps $\delta^a$.
 
-\begin{prop}\label{prop:simplex_faces}
-    For $n \geq 1$ and $0 \leq i \leq n$, the \textit{$i$-th face} $\partial_i \Delta^n$ of $\Delta^n$, defined as the simplicial subset generated by the single $(n-1)$-simplex $d^i \in \Delta^n_{n-1}$, is isomorphic to $\Delta^{n-1}$ via $\delta^i \colon \Delta^{n-1} \to \Delta^n$.
-    \begin{proof}
-        Since $d^i \colon [n-1] \to [n]$ is injective, $\delta^i_m(g)=d^i\circ g$ is injective for every $m$, hence $\delta^i$ is a monomorphism by Proposition~\ref{prop:monomorphisms_sset}. Its image in degree $m$ consists of all $d^i \circ g = \Delta^n(g)(d^i)$ for $g \colon [m] \to [n-1]$, which by Definition~\ref{def:generated_sset} is precisely the simplicial subset generated by $d^i \in \Delta^n_{n-1}$.
-    \end{proof}
-\end{prop}
-
-\begin{prop}\label{prop:horn_inclusion_generators}
-    Let $n \geq 1$ and $0 \leq j \leq n$. The horn $\Lambda^n_j$ is a simplicial subset of $\Delta^n$ via the inclusion $\lambda \colon \Lambda^n_j \hookrightarrow \Delta^n$, and it coincides with the union $\bigcup_{a \neq j} \partial_a \Delta^n$; equivalently, $\Lambda^n_j$ is the simplicial subset of $\Delta^n$ generated by $\{d^a \in \Delta^n_{n-1} \mid a \neq j\}$.
-    \begin{proof}
-        By Remark~\ref{rem:horn_subfunctor} and Proposition~\ref{prop:monomorphisms_sset}, $\Lambda^n_j$ is a simplicial subset of $\Delta^n$, with
-        \[
-            (\Lambda^n_j)_m = \bigl\{ p \colon [m] \to [n] \;\big|\; \exists\, a \in [n] \setminus \{j\} \text{ with } a \notin \operatorname{Im}(p) \bigr\}.
-        \]
-        A monotone map $p \colon [m] \to [n]$ misses $a$ if and only if it factors through the injection $d^a$ (whose image is $[n]\setminus\{a\}$), i.e.\ $p = d^a \circ \overline{p} = \Delta^n(\overline{p})(d^a)$ for some $\overline{p} \colon [m] \to [n-1]$. By Proposition~\ref{prop:simplex_faces}, this holds if and only if $p \in (\partial_a \Delta^n)_m$. Taking the union over $a \neq j$ gives $(\Lambda^n_j)_m = \bigcup_{a \neq j} (\partial_a \Delta^n)_m$, which by Definition~\ref{def:generated_sset} is the simplicial subset generated by $\{d^a \mid a \neq j\}$.
-    \end{proof}
-\end{prop}
-We now introduce some morphisms of simplicial sets that will be useful in the next section.
-and using the remark \ref{rem:horn_subfunctor},
-the definition of the inclusion of the horn in teh simplex
-
-\begin{defi}[\textit{Inclusione del corno e mappe $\delta^a$}]\label{defi:lambda_delta}
-    Siano $n \geq 1$ e $0 \leq j \leq n$.
+\begin{defi}[\textit{Horn inclusion and the maps $\delta^a$}]\label{defi:lambda_delta}
+    Let $n \geq 1$ and $0 \leq j \leq n$.
     \begin{itemize}
-        \item L'\textit{inclusione del corno} è il morfismo di insiemi simpliciali
+        \item The \textit{horn inclusion} is the morphism of simplicial sets
         \[
             \lambda \colon \Lambda^n_j \hookrightarrow \Delta^n,
             \qquad
             \lambda_m \colon \Lambda^n_j([m]) \hookrightarrow \Delta^n([m]),
             \quad p \longmapsto p,
         \]
-        cioè $\lambda_m$ è l'inclusione insiemistica $\Lambda^n_j([m]) \subseteq \Delta^n_m$ (si veda la Remark~\ref{rem:horn_subfunctor}).
-        \item Per $a \in \{0,\dots,n\}$, la mappa $\delta^a \colon \Delta^{n-1} \to \Delta^n$ è il morfismo di insiemi simpliciali indotto dalla coface $d^a \colon [n-1] \to [n]$ tramite la Proposition~\ref{Yoneda for simplicial sets}, cioè
+        that is, $\lambda_m$ is the set-theoretic inclusion $\Lambda^n_j([m]) \subseteq \Delta^n_m$ (see Remark~\ref{rem:horn_subfunctor}).
+        \item For $a \in \{0,\dots,n\}$, the map $\delta^a \colon \Delta^{n-1} \to \Delta^n$ is the morphism of simplicial sets induced by the coface map $d^a \colon [n-1] \to [n]$ via Proposition~\ref{Yoneda for simplicial sets}, that is,
         \[
             \delta^a_m \colon \Delta^{n-1}_m \to \Delta^n_m,
             \qquad
             g \longmapsto d^a \circ g .
         \]
-        Per Yoneda è l'unico morfismo $\Delta^{n-1} \to \Delta^n$ che manda $\mathrm{id}_{[n-1]}$ in $d^a \in \Delta^n_{n-1}$.
+        By Yoneda, it is the unique morphism $\Delta^{n-1} \to \Delta^n$ sending $\mathrm{id}_{[n-1]}$ to $d^a \in \Delta^n_{n-1}$.
     \end{itemize}
 \end{defi}
 
+Using the notion of generated simplicial subsets, we show that the faces of $\Delta^n$ are copies of $\Delta^{n-1}$.
+\begin{rema}\label{rem:face_generated}
+    By Definition~\ref{def:generated_sset}, the face $\partial_i\Delta^n$ is the simplicial subset of $\Delta^n$ generated by the single $(n-1)$-simplex $d^i \in \Delta^n_{n-1}$, namely
+    \[
+        (\partial_i\Delta^n)_m = \{\, \Delta^n(g)(d^i) \mid g \colon [m] \to [n-1] \,\} = \{\, d^i \circ g \mid g \colon [m] \to [n-1] \,\}.
+    \]
+    Indeed, if $p = d^i \circ g$ then $\operatorname{Im}(p) \subseteq \operatorname{Im}(d^i) = [n]\setminus\{i\}$. Conversely, if $i \notin \operatorname{Im}(p)$, then $g := (d^i)^{-1} \circ p$ is monotone, because $d^i$ is an order isomorphism onto $[n]\setminus\{i\}$, and $p = d^i \circ g$.
+\end{rema}
+\begin{prop}\label{prop:simplex_faces}
+    Let $n \geq 1$ and $0 \leq i \leq n$. The $i$-th face $\partial_i \Delta^n$ of $\Delta^n$ (Remark~\ref{rem:face_generated}) is isomorphic to $\Delta^{n-1}$ via $\delta^i \colon \Delta^{n-1} \to \Delta^n$.
+    \begin{proof}
+        Since $d^i \colon [n-1] \to [n]$ is injective, $\delta^i_m(g)=d^i\circ g$ is injective for every $m$, hence $\delta^i$ is a monomorphism by Proposition~\ref{prop:monomorphisms_sset}.
+        Its image in degree $m$ consists of all $d^i \circ g = \Delta^n(g)(d^i)$ for $g \colon [m] \to [n-1]$, which by Definition~\ref{def:generated_sset} is precisely $(\partial_i\Delta^n)_m$. Hence $\delta^i$ can be viewed as a morphism $\delta^i \colon \Delta^{n-1} \to \partial_i\Delta^n$ which is bijective in every degree.
+       It remains to see that its degreewise inverse is natural. Let $\varepsilon_m \colon (\partial_i\Delta^n)_m \to \Delta^{n-1}_m$ be the inverse of $\delta^i_m$, and let $\theta \colon [m'] \to [m]$ in $\boldsymbol{\Delta}$. Naturality of $\delta^i$ says that the square
+\[
+\begin{tikzcd}[column sep=5em, row sep=3em]
+    \Delta^{n-1}_m \arrow[r, "\delta^i_m"] \arrow[d, "\Delta^{n-1}(\theta)"'] & (\partial_i\Delta^n)_m \arrow[d, "(\partial_i\Delta^n)(\theta)"] \\
+    \Delta^{n-1}_{m'} \arrow[r, "\delta^i_{m'}"'] & (\partial_i\Delta^n)_{m'}
+\end{tikzcd}
+\]
+commutes, i.e.\
+\begin{equation}\label{eq:square_delta}
+    \delta^i_{m'} \circ \Delta^{n-1}(\theta) = (\partial_i\Delta^n)(\theta) \circ \delta^i_m .
+\end{equation}
+Now compose both sides of~\eqref{eq:square_delta} with $\varepsilon_{m'}$ {on the left}  and with $\varepsilon_m$ {on the right}:
+\[
+    \varepsilon_{m'} \circ \delta^i_{m'} \circ \Delta^{n-1}(\theta) \circ \varepsilon_m
+    \;=\;
+    \varepsilon_{m'} \circ (\partial_i\Delta^n)(\theta) \circ \delta^i_m \circ \varepsilon_m .
+\]
+Since $\varepsilon_{m'} \circ \delta^i_{m'} = \mathrm{id}_{\Delta^{n-1}_{m'}}$ and $\delta^i_m \circ \varepsilon_m = \mathrm{id}_{(\partial_i\Delta^n)_m}$, this becomes
+\[
+    \Delta^{n-1}(\theta) \circ \varepsilon_m \;=\; \varepsilon_{m'} \circ (\partial_i\Delta^n)(\theta),
+\]
+which is exactly the commutativity of the square
+\[
+\begin{tikzcd}[column sep=5em, row sep=3em]
+    (\partial_i\Delta^n)_m \arrow[r, "\varepsilon_m"] \arrow[d, "(\partial_i\Delta^n)(\theta)"'] & \Delta^{n-1}_m \arrow[d, "\Delta^{n-1}(\theta)"] \\
+    (\partial_i\Delta^n)_{m'} \arrow[r, "\varepsilon_{m'}"'] & \Delta^{n-1}_{m'}
+\end{tikzcd}
+\]
+Thus $\varepsilon$ is a morphism of simplicial sets, inverse to $\delta^i$. 
+\end{proof}
+\end{prop}
+
 \begin{lemm}\label{lemm:lambda_delta_mono}
-    Il morfismo $\lambda$ e ogni $\delta^a$ sono monomorfismi in $\mathbf{sSet}$. Inoltre, per $a \neq j$, l'immagine di $\delta^a$ è contenuta nell'immagine di $\lambda$.
+    The morphism $\lambda$ and every $\delta^a$ are monomorphisms in $\mathbf{sSet}$. Moreover, for $a \neq j$, the image of $\delta^a$ is contained in the image of $\lambda$.
     \begin{proof}
         \begin{itemize}
-            \item \emph{$\lambda$ è un monomorfismo.} Per ogni $m$, $\lambda_m$ è un'inclusione di insiemi, quindi è iniettiva. Concludiamo con la Proposition~\ref{prop:monomorphisms_sset}.
-            \item \emph{$\delta^a$ è un monomorfismo.} Siano $g, g' \in \Delta^{n-1}_m$ con $d^a \circ g = d^a \circ g'$. Poiché $d^a$ è iniettiva, $g = g'$, quindi $\delta^a_m$ è iniettiva per ogni $m$. Concludiamo ancora con la Proposition~\ref{prop:monomorphisms_sset}.
-            \item \emph{$\operatorname{im}\delta^a \subseteq \operatorname{im}\lambda$ per $a \neq j$.} Se $g \in \Delta^{n-1}_m$, allora $\operatorname{im}(d^a \circ g) \subseteq \operatorname{im}(d^a) = [n]\setminus\{a\}$. Quindi $a \notin \operatorname{im}(d^a \circ g)$ con $a \neq j$, cioè $d^a \circ g \in \Lambda^n_j([m])$.
+            \item \emph{$\lambda$ is a monomorphism.} For every $m$, $\lambda_m$ is a set inclusion, hence injective. We conclude by Proposition~\ref{prop:monomorphisms_sset}.
+            \item \emph{$\delta^a$ is a monomorphism.} Let $g, g' \in \Delta^{n-1}_m$ with $d^a \circ g = d^a \circ g'$. Since $d^a$ is injective, $g = g'$, so $\delta^a_m$ is injective for every $m$. We conclude again by Proposition~\ref{prop:monomorphisms_sset}.
+            \item \emph{$\operatorname{im}\delta^a \subseteq \operatorname{im}\lambda$ for $a \neq j$.} If $g \in \Delta^{n-1}_m$, then $\operatorname{im}(d^a \circ g) \subseteq \operatorname{im}(d^a) = [n]\setminus\{a\}$. Hence $a \notin \operatorname{im}(d^a \circ g)$ with $a \neq j$, i.e.\ $d^a \circ g \in \Lambda^n_j([m])$.
         \end{itemize}
     \end{proof}
 \end{lemm}
@@ -372,12 +441,21 @@ the definition of the inclusion of the horn in teh simplex
     \end{tikzcd}
     \]
     Explicitly, $(\iota_a)_m(g)=d^a\circ g$ for $g\in\Delta^{n-1}_m$.
-    \begin{proof}
+    \begin{proof}\
         \begin{itemize}
             \item \emph{Well defined.} Let $g\in\Delta^{n-1}_m$. Since $\operatorname{im}(d^a\circ g)\subseteq\operatorname{im}d^a=[n]\setminus\{a\}$, we have $a\notin\operatorname{im}(d^a\circ g)$, and $a\neq j$. Hence $d^a\circ g\in\Lambda^n_j([m])$.
-            \item \emph{Natural.} For $\theta\colon[m']\to[m]$ and $g\in\Delta^{n-1}_m$,
-            $(\iota_a)_{m'}(g\circ\theta)=d^a\circ g\circ\theta=\Lambda^n_j(\theta)\big((\iota_a)_{m}(g)\big)$.
-            \item \emph{Commutativity.} By construction $\lambda_m\big((\iota_a)_m(g)\big)=d^a\circ g=\delta^a_m(g)$.
+            \item \emph{Natural.} For $\theta\colon[m']\to[m]$ the square
+\[
+\begin{tikzcd}[column sep=5em, row sep=3em]
+    \Delta^{n-1}_m \arrow[r, "(\iota_a)_m"] \arrow[d, "\Delta^{n-1}(\theta)"'] & \Lambda^n_j([m]) \arrow[d, "\Lambda^n_j(\theta)"] \\
+    \Delta^{n-1}_{m'} \arrow[r, "(\iota_a)_{m'}"'] & \Lambda^n_j([m'])
+\end{tikzcd}
+\]
+commutes. Indeed, for $g\in\Delta^{n-1}_m$,
+\[
+    (\iota_a)_{m'}\bigl(\Delta^{n-1}(\theta)(g)\bigr)=(\iota_a)_{m'}(g\circ\theta)=d^a\circ g\circ\theta=\Lambda^n_j(\theta)\bigl(d^a\circ g\bigr)=\Lambda^n_j(\theta)\bigl((\iota_a)_m(g)\bigr).
+\]
+\item \emph{Commutativity.} By construction $\lambda_m\big((\iota_a)_m(g)\big)=d^a\circ g=\delta^a_m(g)$.
             \item \emph{Uniqueness.} If $\iota'$ satisfies $\lambda\circ\iota'=\delta^a$, then $\lambda_m(\iota'_m(g))=d^a\circ g=\lambda_m((\iota_a)_m(g))$; since $\lambda_m$ is injective, $\iota'=\iota_a$.
         \end{itemize}
     \end{proof}
@@ -553,7 +631,7 @@ Hence $\tilde{\sigma} \circ \lambda = f$ if and only if $d_a(\sigma) = f_a$ for 
 \end{proof}
 
 \subsubsection*{Concrete examples in low dimensions}
-
+\textcolor{red}{DECIDI COME INSERIRLI}
 \begin{exam}[The outer horn $\Lambda^2_2$]\label{ex:horn22}
 For $n=2$ and $j=2$, the index set $\{0,1,2\}\setminus\{2\} = \{0,1\}$ has a single pair $\alpha = 0 < \beta = 1$. Since $d^{\beta-1} = d^0$ and $d^\alpha = d^0$, the diagram $D_{2,2}$ is
 \[

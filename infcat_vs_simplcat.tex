@@ -1,3 +1,5 @@
+\subsection{Simplicial category}
+
 In this section we want to define a list of simplicial categories, that are
 categories enriched over $sSet$.
 In order to do this
@@ -115,7 +117,7 @@ $I_0 \subseteq I_1 \subseteq \dots \subseteq I_m$ of elements of $P_{i,j}$ (a ch
 \end{itemize}
 \end{defi}
 
-
+\subsection{Simplicial nerve and the (homotopic) $\infty$-category of spaces}
 \begin{defi}
 Let $\mathcal{C}$ be a simplicial category. The \emph{simplicial nerve} (or \emph{homotopy coherent nerve}) $\mathrm{N}_\Delta(\mathcal{C})$ is the simplicial set defined on $n$-simplices, for every $n \ge 0$, by
 \[
@@ -437,40 +439,3 @@ per capire come agiusce la relazione sugli uni simplessi nella def dopo}
         $
         \end{itemize}
 \end{defi}
-\begin{defi}
-    Let $\mathcal{C}$ be an $\infty$-category and $X,Y \in \mathcal{C}_0$.
-    The \emph{left mapping space} $\operatorname{Map}^L_{\mathcal{C}}(X,Y)$  is the simplicial set defined in each degree $n \ge 0$ by
-    \[
-        \operatorname{Map}^L_{\mathcal{C}}(X,Y)_n := \left\{ \sigma \in \mathcal{C}_{n+1} \;\middle|\; d_{n+1}(\sigma) = s_0^n(X) \text{ and } \tilde \sigma|_{\Delta^{\{n+1\}}}(0) (\star) = Y \right\},
-    \]
-    where $\tilde {\sigma}$ denotes the unique
-    natural transformation $\tilde {\sigma}: \Delta^{n+1} \to \mathcal C$
-    induced by the $n+1$-simplex $\sigma$ troguh the Yoneda lemma.
-\end{defi}
-
-\begin{rema}
-    One can define also $\operatorname{Map}^R_{\mathcal{C}}(X,Y)$, and they
-    are equivalent ...
-    and that hold the following
-    \[
-    \operatorname{Map}^R_{\mathcal{C}}(X,Y)
-    \cong
-    \operatorname{Map}^R_{\mathcal{C}}(X,Y)
-    \cong 
-    \operatorname{Map}_{\mathcal{C}}(X,Y)
-    \]
-\end{rema}
-\begin{rema}
-    \textcolor{red}{fallo}
-Let $f \colon C \to C'$ be a morphism in an $\infty$-category $\mathcal{C}$, and let $X \in \mathcal{C}_0$ be an object. Post-composition with $f$ induces a map of mapping spaces
-\[
-\phi_X \colon \operatorname{Map}_{\mathcal{C}}(X, C) \longrightarrow \operatorname{Map}_{\mathcal{C}}(X, C').
-\]
-More precisely, $\phi_X$ can be constructed by choosing a section of the trivial Kan fibration $\operatorname{Fun}(\Delta^2, \mathcal{C}) \times_{\operatorname{Fun}(\Delta^{\{1,2\}}, \mathcal{C})} \{f\} \to \operatorname{Map}_{\mathcal{C}}(X, C)$ (given by restricting along $\Delta^{\{0,1\}}$) and composing with the restriction along $\Delta^{\{0,2\}}$. Although this map in $\mathrm{sSet}$ depends on the choice of section, it determines a unique, well-defined morphism in the homotopy category $\mathcal{H}$.
-
-Applying the functor $\pi_0 \colon \mathcal{H} \to \mathrm{Set}$ and using the canonical identification $\pi_0 \operatorname{Map}_{\mathcal{C}}(X, Y) \cong \operatorname{Hom}_{h\mathcal{C}}(X, Y)$, we obtain a well-defined map of sets
-\[
-\pi_0(\phi_X) \colon \operatorname{Hom}_{h\mathcal{C}}(X, C) \longrightarrow \operatorname{Hom}_{h\mathcal{C}}(X, C')
-\]
-given explicitly by $[\alpha] \mapsto [f \circ \alpha]$ for every homotopy class $[\alpha] \in \operatorname{Hom}_{h\mathcal{C}}(X, C)$. In particular, if $f$ is an isomorphism in $h\mathcal{C}$, then $\pi_0(\phi_X)$ is a bijection for every $X \in \mathcal{C}_0$.
-\end{rema}

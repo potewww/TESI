@@ -1,9 +1,5 @@
 
-\subsection{Functors}
-\begin{defi}
-    A \textit{functor} between two $\infty$-category $A $ and $ B $ is simply a map of simplicial sets. 
-\end{defi}
-\textcolor{red}{la definizione sopra è un caso particolare di quella sotto.}
+\subsection{Mapping spaces as pullback}
 \begin{defi}
     Given a simplicial set $K$ and an $\infty$-category $C$, we define a new simplicial set
 by
@@ -19,15 +15,6 @@ in $\mathrm{Fun}(K,C)$.
     $\mathrm{Fun}(K,C)$ is an $\infty$-category and it is called the \textit{$\infty$-category of functors from $K$ to $C$}.
 \end{prop}
 \textcolor{red}{saltato un po di cose formale riguartdante la proof della proposizione sopra}
-\begin{defi}
-    A functor $f: C \to D$ between two 
-    $\infty$-cateogries is said to be an 
-    \textit{equivalence} 
-    (or \textit{homotopy equivalence}) if 
-    there exists a
-functor $g: D\to C$
- and there exist  natural isomorphisms such that $f\circ g \cong id_D$ and $g \circ f \cong id_C$. We will say that $g$ is a \textit{homotopical inverse} for $f$ (and vice versa).
-\end{defi}
 We can give another characterization of $\infty$-categories:
 \begin{prop}
     $C$ is an $\infty$-category if and only if for every inner horn inclusion $\Lambda_i^n \to \Delta^n$ (for $0<i<n$)
@@ -36,12 +23,7 @@ We can give another characterization of $\infty$-categories:
     \mathrm{Hom}_{\mathbf{sSet}}(\Lambda^n_i , C)
     \]
 \end{prop}
-\begin{prop}
-    Map is a Kan complex, thus also
-    an $\infty$-category.
-\end{prop}
-\textcolor{red}{saltato un po di cose}
-\subsection{Mapping spaces}
+
 \begin{defi}
     Let $C$ be an $\infty$-category and $c,d \in C$ two objects. The \textit{mapping space} $\mathrm{Map}_C(c,d)$ is the pullback in $\mathbf{sSet}$ in the following diagram:
 \[
@@ -71,36 +53,10 @@ Here, the right vertical map is restriction along the inclusion $\partial \Delta
 where $i \in (\partial \Delta^1)(m) = \{0,1\}$ represents the constant map from $[m]$ to the vertex $0$ or $1$, $\sigma \in \Delta^n(m)$, and $s^m(c), s^m(d)$ denote the unique completely degenerate $m$-simplices in $C$ on the objects $c$ and $d$.
 \footnote{Si sta usando implicitamente questo fatto $\mathrm{Fun}(\partial \Delta^1, C) \cong \mathrm{Fun}(\Delta^0 \sqcup \Delta^0, C) \cong \mathrm{Fun}(\Delta^0, C) \times \mathrm{Fun}(\Delta^0, C) \cong C \times C$.}
 \end{defi}
-\begin{rema}
-    The maps $s_0^k$ are the maps induced by
-    the maps $s_0:[m+1 ] \to [m]$ on 
-    each level.
-    Just to be clear:
-    \[
-    \begin{matrix}
-    s_0^0:=C(s^0):C(0)\to C(1)
-    \\
-    s_0^1:=C(s^0):C(1)\to C(2)
-    \\
-    \vdots
-    \\
-    s_0^{m-1}:=C(s^0):C(m-1)\to C(m)
-    \end{matrix}
-    \]
-    \textcolor{blue}{In realtà,}
-    to do the jump between
-    $C(k)$ and $C(k+1)$ one could use
-    any of the $k+1 $ map of the form
-    \[
-    s^k0 , \dots , s^k
-    \]
-    this is true, since on degenerate simpleces 
-    $\sigma$ the maps do the same thing, indeed holds
-    \[
-    s_is_j=s_{j+1}s_i: C(n)\to C(n+2)
-    \]
-    with $0 \leq i \leq j \leq n$.
-\end{rema}
+\begin{prop}
+    Map is a Kan complex, thus also
+    an $\infty$-category.
+\end{prop}
 \begin{rema}
     The previous definition says that we have the following commutative square 
     \begin{equation}\label{mappingspace comm square}
@@ -113,18 +69,7 @@ where $i \in (\partial \Delta^1)(m) = \{0,1\}$ represents the constant map from 
 \end{equation}
 that has also the universal property. 
 \end{rema}
-\begin{ex}
-    Show that the objects of $\mathrm{Map}_C(c,d)$ are precisely morphisms $f: c \to d$ in $C$, and there is a morphism $f \to g$ iff $f \simeq g$ as morphisms in $C$. In particular, conclude that 
-    \[
-    \pi_0 \, \mathrm{Map}_C(c,d) \cong \mathrm{Hom}_{h(C)}(c,d).
-    \]
-    Deduce (or prove otherwise) that if $C$ is an ordinary category, then $\mathrm{Map}_{N(C)}(c,d)$ is a discrete space that can be identified with $\mathrm{Hom}_C(c,d)$.
-\end{ex}
-\begin{rema}
-    For any simplicial set $X$, every $n$-simplex $x \in X_n$ can be uniquely written as $x = s_{i_k} \dots s_{i_1}(y)$, where $y \in X_m$ is a non-degenerate $m$-simplex ($m \le n$) and $s_{i_j}$ are degeneracy operators. Since any simplicial map $F: X \to Y$ must commute with degeneracies, its action on $x$ is completely dictated by its action on the non-degenerate simplex $y$:
-\[ F(x) = s_{i_k} \dots s_{i_1}(F(y)) \]
-Consequently, two simplicial maps are globally equal if and only if they agree on the set of all non-degenerate simplices of their domain. For domains like $\Delta^1 \times \Delta^0$ or $\partial \Delta^1 \times \Delta^1$, which contain no non-degenerate simplices above a certain dimension, this reduces the verification of simplicial equality to checking a finite number of low-dimensional conditions.
-\end{rema}
+
 \begin{rema}
 We want to prove that the objects of $\mathrm{Map}_C(c,d)$ are precisely the morphisms $f: c \to d$ in $C$. To do this, we compute the pullback in $\mathbf{Set}$ of the $0$-simplices for the given diagram:
 
@@ -367,3 +312,49 @@ for some $c\in C$.
     Let $f: C \to D$ be a functor between $\infty$-categories. Then $f$ is an equivalence if and only if it
 is fully faithful and essentially surjective.
 \end{prop}
+
+
+\subsection{Left and right mapping spaces}
+
+\begin{defi}
+    Let $\mathcal{C}$ be an $\infty$-category and $X,Y \in \mathcal{C}_0$.
+    The \emph{left mapping space} $\operatorname{Map}^L_{\mathcal{C}}(X,Y)$  is the simplicial set defined in each degree $n \ge 0$ by
+    \[
+        \operatorname{Map}^L_{\mathcal{C}}(X,Y)_n := \left\{ \sigma \in \mathcal{C}_{n+1} \;\middle|\; d_{n+1}(\sigma) = s_0^n(X) \text{ and } \tilde \sigma|_{\Delta^{\{n+1\}}}(0) (\star) = Y \right\},
+    \]
+    where $\tilde {\sigma}$ denotes the unique
+    natural transformation $\tilde {\sigma}: \Delta^{n+1} \to \mathcal C$
+    induced by the $n+1$-simplex $\sigma$ troguh the Yoneda lemma.
+\end{defi}
+
+\begin{rema}
+    One can define also $\operatorname{Map}^R_{\mathcal{C}}(X,Y)$, and they
+    are equivalent ...
+    and that hold the following
+    \[
+    \operatorname{Map}^R_{\mathcal{C}}(X,Y)
+    \cong
+    \operatorname{Map}^R_{\mathcal{C}}(X,Y)
+    \cong 
+    \operatorname{Map}_{\mathcal{C}}(X,Y)
+    \]
+\end{rema}
+
+\subsection{Induced map between mapping spaces}
+
+\begin{rema}
+    \textcolor{red}{fallo}
+Let $f \colon C \to C'$ be a morphism in an $\infty$-category $\mathcal{C}$, and let $X \in \mathcal{C}_0$ be an object. Post-composition with $f$ induces a map of mapping spaces
+\[
+\phi_X \colon \operatorname{Map}_{\mathcal{C}}(X, C) \longrightarrow \operatorname{Map}_{\mathcal{C}}(X, C').
+\]
+More precisely, $\phi_X$ can be constructed by choosing a section of the trivial Kan fibration $\operatorname{Fun}(\Delta^2, \mathcal{C}) \times_{\operatorname{Fun}(\Delta^{\{1,2\}}, \mathcal{C})} \{f\} \to \operatorname{Map}_{\mathcal{C}}(X, C)$ (given by restricting along $\Delta^{\{0,1\}}$) and composing with the restriction along $\Delta^{\{0,2\}}$. Although this map in $\mathrm{sSet}$ depends on the choice of section, it determines a unique, well-defined morphism in the homotopy category $\mathcal{H}$.
+
+Applying the functor $\pi_0 \colon \mathcal{H} \to \mathrm{Set}$ and using the canonical identification $\pi_0 \operatorname{Map}_{\mathcal{C}}(X, Y) \cong \operatorname{Hom}_{h\mathcal{C}}(X, Y)$, we obtain a well-defined map of sets
+\[
+\pi_0(\phi_X) \colon \operatorname{Hom}_{h\mathcal{C}}(X, C) \longrightarrow \operatorname{Hom}_{h\mathcal{C}}(X, C')
+\]
+given explicitly by $[\alpha] \mapsto [f \circ \alpha]$ for every homotopy class $[\alpha] \in \operatorname{Hom}_{h\mathcal{C}}(X, C)$. In particular, if $f$ is an isomorphism in $h\mathcal{C}$, then $\pi_0(\phi_X)$ is a bijection for every $X \in \mathcal{C}_0$.
+\end{rema}
+
+ 
