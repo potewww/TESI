@@ -340,21 +340,253 @@ is fully faithful and essentially surjective.
     \]
 \end{rema}
 
+\subsection{Trivial Kan fibrations and simplicial homotopies}
+
+Before constructing the induced map on mapping spaces, we record a few elementary facts about lifting properties and simplicial homotopies in $\mathbf{sSet}$.
+
+\begin{defi}
+A morphism of simplicial sets $p \colon E \to B$ is called a \emph{trivial Kan fibration} if it has the right lifting property with respect to the boundary inclusions $\partial\Delta^n \hookrightarrow \Delta^n$ for all $n \ge 0$; that is, for every $n \ge 0$ and every commutative diagram in $\mathbf{sSet}$ of the form
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+\partial\Delta^n \arrow[r, "\alpha"] \arrow[d, hook] & E \arrow[d, "p"] \\
+\Delta^n \arrow[r, "\beta"'] \arrow[ur, dashed, "\tilde{\beta}"] & B
+\end{tikzcd}
+\]
+there exists a morphism $\tilde{\beta} \colon \Delta^n \to E$ making both triangles commute (where $\partial\Delta^0 := \emptyset$).
+\end{defi}
+
+\begin{defi}
+Let $f, g \colon A \to B$ be two morphisms of simplicial sets. A \emph{simplicial homotopy} from $f$ to $g$ is a morphism of simplicial sets
+\[
+H \colon A \times \Delta^1 \longrightarrow B
+\]
+such that $H \circ (\mathrm{id}_A \times d^1) = f$ and $H \circ (\mathrm{id}_A \times d^0) = g$, where $d^1, d^0 \colon \Delta^0 \to \Delta^1$ are the inclusions of the vertices $0$ and $1$, respectively. When such an $H$ exists, we write $f \sim g$.
+\end{defi}
+
+Note that simplicial homotopy is preserved by post-composition: if $H \colon A \times \Delta^1 \to B$ is a simplicial homotopy from $f$ to $g$ and $q \colon B \to D$ is any morphism of simplicial sets, then $q \circ H$ is a simplicial homotopy from $q \circ f$ to $q \circ g$.
+
+\begin{prop}[Existence and uniqueness of sections]\label{prop:trivial_kan_section}
+Let $p \colon E \to B$ be a trivial Kan fibration. Then:
+\begin{enumerate}
+    \item $p$ admits a section, i.e., a morphism of simplicial sets $s \colon B \to E$ such that $p \circ s = \mathrm{id}_B$;
+    \item any two sections $s, s' \colon B \to E$ of $p$ are simplicially homotopic ($s \sim s'$).
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+We construct both the section and the homotopy inductively over the $n$-skeleta $\operatorname{sk}_n(B)$ of $B$.
+
+\emph{(1) Existence of a section.}
+For $n = 0$, every $0$-simplex $b \in B_0$ corresponds to a map $b \colon \Delta^0 \to B$. Since $\partial\Delta^0 = \emptyset$, the lifting property of $p$ applied to $\emptyset \hookrightarrow \Delta^0$ yields a $0$-simplex $s_0(b) \in E_0$ such that $p_0(s_0(b)) = b$. This defines a morphism $s^{(0)} \colon \operatorname{sk}_0(B) \to E$ with $p \circ s^{(0)} = \mathrm{id}_{\operatorname{sk}_0(B)}$.
+
+Suppose inductively that for some $n \ge 1$ we have constructed a morphism $s^{(n-1)} \colon \operatorname{sk}_{n-1}(B) \to E$ such that $p \circ s^{(n-1)}$ is the inclusion $\operatorname{sk}_{n-1}(B) \hookrightarrow B$. For every non-degenerate $n$-simplex $\sigma \colon \Delta^n \to B$, the restriction $\sigma|_{\partial\Delta^n}$ factors through $\operatorname{sk}_{n-1}(B)$, giving a commutative square
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+\partial\Delta^n \arrow[r, "s^{(n-1)} \circ \sigma|_{\partial\Delta^n}"] \arrow[d, hook] & E \arrow[d, "p"] \\
+\Delta^n \arrow[r, "\sigma"'] \arrow[ur, dashed, "\tilde{\sigma}"] & B.
+\end{tikzcd}
+\]
+By assumption, there exists a lift $\tilde{\sigma} \colon \Delta^n \to E$ satisfying $p \circ \tilde{\sigma} = \sigma$ and $\tilde{\sigma}|_{\partial\Delta^n} = s^{(n-1)} \circ \sigma|_{\partial\Delta^n}$. Setting $s^{(n)}(\sigma) := \tilde{\sigma}$ on all non-degenerate $n$-simplices (and extending uniquely via degeneracies on degenerate ones) yields a well-defined morphism $s^{(n)} \colon \operatorname{sk}_n(B) \to E$ extending $s^{(n-1)}$ with $p \circ s^{(n)} = \mathrm{id}_{\operatorname{sk}_n(B)}$. Passing to the colimit $B = \varinjlim_n \operatorname{sk}_n(B)$ gives the desired section $s \colon B \to E$.
+
+\emph{(2) Uniqueness up to simplicial homotopy.}
+Let $s, s' \colon B \to E$ be two sections of $p$. We construct a simplicial homotopy $H \colon B \times \Delta^1 \to E$ from $s$ to $s'$ such that $p \circ H = \mathrm{pr}_B \colon B \times \Delta^1 \to B$ (a fiberwise homotopy) by induction on the skeleta of $B$.
+
+For $n = 0$ and every $b \in B_0$, the pair $(s_0(b), s'_0(b))$ defines a map $\partial\Delta^1 \to E$ whose composition with $p$ agrees with the restriction of the constant $1$-simplex $s_0(b) \colon \Delta^1 \to B$ to $\partial\Delta^1$. Lifting against $\partial\Delta^1 \hookrightarrow \Delta^1$ gives a $1$-simplex $H^{(0)}_b \colon \Delta^1 \to E$ connecting $s_0(b)$ to $s'_0(b)$ over $b$.
+
+Assume now that for $n \ge 1$ we have defined $H^{(n-1)} \colon \operatorname{sk}_{n-1}(B) \times \Delta^1 \to E$ restricting to $s$ and $s'$ on the two endpoints and satisfying $p \circ H^{(n-1)} = \mathrm{pr}$. For each non-degenerate $n$-simplex $\sigma \colon \Delta^n \to B$, the maps $s \circ \sigma$ on $\Delta^n \times \{0\}$, $s' \circ \sigma$ on $\Delta^n \times \{1\}$, and $H^{(n-1)} \circ (\sigma|_{\partial\Delta^n} \times \mathrm{id}_{\Delta^1})$ on $\partial\Delta^n \times \Delta^1$ agree on overlaps and assemble into a map
+\[
+\alpha_\sigma \colon (\Delta^n \times \partial\Delta^1) \cup (\partial\Delta^n \times \Delta^1) \longrightarrow E
+\]
+lifting $\sigma \circ \mathrm{pr}_{\Delta^n} \colon \Delta^n \times \Delta^1 \to B$. Since the prism $\Delta^n \times \Delta^1$ is built from $(\Delta^n \times \partial\Delta^1) \cup (\partial\Delta^n \times \Delta^1)$ by attaching finitely many $(n+1)$-simplices along their boundaries $\partial\Delta^{n+1}$ (namely, the $n+1$ shuffles of $\Delta^n \times \Delta^1$), we can apply the lifting property of $p$ iteratively to obtain a lift $\widetilde{H}_\sigma \colon \Delta^n \times \Delta^1 \to E$ extending $\alpha_\sigma$ with $p \circ \widetilde{H}_\sigma = \sigma \circ \mathrm{pr}_{\Delta^n}$. Defining $H^{(n)}$ via $\widetilde{H}_\sigma$ on non-degenerate $n$-simplices and taking the colimit over $n$ yields the required simplicial homotopy $H \colon B \times \Delta^1 \to E$.
+\end{proof}
+
 \subsection{Induced map between mapping spaces}
-
 \begin{rema}
-    \textcolor{red}{fallo}
-Let $f \colon C \to C'$ be a morphism in an $\infty$-category $\mathcal{C}$, and let $X \in \mathcal{C}_0$ be an object. Post-composition with $f$ induces a map of mapping spaces
+Let $f \colon C \to C'$ be a morphism in an $\infty$-category $\mathcal{C}$, and let $X \in \mathcal{C}_0$ be an object.
+We would expect post-composition with $f$ to induce a map, for instance at degree zero of the mapping spaces:
 \[
-\phi_X \colon \operatorname{Map}_{\mathcal{C}}(X, C) \longrightarrow \operatorname{Map}_{\mathcal{C}}(X, C').
+\begin{matrix}
+(\phi_X)_0 \colon & \operatorname{Map}_{\mathcal{C}}(X, C)_0 & \longrightarrow & \operatorname{Map}_{\mathcal{C}}(X, C')_0 \\
+& g & \longmapsto & f \circ g.
+\end{matrix}
 \]
-More precisely, $\phi_X$ can be constructed by choosing a section of the trivial Kan fibration $\operatorname{Fun}(\Delta^2, \mathcal{C}) \times_{\operatorname{Fun}(\Delta^{\{1,2\}}, \mathcal{C})} \{f\} \to \operatorname{Map}_{\mathcal{C}}(X, C)$ (given by restricting along $\Delta^{\{0,1\}}$) and composing with the restriction along $\Delta^{\{0,2\}}$. Although this map in $\mathrm{sSet}$ depends on the choice of section, it determines a unique, well-defined morphism in the homotopy category $\mathcal{H}$.
-
-Applying the functor $\pi_0 \colon \mathcal{H} \to \mathrm{Set}$ and using the canonical identification $\pi_0 \operatorname{Map}_{\mathcal{C}}(X, Y) \cong \operatorname{Hom}_{h\mathcal{C}}(X, Y)$, we obtain a well-defined map of sets
+However, there is an obstruction: the set of $0$-simplices of the mapping space is a subset of the $1$-simplices of $\mathcal{C}$, and, as we have seen earlier, composition of two composable morphisms in $\mathcal{C}_1$ is not a well-defined operation.
+Recall that composition becomes well-defined only after passing to the quotient by the homotopy equivalence relation $\simeq$, yielding a well-defined map
 \[
-\pi_0(\phi_X) \colon \operatorname{Hom}_{h\mathcal{C}}(X, C) \longrightarrow \operatorname{Hom}_{h\mathcal{C}}(X, C')
+\begin{matrix}
+[\phi_X]_0 \colon & \operatorname{Hom}_{h\mathcal{C}}(X, C) = \operatorname{Map}_{\mathcal{C}}(X, C)_0 / {\simeq} & \longrightarrow & \operatorname{Hom}_{h\mathcal{C}}(X, C') = \operatorname{Map}_{\mathcal{C}}(X, C')_0 / {\simeq} \\
+& [g] & \longmapsto & [f \circ g].
+\end{matrix}
 \]
-given explicitly by $[\alpha] \mapsto [f \circ \alpha]$ for every homotopy class $[\alpha] \in \operatorname{Hom}_{h\mathcal{C}}(X, C)$. In particular, if $f$ is an isomorphism in $h\mathcal{C}$, then $\pi_0(\phi_X)$ is a bijection for every $X \in \mathcal{C}_0$.
 \end{rema}
 
- 
+Let $f \colon C \to C'$ be a morphism in an $\infty$-category $\mathcal{C}$, and let $X \in \mathcal{C}_0$ be an object.
+The aim of this section is to construct a morphism of simplicial sets
+\[
+\phi_X \colon \operatorname{Map}_{\mathcal{C}}(X, C) \longrightarrow \operatorname{Map}_{\mathcal{C}}(X, C')
+\]
+depending on both $X$ and $f$.
+In view of the previous remark, such a map cannot be canonical: its construction will necessarily involve making a choice. Nevertheless, we will show that, regardless of the choice made, the resulting morphism is uniquely determined up to a suitable equivalence relation.
+
+To carry out this construction, we first need to introduce an auxiliary simplicial set. Moreover, we will work with the left mapping spaces $\operatorname{Map}_{\mathcal{C}}^L$ (which is harmless, as we proved in the previous section that they are isomorphic to $\operatorname{Map}_{\mathcal{C}}$).
+
+\begin{defi}
+We denote by $\mathcal{E}$ the simplicial set defined in each degree $n \in \mathbb{N}$ by
+\[
+\mathcal{E}_n := \bigl\{ \Sigma \in \mathcal{C}_{n+2} \;\big|\; d_{n+2}(\Sigma) \in \operatorname{Map}_{\mathcal{C}}^L(X, C)_n \text{ and } \Sigma|_{\Delta^{\{n+1, n+2\}}} = f \bigr\},
+\]
+equipped with face and degeneracy maps $d_i \colon \mathcal{E}_n \to \mathcal{E}_{n-1}$ and $ s_i \colon \mathcal{E}_n \to \mathcal{E}_{n+1}$ (whihch are the same as in $\mathcal C$) for every $0 \le i \le n$.
+\end{defi}
+\begin{rema}
+Mostrare che è un sSet effettivamente e la ben definizione delle mappe di faccia e degenerazione.
+\end{rema}
+\begin{prop}
+The graded set $\mathcal{E} = \{\mathcal{E}_n\}_{n \in \mathbb{N}}$, equipped with the maps $\partial_i := d_i \colon \mathcal{E}_n \to \mathcal{E}_{n-1}$ and $\sigma_i := s_i \colon \mathcal{E}_n \to \mathcal{E}_{n+1}$ for $0 \le i \le n$, is a well-defined simplicial set.
+\end{prop}
+
+\begin{proof}
+First, we verify that $\partial_i(\Sigma) \in \mathcal{E}_{n-1}$ and $\sigma_i(\Sigma) \in \mathcal{E}_{n+1}$ for every $\Sigma \in \mathcal{E}_n$ and every $0 \le i \le n$:
+\begin{itemize}
+    \item For the face maps ($0 \le i \le n$), since $i < n+2$, the simplicial identities in $\mathcal{C}$ give
+    \[
+    d_{n+1}\bigl(\partial_i(\Sigma)\bigr) = d_{n+1}\bigl(d_i(\Sigma)\bigr) = d_i\bigl(d_{n+2}(\Sigma)\bigr).
+    \]
+    Because $d_{n+2}(\Sigma) \in \operatorname{Map}_{\mathcal{C}}^L(X, C)_n$ and $d_i$ is the $i$-th face operator of $\operatorname{Map}_{\mathcal{C}}^L(X, C)$, it follows that $d_{n+1}(\partial_i(\Sigma)) \in \operatorname{Map}_{\mathcal{C}}^L(X, C)_{n-1}$. Moreover, the coface map $\delta^i \colon [n+1] \hookrightarrow [n+2]$ misses $i \le n$, hence sends $n \mapsto n+1$ and $n+1 \mapsto n+2$; therefore
+    \[
+    \partial_i(\Sigma)\big|_{\Delta^{\{n, n+1\}}} = (\Sigma \circ \delta^i)\big|_{\Delta^{\{n, n+1\}}} = \Sigma\big|_{\Delta^{\{n+1, n+2\}}} = f.
+    \]
+    Thus $\partial_i(\Sigma) \in \mathcal{E}_{n-1}$.
+
+    \item For the degeneracy maps ($0 \le i \le n$), again since $i < n+2$, the simplicial identities in $\mathcal{C}$ yield
+    \[
+    d_{n+3}\bigl(\sigma_i(\Sigma)\bigr) = d_{n+3}\bigl(s_i(\Sigma)\bigr) = s_i\bigl(d_{n+2}(\Sigma)\bigr) \in \operatorname{Map}_{\mathcal{C}}^L(X, C)_{n+1}.
+    \]
+    Similarly, the codegeneracy map $\sigma^i \colon [n+3] \twoheadrightarrow [n+2]$ repeats $i \le n$, hence sends $n+2 \mapsto n+1$ and $n+3 \mapsto n+2$, so that
+    \[
+    \sigma_i(\Sigma)\big|_{\Delta^{\{n+2, n+3\}}} = (\Sigma \circ \sigma^i)\big|_{\Delta^{\{n+2, n+3\}}} = \Sigma\big|_{\Delta^{\{n+1, n+2\}}} = f.
+    \]
+    Hence $\sigma_i(\Sigma) \in \mathcal{E}_{n+1}$.
+\end{itemize}
+Finally, since $\partial_i$ and $\sigma_i$ are restrictions of the simplicial operators $d_i$ and $s_i$ of $\mathcal{C}$ in the range $0 \le i \le n$, they automatically satisfy all simplicial identities.
+\end{proof}
+
+We now define two canonical projections from $\mathcal{E}$ to the left mapping spaces $\operatorname{Map}_{\mathcal{C}}^L(X, C)$ and $\operatorname{Map}_{\mathcal{C}}^L(X, C')$, obtained by forgetting the last vertex $C'$ and the penultimate vertex $C$, respectively.
+
+\begin{defi}
+We define two families of maps $p = \{p_n\}_{n \in \mathbb{N}}$ and $q = \{q_n\}_{n \in \mathbb{N}}$ in each degree $n \in \mathbb{N}$ by
+\[
+\begin{matrix}
+p_n \colon & \mathcal{E}_n & \longrightarrow & \operatorname{Map}_{\mathcal{C}}^L(X, C)_n \\
+& \Sigma & \longmapsto & d_{n+2}(\Sigma)
+\end{matrix}
+\qquad \text{and} \qquad
+\begin{matrix}
+q_n \colon & \mathcal{E}_n & \longrightarrow & \operatorname{Map}_{\mathcal{C}}^L(X, C')_n \\
+& \Sigma & \longmapsto & d_{n+1}(\Sigma).
+\end{matrix}
+\]
+\end{defi}
+
+\begin{prop}
+The maps $p \colon \mathcal{E} \to \operatorname{Map}_{\mathcal{C}}^L(X, C)$ and $q \colon \mathcal{E} \to \operatorname{Map}_{\mathcal{C}}^L(X, C')$ are well-defined morphisms of simplicial sets.
+\end{prop}
+
+\begin{proof}
+First, we check that $p_n$ and $q_n$ land in the stated codomains for every $\Sigma \in \mathcal{E}_n$:
+\begin{itemize}
+    \item By the very definition of $\mathcal{E}_n$, we have $p_n(\Sigma) = d_{n+2}(\Sigma) \in \operatorname{Map}_{\mathcal{C}}^L(X, C)_n$.
+    \item For $q_n(\Sigma) = d_{n+1}(\Sigma) \in \mathcal{C}_{n+1}$, the coface map $\delta^{n+1} \colon [n+1] \hookrightarrow [n+2]$ acts as the identity on $\{0, \dots, n\}$ and sends $n+1 \mapsto n+2$. Therefore,
+    \[
+    d_{n+1}(\Sigma)\big|_{\Delta^{\{0, \dots, n\}}} = \Sigma\big|_{\Delta^{\{0, \dots, n\}}} = d_{n+2}(\Sigma)\big|_{\Delta^{\{0, \dots, n\}}} = s_0^n(X),
+    \]
+    and
+    \[
+    d_{n+1}(\Sigma)\big|_{\Delta^{\{n+1\}}} = \Sigma\big|_{\Delta^{\{n+2\}}} = f\big|_{\Delta^{\{1\}}} = C'.
+    \]
+    Thus $q_n(\Sigma) \in \operatorname{Map}_{\mathcal{C}}^L(X, C')_n$.
+\end{itemize}
+
+Next, let us verify that $p$ and $q$ commute with the face and degeneracy operators. Recall that on both $\operatorname{Map}_{\mathcal{C}}^L(X, C)$ and $\operatorname{Map}_{\mathcal{C}}^L(X, C')$, the face and degeneracy maps in degree $n$ are given by $\tilde{d}_i = d_i$ and $\tilde{s}_i = s_i$ for $0 \le i \le n$.
+\begin{itemize}
+    \item For $p$, since $0 \le i \le n < n+2$, the simplicial identities in $\mathcal{C}$ give
+    \[
+    p_{n-1}\bigl(\partial_i(\Sigma)\bigr) = d_{n+1}\bigl(d_i(\Sigma)\bigr) = d_i\bigl(d_{n+2}(\Sigma)\bigr) = \tilde{d}_i\bigl(p_n(\Sigma)\bigr),
+    \]
+    \[
+    p_{n+1}\bigl(\sigma_i(\Sigma)\bigr) = d_{n+3}\bigl(s_i(\Sigma)\bigr) = s_i\bigl(d_{n+2}(\Sigma)\bigr) = \tilde{s}_i\bigl(p_n(\Sigma)\bigr).
+    \]
+    \item For $q$, since $0 \le i \le n < n+1$, the simplicial identities in $\mathcal{C}$ likewise yield
+    \[
+    q_{n-1}\bigl(\partial_i(\Sigma)\bigr) = d_n\bigl(d_i(\Sigma)\bigr) = d_i\bigl(d_{n+1}(\Sigma)\bigr) = \tilde{d}_i\bigl(q_n(\Sigma)\bigr),
+    \]
+    \[
+    q_{n+1}\bigl(\sigma_i(\Sigma)\bigr) = d_{n+2}\bigl(s_i(\Sigma)\bigr) = s_i\bigl(d_{n+1}(\Sigma)\bigr) = \tilde{s}_i\bigl(q_n(\Sigma)\bigr).
+    \]
+\end{itemize}
+Hence both $p$ and $q$ are morphisms of simplicial sets.
+\end{proof}
+\begin{prop}
+The projection $p \colon \mathcal{E} \to \operatorname{Map}_{\mathcal{C}}^L(X, C)$ is a trivial Kan fibration.
+\end{prop}
+
+\begin{proof}
+We must show that for every $n \ge 0$ and every commutative diagram in $\mathbf{sSet}$ of the form
+\[
+\begin{tikzcd}[column sep=large, row sep=large]
+\partial\Delta^n \arrow[r, "\alpha"] \arrow[d, hook] & \mathcal{E} \arrow[d, "p"] \\
+\Delta^n \arrow[r, "\beta"'] \arrow[ur, dashed, "\Sigma"] & \operatorname{Map}_{\mathcal{C}}^L(X, C)
+\end{tikzcd}
+\]
+there exists a lift $\Sigma \colon \Delta^n \to \mathcal{E}$ making both triangles commute. By the Yoneda lemma, this amounts to finding an $n$-simplex $\Sigma \in \mathcal{E}_n \subseteq \mathcal{C}_{n+2}$ such that $p_n(\Sigma) = d_{n+2}(\Sigma) = \beta$ and $\partial_i(\Sigma) = d_i(\Sigma) = \alpha(d^i \operatorname{id}_{[n]})$ for every $0 \le i \le n$.
+
+\begin{itemize}
+    \item \emph{Case $n = 0$.} Here $\partial\Delta^0 = \emptyset$, and $\beta \in \operatorname{Map}_{\mathcal{C}}^L(X, C)_0 \subseteq \mathcal{C}_1$ is a $1$-simplex $g \colon X \to C$ in $\mathcal{C}$. We seek a $2$-simplex $\Sigma \in \mathcal{E}_0 \subseteq \mathcal{C}_2$ satisfying $d_2(\Sigma) = g$ and $d_0(\Sigma) = \Sigma|_{\Delta^{\{1, 2\}}} = f \colon C \to C'$. Since $d_0(g) = C = d_1(f)$, the pair $(f, \bullet, g)$ defines a map from the inner horn $\Lambda^2_1 \to \mathcal{C}$ (missing only the $1$-st face $d_1(\Sigma)$). Because $\mathcal{C}$ is an $\infty$-category, this inner horn admits a filler $\Sigma \colon \Delta^2 \to \mathcal{C}$. By construction, $d_2(\Sigma) = g \in \operatorname{Map}_{\mathcal{C}}^L(X, C)_0$ and $\Sigma|_{\Delta^{\{1,2\}}} = d_0(\Sigma) = f$, so $\Sigma \in \mathcal{E}_0$ and $p_0(\Sigma) = g$.
+
+    \item \emph{Case $n \ge 1$.} For each $0 \le i \le n$, set $\Sigma_i := \alpha(d^i \operatorname{id}_{[n]}) \in \mathcal{E}_{n-1} \subseteq \mathcal{C}_{n+1}$. We want to construct an $(n+2)$-simplex $\Sigma \in \mathcal{C}_{n+2}$ whose faces satisfy
+    \[
+    d_i(\Sigma) = \Sigma_i \quad (0 \le i \le n) \qquad \text{and} \qquad d_{n+2}(\Sigma) = \beta \in \operatorname{Map}_{\mathcal{C}}^L(X, C)_n \subseteq \mathcal{C}_{n+1}.
+    \]
+    Let us check that these $(n+1)$-simplices are mutually compatible on all intersections, so that they assemble into a map out of the horn $\Lambda^{n+2}_{n+1} \to \mathcal{C}$ (missing only the $(n+1)$-st face):
+    \begin{itemize}
+        \item For $0 \le i < j \le n$, since $\alpha$ is a morphism of simplicial sets, we have
+        \[
+        d_i(\Sigma_j) = \partial_i\bigl(\alpha(d^j \operatorname{id}_{[n]})\bigr) = \alpha\bigl(d_i d^j \operatorname{id}_{[n]}\bigr) = \alpha\bigl(d_{j-1} d^i \operatorname{id}_{[n]}\bigr) = d_{j-1}(\Sigma_i).
+        \]
+        \item For $0 \le i \le n$, the commutativity of the outer square ($p \circ \alpha = \beta|_{\partial\Delta^n}$) gives
+        \[
+        d_{n+1}(\Sigma_i) = p_{n-1}(\Sigma_i) = p_{n-1}\bigl(\alpha(d^i \operatorname{id}_{[n]})\bigr) = \tilde{d}_i(\beta) = d_i(\beta).
+        \]
+    \end{itemize}
+    Thus the family $(\Sigma_0, \dots, \Sigma_n, \bullet, \beta)$ defines a morphism $\Lambda^{n+2}_{n+1} \to \mathcal{C}$. Since $n \ge 1$, we have $0 < n+1 < n+2$, so $\Lambda^{n+2}_{n+1}$ is an inner horn. Because $\mathcal{C}$ is an $\infty$-category, it admits a filler $\Sigma \colon \Delta^{n+2} \to \mathcal{C}$. Finally, $\Sigma$ belongs to $\mathcal{E}_n$: indeed, $d_{n+2}(\Sigma) = \beta \in \operatorname{Map}_{\mathcal{C}}^L(X, C)_n$, and since $n \ge 1$ we have
+    \[
+    \Sigma\big|_{\Delta^{\{n+1, n+2\}}} = d_0(\Sigma)\big|_{\Delta^{\{n, n+1\}}} = \Sigma_0\big|_{\Delta^{\{n, n+1\}}} = f,
+    \]
+    because $\Sigma_0 \in \mathcal{E}_{n-1}$. Moreover, $p_n(\Sigma) = d_{n+2}(\Sigma) = \beta$ and $\partial_i(\Sigma) = d_i(\Sigma) = \Sigma_i$ for all $0 \le i \le n$, completing the lift.
+\end{itemize}
+\end{proof}
+
+We are now ready to define the post-composition map induced by $f \colon C \to C'$.
+
+\begin{defi}
+Let $f \colon C \to C'$ be a morphism in an $\infty$-category $\mathcal{C}$, and let $X \in \mathcal{C}_0$. By Proposition~\ref{prop:trivial_kan_section}, the trivial Kan fibration $p \colon \mathcal{E} \to \operatorname{Map}_{\mathcal{C}}^L(X, C)$ admits a section $s \colon \operatorname{Map}_{\mathcal{C}}^L(X, C) \to \mathcal{E}$. We define the \emph{post-composition map} induced by $f$ as the composite morphism of simplicial sets
+\[
+\phi_X := q \circ s \colon \operatorname{Map}_{\mathcal{C}}^L(X, C) \longrightarrow \operatorname{Map}_{\mathcal{C}}^L(X, C').
+\]
+\end{defi}
+
+\begin{prop}
+The simplicial homotopy class of $\phi_X \colon \operatorname{Map}_{\mathcal{C}}^L(X, C) \to \operatorname{Map}_{\mathcal{C}}^L(X, C')$ does not depend on the choice of the section $s$.
+\end{prop}
+
+\begin{proof}
+Let $s, s' \colon \operatorname{Map}_{\mathcal{C}}^L(X, C) \to \mathcal{E}$ be two sections of $p$. By Proposition~\ref{prop:trivial_kan_section}(2), there exists a simplicial homotopy $H \colon \operatorname{Map}_{\mathcal{C}}^L(X, C) \times \Delta^1 \to \mathcal{E}$ from $s$ to $s'$. Post-composing with $q \colon \mathcal{E} \to \operatorname{Map}_{\mathcal{C}}^L(X, C')$ yields a simplicial homotopy
+\[
+q \circ H \colon \operatorname{Map}_{\mathcal{C}}^L(X, C) \times \Delta^1 \longrightarrow \operatorname{Map}_{\mathcal{C}}^L(X, C')
+\]
+from $q \circ s$ to $q \circ s'$. Hence $q \circ s \sim q \circ s'$.
+\end{proof}
+Thus, we will write
+\[
+[\phi_X]
+\]
+for the simplicial homotopy class.
