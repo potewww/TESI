@@ -358,9 +358,9 @@ there exists a morphism $\tilde{\beta} \colon \Delta^n \to E$ making both triang
 \begin{defi}
 Let $f, g \colon A \to B$ be two morphisms of simplicial sets. A \emph{simplicial homotopy} from $f$ to $g$ is a morphism of simplicial sets
 \[
-H \colon A \times \Delta^1 \longrightarrow B
+H \colon A \times \Delta^1 \longrightarrow B,
 \]
-such that $H \circ (\mathrm{id}_A \times d^1) = f$ and $H \circ (\mathrm{id}_A \times d^0) = g$, where $d^1, d^0 \colon \Delta^0 \to \Delta^1$ are the inclusions of the vertices $0$ and $1$, respectively. When such an $H$ exists, we write $f \sim g$.
+i.e. an element of $Fun(A ,B)_1$, such that $H \circ (\mathrm{id}_A \times \delta^1) = f$ and $H \circ (\mathrm{id}_A \times \delta^0) = g$. When such an $H$ exists, we write $f \sim g$.
 \end{defi}
 
 Note that simplicial homotopy is preserved by post-composition: if $H \colon A \times \Delta^1 \to B$ is a simplicial homotopy from $f$ to $g$ and $q \colon B \to D$ is any morphism of simplicial sets, then $q \circ H$ is a simplicial homotopy from $q \circ f$ to $q \circ g$.
